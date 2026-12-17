@@ -1,27 +1,50 @@
 <?php
 declare(strict_types=1);
 
-http_response_code(503);
-header('Content-Type: text/html; charset=utf-8');
-?>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Admin Panel | ÉLAN Jawai</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F1EA;color:#13222E;font-family:system-ui,-apple-system,sans-serif;padding:24px}
-.card{max-width:460px;background:#FCFAF6;border:1px solid #E2DCD0;border-radius:16px;padding:32px;text-align:center}
-h1{margin:0 0 10px;color:#0E2A3D;font-size:24px}
-p{margin:0;color:#5B6670;line-height:1.6}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>ÉLAN Admin Panel</h1>
-<p>Scheduled for Phase 2 implementation. Access is currently disabled.</p>
-</div>
-</body>
-</html>
+/**
+ * ÉLAN Jawai — Admin Panel Front Controller (Phase 2)
+ * Every route requires authentication; every module enforces server-side RBAC + CSRF.
+ */
+
+define('ELAN_ADMIN_ROUTER', true);
+header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store, no-cache, must-revalidate');
+
+require_once dirname(__DIR__) . '/includes/auth.php';
+require_once dirname(__DIR__) . '/includes/upload.php';
+require_once dirname(__DIR__) . '/includes/sanitizer.php';
+require_once dirname(__DIR__) . '/includes/repositories/SettingsRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/ResortRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/PageRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/GalleryRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/JournalRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/FaqRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/LeadRepository.php';
+
+$currentUser = Auth::requireAuth();
+$module = preg_replace('/[^a-z]/', '', strtolower((string) ($_GET['m'] ?? 'dashboard'))) ?: 'dashboard';
+
+$routes = [
+    'dashboard' => ['perm' => 'dashboard.view', 'controller' => __DIR__ . '/controllers/DashboardController.php'],
+    'resorts'   => ['perm' => 'resorts.manage', 'controller' => __DIR__ . '/controllers/ResortController.php'],
+    'pages'     => ['perm' => 'pages.manage',   'controller' => __DIR__ . '/controllers/PageController.php'],
+    'media'     => ['perm' => 'media.manage',   'controller' => __DIR__ . '/controllers/MediaController.php'],
+    'journal'   => ['perm' => 'journal.manage', 'controller' => __DIR__ . '/controllers/JournalController.php'],
+    'seo'       => ['perm' => 'seo.manage',     'controller' => __DIR__ . '/controllers/SeoController.php'],
+    'leads'     => ['perm' => 'leads.manage',   'controller' => __DIR__ . '/controllers/LeadController.php'],
+    'settings'  => ['perm' => 'settings.manage','controller' => __DIR__ . '/controllers/SettingsController.php'],
+    'users'     => ['perm' => 'users.manage',   'controller' => __DIR__ . '/controllers/UserController.php'],
+    'activity'  => ['perm' => 'audit.view',     'controller' => __DIR__ . '/controllers/ActivityController.php'],
+    'password'  => ['perm' => null,             'controller' => __DIR__ . '/controllers/PasswordController.php'],
+];
+
+if (!isset($routes[$module])) {
+    $module = 'dashboard';
+}
+
+if ($routes[$module]['perm'] !== null) {
+    Auth::requirePermission($routes[$module]['perm']);
+}
+
+$activeModule = $module;
+require $routes[$module]['controller'];

@@ -26,8 +26,20 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
-### Pending (Scheduled for Phase 2 & Phase 3)
-- **Phase 2:** Admin authentication, RBAC permissions, dashboard, resort/room/gallery/brochure/CMS/journal/SEO editors, and Lead CRM.
+## Phase 2 — Functional Admin Panel, CMS & Leads CRM (2026-12-17)
+
+### Completed
+- Added additive MySQL/MariaDB migrations `004_create_admin_auth_rbac_and_audit.sql`, `005_create_leads_crm_tables.sql`, and `006_extend_cms_seo_and_journal.sql` plus one-time `.env`-driven `database/create_super_admin.php`.
+- Built security core: `includes/auth.php` (secure sessions, `password_hash()`/`password_verify()`, CSRF, 15-min login rate limiting, 30-min idle timeout, 5-role server-side RBAC), `includes/upload.php` (`finfo_file()` MIME validation + safe deletion), and `includes/sanitizer.php` (allowlist HTML sanitizer).
+- Built `UserRepository`, `ActivityLogRepository`, `LeadRepository`, and full CRUD write methods on `SettingsRepository`, `ResortRepository`, `PageRepository`, `GalleryRepository`, and `JournalRepository`.
+- Built complete Core PHP Admin Panel (`admin/`): login/logout, password change, live DB Dashboard, Resort/Room/Brochure CRUD, 25-page Website CMS, Media & Gallery Manager, Journal/Blog CMS, Centralized SEO Manager, Site & Tracking Settings, Leads CRM (workflow statuses, notes, follow-ups, team assignment), Users & Roles Manager, and Activity Log.
+- Replaced static journal article rendering with dynamic `views/article.php` routed automatically from `index.php` for all published `journal_posts` records, and updated `sitemap.php` + `includes/partials/head.php`.
+- Built public lead intake API (`api/lead.php`), added design-consistent enquiry form on `views/contact.php`, and wired non-blocking WhatsApp click CRM attribution in `assets/tracking.js`.
+- Hardened `.htaccess` for `/api/` and blocked direct access to `admin/controllers/` and `admin/views/`.
+- Delivered `docs/phase2_audit_report.md`, `docs/phase2_implementation_report.md`, `docs/phase2_testing_report.md`, `docs/phase2_database_changes.md`, and `docs/phase2_deployment_guide.md`.
+
+### Pending (Live Staging & Phase 3)
+- Live PHP 8.x, MySQL/MariaDB (`001`–`006`), Apache, and cross-device browser verification on Hostinger staging.
 - **Phase 3:** Advanced SEO automation, Google/Meta server-side & OAuth integrations, WhatsApp attribution reporting, Cron jobs, performance/security audit, backup, and production deployment.
 
 ### Known Issues / Notes

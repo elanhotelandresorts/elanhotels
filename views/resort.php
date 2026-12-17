@@ -8,7 +8,10 @@ declare(strict_types=1);
 $waNum = $settings['whatsapp_number'] ?? '91XXXXXXXXXX';
 $slug = (string) $resort['slug'];
 $name = (string) $resort['name'];
-$waMsg = "Hi ÉLAN team,\n\nI'm looking at {$name} in Jawai.\n\nCheck-in: [flexible]\nCheck-out: [flexible]\nGuests: 2 adults\nRooms: 1 room\n\nCould you share availability, room options and prices?\n\nThanks!";
+$waMsg = trim((string) ($resort['whatsapp_message'] ?? ''));
+if ($waMsg === '') {
+    $waMsg = "Hi ÉLAN team,\n\nI'm looking at {$name} in Jawai.\n\nCheck-in: [flexible]\nCheck-out: [flexible]\nGuests: 2 adults\nRooms: 1 room\n\nCould you share availability, room options and prices?\n\nThanks!";
+}
 $waHref = wa_url($waNum, $waMsg);
 $amenities = json_decode_array($resort['amenities_json'] ?? null, ['[Amenity]', '[Amenity]', '[Amenity]', '[Amenity]', '[Amenity]', '[Amenity]']);
 

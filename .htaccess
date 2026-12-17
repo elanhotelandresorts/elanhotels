@@ -21,8 +21,9 @@ Options -Indexes
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-    # Block direct access to internal folders
+    # Block direct access to internal folders & admin internals
     RewriteRule ^(config|includes|views|docs|dist)/ - [F,L]
+    RewriteRule ^admin/(controllers|views)/ - [F,L]
     RewriteRule ^database/migrations/ - [F,L]
 
     # Dynamic SEO endpoints
@@ -43,7 +44,7 @@ Options -Indexes
     RewriteRule ^ - [L]
 
     # Canonical 301 redirect: clean extensionless alias /slug -> /slug.html (preserves canonical SEO & premium.js transitions)
-    RewriteCond %{REQUEST_URI} !^/(admin|database|assets|uploads)(/|$) [NC]
+    RewriteCond %{REQUEST_URI} !^/(admin|api|database|assets|uploads)(/|$) [NC]
     RewriteRule ^([a-zA-Z0-9\-]+)/?$ /$1.html [R=301,L]
 
     # Route all .html page URLs to Core PHP front controller

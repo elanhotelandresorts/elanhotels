@@ -102,7 +102,24 @@
     if (/wa\.me|api\.whatsapp\.com/.test(h)) {
       var ref = sess('elan_ref');
       if (ref && h.indexOf('Ref%3A') < 0 && h.indexOf('text=') > 0) a.setAttribute('href', h + encodeURIComponent('\n\nRef: ' + ref));
-      track('generate_lead', { method: 'whatsapp', resort: resortOf(a), button: (a.textContent || '').trim().slice(0, 40) });
+      var rName = resortOf(a);
+      track('generate_lead', { method: 'whatsapp', resort: rName, button: (a.textContent || '').trim().slice(0, 40) });
+      try {
+        var ci = document.querySelector('[name="checkIn"]'), co = document.querySelector('[name="checkOut"]');
+        var gs = document.querySelector('[name="guests"]'), rm = document.querySelector('[name="rooms"]'), rs = document.querySelector('[name="resort"]');
+        var payload = JSON.stringify({
+          source: ci ? (document.body.getAttribute('data-page') === 'home' ? 'home_planner' : 'whatsapp_click') : 'whatsapp_click',
+          resort: rName || (rs ? rs.value : ''),
+          check_in: ci ? ci.value : '',
+          check_out: co ? co.value : '',
+          guests: gs ? gs.value : '',
+          rooms: rm ? rm.value : '',
+          page_url: location.pathname,
+          lead_source_ref: ref || '',
+          message: 'WhatsApp CTA: ' + (a.textContent || '').trim().slice(0, 60)
+        });
+        if (navigator.sendBeacon) navigator.sendBeacon('api/lead.php', new Blob([payload], { type: 'application/json' }));
+      } catch (err) {}
     } else if (a.hasAttribute('download') || /\.pdf($|\?)/.test(h)) track('file_download', { file_name: h.split('/').pop(), resort: resortOf(a) });
     else if (h.indexOf('tel:') === 0) track('phone_click', { resort: resortOf(a) });
     else if (h.indexOf('mailto:') === 0) track('email_click', {});

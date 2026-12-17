@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/sanitizer.php';
 require_once __DIR__ . '/includes/repositories/SettingsRepository.php';
 require_once __DIR__ . '/includes/repositories/ResortRepository.php';
 require_once __DIR__ . '/includes/repositories/PageRepository.php';
@@ -35,8 +36,14 @@ if (!preg_match('/^[a-z0-9\-]+$/i', $slug)) {
 }
 $slug = strtolower($slug);
 
-// Load DB SEO metadata for this slug (if available)
-$dbPage = PageRepository::findBySlug($slug);
+// Load DB page metadata (including unpublished check so unpublished pages return 404)
+$anyDbPage = PageRepository::findAnyBySlug($slug);
+if ($anyDbPage !== null && !(int) $anyDbPage['is_published'] && $slug !== '404') {
+    $slug = '404';
+    $dbPage = null;
+} else {
+    $dbPage = $anyDbPage;
+}
 
 // Complete 25-page verbatim fallback SEO map (from original ELAN-website-html.zip)
 $fallbackSeo = [
@@ -89,6 +96,8 @@ $pageMeta = [
     'canonical' => abs_url($baseUrl, $dbPage['canonical_path'] ?? $fb[2]),
     'robots' => $dbPage['robots_meta'] ?? ($slug === '404' ? 'noindex, follow' : 'index, follow, max-image-preview:large'),
     'og_type' => $dbPage['og_type'] ?? $fb[4],
+    'og_title' => $dbPage['og_title'] ?? '',
+    'og_description' => $dbPage['og_description'] ?? '',
     'og_image' => $dbPage['og_image'] ?? $fb[3],
     'preload_image' => '',
     'archetype' => 'inner',
@@ -147,6 +156,15 @@ if ($resort !== null) {
 
     $pageMeta['archetype'] = 'resort';
     $pageMeta['data_page'] = $resort['name'];
+    if (!empty($resort['meta_title'])) {
+        $pageMeta['title'] = $resort['meta_title'];
+    }
+    if (!empty($resort['meta_description'])) {
+        $pageMeta['description'] = $resort['meta_description'];
+    }
+    if (!empty($resort['og_image'])) {
+        $pageMeta['og_image'] = $resort['og_image'];
+    }
     $pageMeta['json_ld'] = [
         schema_hotel($baseUrl, $resort, $resortGallery),
         schema_breadcrumbs($baseUrl, [
@@ -181,6 +199,49 @@ if ($slug === 'contact') {
     $resorts = ResortRepository::allActive();
     $pageMeta['json_ld'] = [schema_organization($baseUrl, $settings)];
     require ELAN_ROOT . '/views/contact.php';
+    exit;
+}
+
+// 6.5 DYNAMIC JOURNAL ARTICLE PAGE (renders any published journal_posts record from MySQL)
+$journalPost = JournalRepository::findBySlug($slug);
+if ($journalPost !== null && !empty($journalPost['body_html'])) {
+    $post = $journalPost;
+    $allPosts = JournalRepository::allPublished();
+    $relatedPosts = array_values(array_filter($allPosts, static fn(array $p): bool => $p['slug'] !== $slug));
+
+    $pageMeta['title'] = $post['meta_title'] ?: ($post['title'] . ' | ÉLAN Jawai');
+    $pageMeta['description'] = $post['meta_description'] ?: ($post['excerpt'] ?? '');
+    $pageMeta['canonical'] = abs_url($baseUrl, $post['canonical_path'] ?: ($slug . '.html'));
+    $pageMeta['og_type'] = 'article';
+    $pageMeta['og_image'] = $post['og_image'] ?: ($post['featured_image'] ?: 'assets/img/safari-jeep.jpg');
+
+    $blogNode = [
+        '@type' => 'BlogPosting',
+        'headline' => $post['title'],
+        'description' => $pageMeta['description'],
+        'image' => [abs_url($baseUrl, $pageMeta['og_image'])],
+        'publisher' => ['@id' => abs_url($baseUrl, '#org')],
+        'mainEntityOfPage' => $pageMeta['canonical'],
+        'inLanguage' => 'en-IN',
+    ];
+    if (!empty($post['author_name']) && !is_placeholder($post['author_name'])) {
+        $blogNode['author'] = ['@type' => 'Person', 'name' => $post['author_name']];
+    }
+    if (!empty($post['published_at'])) {
+        $blogNode['datePublished'] = $post['published_at'];
+        $blogNode['dateModified'] = substr((string) ($post['updated_at'] ?? $post['published_at']), 0, 10);
+    }
+    $pageMeta['json_ld'] = [
+        $blogNode,
+        schema_organization($baseUrl, $settings),
+        schema_breadcrumbs($baseUrl, [
+            ['name' => 'Home', 'path' => '/'],
+            ['name' => 'Journal', 'path' => 'journal.html'],
+            ['name' => $post['title'], 'path' => $slug . '.html'],
+        ]),
+    ];
+
+    require ELAN_ROOT . '/views/article.php';
     exit;
 }
 
@@ -246,7 +307,27 @@ if ($slug !== '404' && is_file($innerView)) {
         $pageMeta['json_ld'] = [schema_organization($baseUrl, $settings)];
     }
 
+    ob_start();
     require $innerView;
+    $rendered = (string) ob_get_clean();
+
+    // Apply live CMS overrides (h1, hero_subtitle, body_html) if edited in Admin Page CMS
+    if ($dbPage !== null) {
+        if (!empty($dbPage['h1'])) {
+            $safeH1 = strip_tags((string) $dbPage['h1'], '<i><em>');
+            $rendered = (string) preg_replace('/(<h1\b[^>]*>).*?(<\/h1>)/is', '$1' . $safeH1 . '$2', $rendered, 1);
+        }
+        if (!empty($dbPage['hero_subtitle'])) {
+            $safeSub = e((string) $dbPage['hero_subtitle']);
+            $rendered = (string) preg_replace('/(<\/h1>\s*<p\b[^>]*>).*?(<\/p>)/is', '$1' . $safeSub . '$2', $rendered, 1);
+        }
+        if (!empty($dbPage['body_html'])) {
+            $cmsBlock = '<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FCFAF6;color:#13222E;border-radius:18px;padding:64px;box-sizing:border-box">' . HtmlSanitizer::clean((string) $dbPage['body_html']) . '</section>';
+            $rendered = (string) preg_replace('/(<footer\b)/i', $cmsBlock . "\n$1", $rendered, 1);
+        }
+    }
+
+    echo $rendered;
     exit;
 }
 

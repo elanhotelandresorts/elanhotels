@@ -59,4 +59,94 @@ final class GalleryRepository
             ['file_path' => 'assets/img/cottages-and-pool.jpg', 'alt_text' => 'Terracotta cottages beside the pool', 'global_category' => 'Resorts', 'width' => 1198, 'height' => 1800, 'grid_span' => 'normal'],
         ];
     }
+
+    public static function allAdmin(?int $resortId = null): array
+    {
+        $pdo = Database::requireConnection();
+        if ($resortId !== null && $resortId > 0) {
+            $stmt = $pdo->prepare(
+                'SELECT g.*, r.`name` AS `resort_name`
+                 FROM `gallery_images` g
+                 LEFT JOIN `resorts` r ON r.`id` = g.`resort_id`
+                 WHERE g.`resort_id` = ?
+                 ORDER BY g.`sort_order` ASC, g.`id` DESC'
+            );
+            $stmt->execute([$resortId]);
+            return $stmt->fetchAll();
+        }
+        return $pdo->query(
+            'SELECT g.*, r.`name` AS `resort_name`
+             FROM `gallery_images` g
+             LEFT JOIN `resorts` r ON r.`id` = g.`resort_id`
+             ORDER BY g.`id` DESC'
+        )->fetchAll();
+    }
+
+    public static function findById(int $id): ?array
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM `gallery_images` WHERE `id` = ? LIMIT 1');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    public static function create(array $data): int
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'INSERT INTO `gallery_images` (
+                `resort_id`, `category`, `global_category`, `file_path`, `alt_text`, `caption`,
+                `width`, `height`, `grid_span`, `is_hero_slide`, `is_global_gallery`, `sort_order`, `is_active`
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+        );
+        $stmt->execute([
+            !empty($data['resort_id']) ? (int) $data['resort_id'] : null,
+            trim((string) ($data['category'] ?? 'Resort')),
+            trim((string) ($data['global_category'] ?? 'Resorts')) ?: null,
+            $data['file_path'],
+            trim((string) ($data['alt_text'] ?? '')),
+            trim((string) ($data['caption'] ?? '')) ?: null,
+            $data['width'] ?? null,
+            $data['height'] ?? null,
+            in_array($data['grid_span'] ?? 'normal', ['normal', 'wide', 'tall', 'big'], true) ? $data['grid_span'] : 'normal',
+            !empty($data['is_hero_slide']) ? 1 : 0,
+            !empty($data['is_global_gallery']) ? 1 : 0,
+            (int) ($data['sort_order'] ?? 10),
+        ]);
+        return (int) $pdo->lastInsertId();
+    }
+
+    public static function update(int $id, array $data): void
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'UPDATE `gallery_images` SET
+                `resort_id` = ?, `category` = ?, `global_category` = ?, `alt_text` = ?, `caption` = ?,
+                `grid_span` = ?, `is_hero_slide` = ?, `is_global_gallery` = ?, `sort_order` = ?, `file_path` = ?, `width` = ?, `height` = ?
+             WHERE `id` = ?'
+        );
+        $stmt->execute([
+            !empty($data['resort_id']) ? (int) $data['resort_id'] : null,
+            trim((string) ($data['category'] ?? 'Resort')),
+            trim((string) ($data['global_category'] ?? 'Resorts')) ?: null,
+            trim((string) ($data['alt_text'] ?? '')),
+            trim((string) ($data['caption'] ?? '')) ?: null,
+            in_array($data['grid_span'] ?? 'normal', ['normal', 'wide', 'tall', 'big'], true) ? $data['grid_span'] : 'normal',
+            !empty($data['is_hero_slide']) ? 1 : 0,
+            !empty($data['is_global_gallery']) ? 1 : 0,
+            (int) ($data['sort_order'] ?? 10),
+            $data['file_path'],
+            $data['width'] ?? null,
+            $data['height'] ?? null,
+            $id,
+        ]);
+    }
+
+    public static function delete(int $id): void
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('DELETE FROM `gallery_images` WHERE `id` = ?');
+        $stmt->execute([$id]);
+    }
 }

@@ -79,4 +79,19 @@ final class SettingsRepository
             'privacyUrl' => $s['privacy_url'] ?: 'privacy-policy.html',
         ];
     }
+
+    public static function saveMany(array $pairs, string $group = 'general'): void
+    {
+        Database::transaction(static function (PDO $pdo) use ($pairs, $group): void {
+            $stmt = $pdo->prepare(
+                'INSERT INTO `site_settings` (`setting_key`, `setting_value`, `setting_group`)
+                 VALUES (?, ?, ?)
+                 ON DUPLICATE KEY UPDATE `setting_value` = VALUES(`setting_value`)'
+            );
+            foreach ($pairs as $key => $val) {
+                $stmt->execute([(string) $key, trim((string) $val), $group]);
+            }
+        });
+        self::$cache = null;
+    }
 }

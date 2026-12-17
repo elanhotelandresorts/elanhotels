@@ -36,8 +36,8 @@ $manropeWeights = ($archetype === 'resort') ? '400;500;600' : '400;500;600;700';
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:locale" content="en_IN">
 <meta property="og:type" content="<?= e($ogType) ?>">
-<meta property="og:title" content="<?= e($title) ?>">
-<meta property="og:description" content="<?= e($description) ?>">
+<meta property="og:title" content="<?= e(!empty($pageMeta['og_title']) ? $pageMeta['og_title'] : $title) ?>">
+<meta property="og:description" content="<?= e(!empty($pageMeta['og_description']) ? $pageMeta['og_description'] : $description) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:card" content="summary_large_image">

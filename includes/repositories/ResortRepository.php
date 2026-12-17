@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/config/database.php';
+require_once dirname(__DIR__) . '/sanitizer.php';
 
 final class ResortRepository
 {
@@ -163,6 +164,181 @@ final class ResortRepository
             $out[$slug] = $entry;
         }
         return $out;
+    }
+
+    public static function allAdmin(): array
+    {
+        $pdo = Database::requireConnection();
+        return $pdo->query(
+            'SELECT r.*,
+                    (SELECT COUNT(*) FROM `rooms` rm WHERE rm.`resort_id` = r.`id`) AS `rooms_total`,
+                    (SELECT COUNT(*) FROM `gallery_images` g WHERE g.`resort_id` = r.`id`) AS `photos_total`,
+                    (SELECT b.`file_path` FROM `brochures` b WHERE b.`resort_id` = r.`id` LIMIT 1) AS `brochure_path`
+             FROM `resorts` r
+             ORDER BY r.`sort_order` ASC, r.`id` ASC'
+        )->fetchAll();
+    }
+
+    public static function findById(int $id): ?array
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM `resorts` WHERE `id` = ? LIMIT 1');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return is_array($row) ? $row : null;
+    }
+
+    public static function save(?int $id, array $data): int
+    {
+        return (int) Database::transaction(static function (PDO $pdo) use ($id, $data): int {
+            $params = [
+                $data['slug'],
+                trim((string) ($data['name'] ?? '')),
+                trim((string) ($data['hero_kicker'] ?? 'your Jawai retreat')),
+                trim((string) ($data['location'] ?? 'Jawai')),
+                trim((string) ($data['location_full'] ?? 'Jawai, Rajasthan')),
+                $data['headline'] ?? '',
+                trim((string) ($data['short_description'] ?? '')),
+                trim((string) ($data['overview'] ?? '')),
+                trim((string) ($data['room_count_label'] ?? '[n] rooms')),
+                trim((string) ($data['max_guests_label'] ?? 'Up to [n] guests')),
+                trim((string) ($data['safari_badge_label'] ?? 'Leopard safari')),
+                trim((string) ($data['safari_banner_title'] ?? 'Jawai Leopard Safari')),
+                trim((string) ($data['safari_banner_subtitle'] ?? '')),
+                trim((string) ($data['address'] ?? '')) ?: null,
+                trim((string) ($data['pin_code'] ?? '')) ?: null,
+                trim((string) ($data['directions_summary'] ?? '')) ?: null,
+                trim((string) ($data['phone'] ?? '')) ?: null,
+                trim((string) ($data['price_range'] ?? '')) ?: null,
+                trim((string) ($data['rate_label'] ?? 'On request')),
+                trim((string) ($data['google_maps_url'] ?? '')) ?: null,
+                trim((string) ($data['google_maps_embed'] ?? '')) ?: null,
+                trim((string) ($data['whatsapp_message'] ?? '')) ?: null,
+                trim((string) ($data['meta_title'] ?? '')) ?: null,
+                trim((string) ($data['meta_description'] ?? '')) ?: null,
+                trim((string) ($data['og_image'] ?? '')) ?: null,
+                trim((string) ($data['logo_path'] ?? 'assets/elan-logo-white.png')),
+                trim((string) ($data['cover_image'] ?? '')) ?: null,
+                $data['highlights_json'] ?? '[]',
+                $data['amenities_json'] ?? '[]',
+                ($data['status'] ?? 'active') === 'active' ? 'active' : 'draft',
+                (int) ($data['sort_order'] ?? 1),
+            ];
+
+            if ($id !== null && $id > 0) {
+                $params[] = $id;
+                $stmt = $pdo->prepare(
+                    'UPDATE `resorts` SET
+                        `slug`=?, `name`=?, `hero_kicker`=?, `location`=?, `location_full`=?, `headline`=?,
+                        `short_description`=?, `overview`=?, `room_count_label`=?, `max_guests_label`=?,
+                        `safari_badge_label`=?, `safari_banner_title`=?, `safari_banner_subtitle`=?,
+                        `address`=?, `pin_code`=?, `directions_summary`=?, `phone`=?, `price_range`=?,
+                        `rate_label`=?, `google_maps_url`=?, `google_maps_embed`=?, `whatsapp_message`=?,
+                        `meta_title`=?, `meta_description`=?, `og_image`=?, `logo_path`=?, `cover_image`=?,
+                        `highlights_json`=?, `amenities_json`=?, `status`=?, `sort_order`=?
+                     WHERE `id` = ?'
+                );
+                $stmt->execute($params);
+                $resortId = $id;
+            } else {
+                $stmt = $pdo->prepare(
+                    'INSERT INTO `resorts` (
+                        `slug`, `name`, `hero_kicker`, `location`, `location_full`, `headline`,
+                        `short_description`, `overview`, `room_count_label`, `max_guests_label`,
+                        `safari_badge_label`, `safari_banner_title`, `safari_banner_subtitle`,
+                        `address`, `pin_code`, `directions_summary`, `phone`, `price_range`,
+                        `rate_label`, `google_maps_url`, `google_maps_embed`, `whatsapp_message`,
+                        `meta_title`, `meta_description`, `og_image`, `logo_path`, `cover_image`,
+                        `highlights_json`, `amenities_json`, `status`, `sort_order`
+                     ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+                );
+                $stmt->execute($params);
+                $resortId = (int) $pdo->lastInsertId();
+            }
+
+            // Sync corresponding SEO entry in `pages` table so sitemap & head SEO stay aligned
+            $metaTitle = trim((string) ($data['meta_title'] ?? '')) ?: ($data['name'] . ' | ÉLAN Jawai');
+            $metaDesc = trim((string) ($data['meta_description'] ?? '')) ?: trim((string) ($data['short_description'] ?? ''));
+            $ogImg = trim((string) ($data['og_image'] ?? '')) ?: trim((string) ($data['cover_image'] ?? 'assets/img/resort-at-dusk.jpg'));
+            $isPub = (($data['status'] ?? 'active') === 'active') ? 1 : 0;
+
+            $sync = $pdo->prepare(
+                'INSERT INTO `pages` (`slug`, `template_type`, `title`, `h1`, `meta_title`, `meta_description`, `canonical_path`, `og_image`, `schema_type`, `sitemap_priority`, `is_published`)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0.9, ?)
+                 ON DUPLICATE KEY UPDATE
+                    `title` = VALUES(`title`), `meta_title` = VALUES(`meta_title`), `meta_description` = VALUES(`meta_description`),
+                    `og_image` = VALUES(`og_image`), `is_published` = VALUES(`is_published`)'
+            );
+            $sync->execute([
+                $data['slug'], 'resort', trim((string) $data['name']), mb_strtoupper(trim((string) $data['name']), 'UTF-8'),
+                $metaTitle, $metaDesc, $data['slug'] . '.html', $ogImg, 'Hotel', $isPub,
+            ]);
+
+            return $resortId;
+        });
+    }
+
+    public static function saveBrochure(int $resortId, string $title, string $filePath, string $sizeLabel): void
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare(
+            'INSERT INTO `brochures` (`resort_id`, `title`, `file_path`, `file_size_label`, `is_active`)
+             VALUES (?, ?, ?, ?, 1)
+             ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `file_path` = VALUES(`file_path`), `file_size_label` = VALUES(`file_size_label`), `is_active` = 1'
+        );
+        $stmt->execute([$resortId, trim($title), $filePath, $sizeLabel]);
+    }
+
+    public static function saveRoom(int $resortId, ?int $roomId, array $data): void
+    {
+        $pdo = Database::requireConnection();
+        if ($roomId !== null && $roomId > 0) {
+            $stmt = $pdo->prepare(
+                'UPDATE `rooms` SET `name` = ?, `size_label` = ?, `occupancy_label` = ?, `description` = ?, `image_path` = ?, `image_alt` = ?, `sort_order` = ? WHERE `id` = ? AND `resort_id` = ?'
+            );
+            $stmt->execute([
+                trim((string) $data['name']),
+                trim((string) ($data['size_label'] ?? '')),
+                trim((string) ($data['occupancy_label'] ?? '')),
+                trim((string) ($data['description'] ?? '')) ?: null,
+                trim((string) ($data['image_path'] ?? '')) ?: null,
+                trim((string) ($data['image_alt'] ?? '')) ?: null,
+                (int) ($data['sort_order'] ?? 1),
+                $roomId,
+                $resortId,
+            ]);
+            return;
+        }
+        $slug = HtmlSanitizer::slugify((string) $data['name']) ?: ('room-' . time());
+        $stmt = $pdo->prepare(
+            'INSERT INTO `rooms` (`resort_id`, `name`, `slug`, `size_label`, `occupancy_label`, `description`, `image_path`, `image_alt`, `sort_order`, `is_active`)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+        );
+        $stmt->execute([
+            $resortId,
+            trim((string) $data['name']),
+            $slug . '-' . substr(bin2hex(random_bytes(2)), 0, 4),
+            trim((string) ($data['size_label'] ?? '')),
+            trim((string) ($data['occupancy_label'] ?? '')),
+            trim((string) ($data['description'] ?? '')) ?: null,
+            trim((string) ($data['image_path'] ?? '')) ?: null,
+            trim((string) ($data['image_alt'] ?? '')) ?: null,
+            (int) ($data['sort_order'] ?? 1),
+        ]);
+    }
+
+    public static function deleteRoom(int $resortId, int $roomId): void
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('DELETE FROM `rooms` WHERE `id` = ? AND `resort_id` = ?');
+        $stmt->execute([$roomId, $resortId]);
+    }
+
+    public static function deleteResort(int $id): void
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('DELETE FROM `resorts` WHERE `id` = ?');
+        $stmt->execute([$id]);
     }
 
     private static function fallbackResorts(): array
