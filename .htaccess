@@ -8,12 +8,16 @@ Options -Indexes
 </IfModule>
 
 # Block direct HTTP access to sensitive files and internal artifacts
-<FilesMatch "(^\.env|^\.git|\.sql$|\.log$|\.zip$)">
+<FilesMatch "(^\.env|^\.git|^\.ht|\.sql$|\.log$|\.zip$|\.key$|\.pem$)">
     Require all denied
 </FilesMatch>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Block .git directory & all subpaths plus hidden .env files before any redirect or routing
+    RewriteRule ^\.git(/|$) - [F,L]
+    RewriteRule (^|/)\.env(\.|$) - [F,L]
 
     # Enforce HTTPS in production (Hostinger / proxy-aware; skips localhost/127.0.0.1 to prevent local loops)
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
@@ -21,10 +25,10 @@ Options -Indexes
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-    # Block direct access to internal folders & admin internals
-    RewriteRule ^(config|includes|views|docs|dist)/ - [F,L]
-    RewriteRule ^admin/(controllers|views)/ - [F,L]
-    RewriteRule ^database/migrations/ - [F,L]
+    # Block direct access to internal folders & admin internals (database/ kept open for migration execution)
+    RewriteRule ^(config|includes|views|docs|dist)(/|$) - [F,L]
+    RewriteRule ^admin/(controllers|views)(/|$) - [F,L]
+    RewriteRule ^database/migrations(/|$) - [F,L]
 
     # Dynamic SEO endpoints
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
