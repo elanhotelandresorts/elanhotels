@@ -1,0 +1,53 @@
+# ÉLAN Jawai — Apache / Hostinger hPanel Configuration
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Block direct HTTP access to sensitive files and internal artifacts
+<FilesMatch "(^\.env|^\.git|\.sql$|\.log$|\.zip$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Enforce HTTPS in production (Hostinger / proxy-aware; skips localhost/127.0.0.1 to prevent local loops)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Block direct access to internal folders
+    RewriteRule ^(config|includes|views|docs|dist)/ - [F,L]
+    RewriteRule ^database/migrations/ - [F,L]
+
+    # Dynamic SEO endpoints
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+
+    # Dynamic JS data endpoints backed by MySQL (backwards-compatible .js aliases)
+    RewriteRule ^assets/data/resorts\.js$ assets/data/resorts.php [L]
+    RewriteRule ^assets/data/site-settings\.js$ assets/data/site-settings.php [L]
+
+    # Canonical home redirect: /index.html -> /
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    # Serve existing static assets (CSS, JS, images, PDFs) and real directories directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Canonical 301 redirect: clean extensionless alias /slug -> /slug.html (preserves canonical SEO & premium.js transitions)
+    RewriteCond %{REQUEST_URI} !^/(admin|database|assets|uploads)(/|$) [NC]
+    RewriteRule ^([a-zA-Z0-9\-]+)/?$ /$1.html [R=301,L]
+
+    # Route all .html page URLs to Core PHP front controller
+    RewriteRule ^([a-zA-Z0-9\-]+)\.html$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+ErrorDocument 404 /index.php?route=404

@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+config/local.php
+
+# Logs, caches & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+/storage/logs/
+/storage/cache/
+
+# Local IDE & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives & staging build outputs
+ELAN-website-html.zip
+/dist/
+
+# User uploads (preserve security .htaccess)
+uploads/*
+!uploads/.htaccess

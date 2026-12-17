@@ -1,0 +1,58 @@
+/* ---------- Mobile menu + WhatsApp bar (all sizes: hidden on desktop) ---------- */
+.m-menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer}
+#m-menu{font-family:Manrope,system-ui,sans-serif;position:fixed;inset:0;z-index:90;background:#0E2A3D;color:#fff;display:flex;flex-direction:column;padding:22px 24px 32px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+#m-menu.open{transform:none;visibility:visible}
+#m-menu .top{display:flex;justify-content:space-between;align-items:center}
+#m-menu .top img{height:40px;width:auto}
+#m-menu .top button{width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:none;color:#fff;font-size:22px;cursor:pointer}
+#m-menu nav{display:flex;flex-direction:column;margin-top:36px}
+#m-menu nav a{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;line-height:1.2;color:#fff;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+#m-menu .sub{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px}
+#m-menu .sub a{color:#C9D6DC}
+#m-menu .wa{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#fff;color:#0E2A3D;font-weight:700;text-decoration:none}
+#m-bar{display:none}
+
+@media (max-width:760px){
+  .m-menu-btn{display:flex}
+  header nav > a.pill{display:none !important}
+  header nav{left:12px !important;right:12px !important;top:12px !important;padding:8px 10px 8px 14px !important}
+  header nav img{height:36px !important}
+  #m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(252,250,246,.96);backdrop-filter:blur(8px);border-top:1px solid #E2DCD0}
+  #m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:#0E2A3D;color:#fff;font:700 15px Manrope,system-ui,sans-serif;text-decoration:none}
+  body{padding-bottom:76px}
+  #elan-sound{bottom:86px;left:12px}
+
+  /* page frame */
+  .page{padding:8px !important}
+  .page [style*="padding:56px"], .page [style*="padding:64px"], .page [style*="72px 64px"], .page [style*="48px 56px"],
+  .page [style*="56px 64px"], .page [style*="40px 64px"], .page [style*="44px 64px"], .page [style*="32px 56px"],
+  .page [style*="36px 64px"], .page [style*="padding:28px"], .page [style*="padding:32px"]{padding:32px 20px !important}
+  .page section, .page header{border-radius:14px !important}
+
+  /* heroes: stack content under the menu bar instead of absolute positions */
+  .page header[style]{height:auto !important;min-height:560px;display:flex !important;flex-direction:column;justify-content:flex-end;padding:100px 20px 28px !important}
+  .page header > div[style*="position:absolute"]:not([style*="inset:0"]),
+  .page header > form[style*="position:absolute"]{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;transform:none !important;width:auto !important;max-width:none !important;margin-top:18px}
+  .page header button[data-act]{display:none !important}
+  .page header > [data-picture-slot]{padding:80px 16px !important;font-size:11px !important}
+  .page header form a{flex:1 1 100% !important}
+
+  /* type */
+  .page h1:not(.kicker), .page .display{font-size:clamp(38px,11vw,52px) !important}
+  .page h2.serif{font-size:clamp(30px,8.4vw,40px) !important}
+  .page p.serif:not(.display){font-size:24px !important}
+
+  /* grids */
+  .page [style*="minmax(420px"], .page [style*="minmax(380px"], .page [style*="minmax(360px"], .page [style*="minmax(320px"]{grid-template-columns:1fr !important}
+  .page [style*="repeat(4,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .page [style*="grid-auto-rows:240px"]{grid-auto-rows:150px !important}
+  .page [style*="repeat(3,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .page [style*="height:280px;border-radius:12px"]{height:200px !important}
+  .page [style*="min-height:520px"]{min-height:380px !important}
+
+  /* misc */
+  .page aside{position:static !important}
+  .page nav[aria-label="On this page"]{position:static !important}
+  .page [style*="aspect-ratio:16 / 7"]{aspect-ratio:4 / 3 !important}
+  .page footer [style*="justify-content:space-between"]{flex-direction:column;align-items:flex-start !important}
+}
