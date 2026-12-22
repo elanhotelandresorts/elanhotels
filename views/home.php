@@ -40,10 +40,10 @@ require ELAN_ROOT . '/includes/partials/head.php';
 
 <!-- HERO — CINEMATIC LEOPARD BACKGROUND VIDEO -->
 <header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1060px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
-<video id="home-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/resorts/luxuria/hero-exterior-cottages.jpg" aria-label="Wilderness leopard walking — ÉLAN Hotels &amp; Resorts" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none">
+<video id="home-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/resorts/luxuria/hero-exterior-cottages.jpg" aria-label="Wilderness leopard walking — ÉLAN Hotels &amp; Resorts" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12);transform-origin:30% 30%;filter:contrast(1.04) saturate(1.05);pointer-events:none">
 <source src="assets/video/kadambagh-leopard-hero.mp4" type="video/mp4">
 </video>
-<div style="position:absolute;inset:0;background:rgba(38,37,34,0.44);pointer-events:none"></div><div class="hero-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,0.16) 0%,rgba(24,23,21,0) 22%,rgba(24,23,21,0) 64%,rgba(24,23,21,0.46) 100%);pointer-events:none"></div>
 <?php
 $navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'Enquire Now', 'wa_dyn' => true];
 require ELAN_ROOT . '/includes/partials/nav.php';
