@@ -38,23 +38,24 @@ require ELAN_ROOT . '/includes/partials/head.php';
 ?>
 <div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box">
 
-<!-- HERO -->
+<!-- HERO — CINEMATIC LEOPARD BACKGROUND VIDEO -->
 <header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1060px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
-<div class="hero-slides" data-hero style="position:absolute;inset:0">
-<?php foreach ($heroSlides as $idx => $s): ?>
-<div class="hero-slide<?= $idx === 0 ? ' on' : '' ?>" data-caption="<?= e($s['caption'] ?? '') ?>"><img width="<?= (int) ($s['width'] ?? 1800) ?>" height="<?= (int) ($s['height'] ?? 1200) ?>" src="<?= e($s['file_path']) ?>" alt="<?= e($s['alt_text'] ?? '') ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"<?= $idx === 0 ? ' fetchpriority="high"' : '' ?> decoding="async"></div>
-<?php endforeach; ?>
-</div>
-<div style="position:absolute;inset:0;background:rgba(38,37,34,0.42);pointer-events:none"></div><div class="hero-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
-<div class="hero-ctrl"><span class="hero-count" aria-live="polite"><b>01</b> / <?= sprintf('%02d', $slideCount) ?> · <span class="hero-cap"><?= e($firstCap) ?></span></span><div class="hero-dots" role="group" aria-label="Background photos"><?php foreach ($heroSlides as $idx => $s): ?><button type="button" class="hero-dot" aria-label="Show photo <?= $idx + 1 ?>: <?= e($s['caption'] ?? '') ?>"<?= $idx === 0 ? ' aria-current="true"' : '' ?>><i></i></button><?php endforeach; ?></div></div>
+<video id="home-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/resorts/luxuria/hero-exterior-cottages.jpg" aria-label="Wilderness leopard walking — ÉLAN Hotels &amp; Resorts" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none">
+<source src="assets/video/kadambagh-leopard-hero.mp4" type="video/mp4">
+</video>
+<div style="position:absolute;inset:0;background:rgba(38,37,34,0.44);pointer-events:none"></div><div class="hero-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 <?php
 $navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'Enquire Now', 'wa_dyn' => true];
 require ELAN_ROOT . '/includes/partials/nav.php';
 ?>
-<div style="position:absolute;left:56px;bottom:150px;max-width:680px">
-<h1 class="kicker" style="margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;color:#FAF9F6">ÉLAN BY DSR HOTELS &amp; GROUP · RAJASTHAN</h1>
-<p class="serif display" style="margin:0;font-size:clamp(46px,6vw,82px);line-height:1.02;font-weight:500">Stay where the <i>wilderness</i> finds its luxury.</p>
-<p style="margin:18px 0 0;font-size:17px;color:#FAF9F6;max-width:540px">Intimate luxury resorts across Rajasthan's iconic wildlife landscapes — Jawai and Sariska. Choose your destination and connect directly with our hospitality team.</p>
+<div style="position:absolute;left:56px;bottom:146px;max-width:700px">
+<h1 class="kicker" style="margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;color:#FAF9F6">ÉLAN HOTELS &amp; RESORTS</h1>
+<p class="serif display" style="margin:0;font-size:clamp(48px,6.2vw,86px);line-height:1.02;font-weight:500">Discover <i>Extraordinary.</i></p>
+<p style="margin:16px 0 0;font-size:18px;color:#FAF9F6;max-width:560px">Three distinctive destinations. One unforgettable hospitality experience.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+<a href="#stays" class="pill" style="background:#641B32;color:#FFFFFF;min-height:46px;padding:0 26px;font-size:13px;letter-spacing:0.08em">EXPLORE OUR RESORTS</a>
+<a href="dsr-group.html" class="pill" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.55);min-height:46px;padding:0 26px;font-size:13px;letter-spacing:0.08em">DISCOVER ÉLAN</a>
+</div>
 </div>
 <form aria-label="Plan your stay" style="position:absolute;left:56px;right:56px;bottom:40px;max-width:920px;display:flex;flex-wrap:wrap;align-items:stretch;border-radius:10px;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 34px rgba(24,23,21,0.22)">
 <label class="fld">Where<select name="resort" data-field><option>Any ÉLAN resort</option><?php foreach ($resorts as $r): ?><option><?= e($r['name']) ?></option><?php endforeach; ?></select></label>
@@ -294,4 +295,14 @@ $footerVariant = 'home';
 require ELAN_ROOT . '/includes/partials/footer.php';
 ?>
 </div>
+<script>
+(function () {
+  var hv = document.getElementById('home-hero-video');
+  if (!hv) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hv.pause();
+    hv.removeAttribute('autoplay');
+  }
+})();
+</script>
 <?php require ELAN_ROOT . '/includes/partials/scripts.php'; ?>
