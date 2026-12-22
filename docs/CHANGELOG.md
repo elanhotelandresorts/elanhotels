@@ -34,6 +34,10 @@
   - Verified contact settings: Phone/WhatsApp `+91 77377 59884` (`917737759884`), Email `contact@dsrgroup.org.in`, Address `Mantri Mod, Jawai Bandh, Jivda, Rajasthan 306126`.
   - Accommodation categories: *The Leopard Royale Suite* (`603 sq. ft. · 2 units · 1 King Bed · Max 3 guests · Mountain / Garden View`) and *The Imperial Pool Villa* (`646 sq. ft. · 2 units · 1 King Bed · Max 3 guests · Pool / Nature View`).
   - Full Luxuria editorial sections in `views/resort.php`: Hero (`Where Wilderness Meets Refined Luxury` + dual CTAs), Introduction (`Discover the Art of Wild Serenity`), Categorized Amenities, *Mountain View Dining* (with hours & highlights), Experiences, Signature Resort Moments (Candlelight Dinner, Folk Music, Seasonal Evening Programmes), Discover Jawai, Location with Airport/Railway/Bus distances, and Final Booking CTA.
+- Integrated verified production copy and contact details for **ÉLAN Vanya Jawai** via `database/migrations/010_update_elan_vanya_production_content.sql`:
+  - Verified contact & address: Phone/WhatsApp `+91 6377455883` (`916377455883`), Email `elanvanya@gmail.com`, Address `Jawai Bandh, Near Pola Hill, Kothar, Sumerpur, Rajasthan 306126` (Airport ~147 km, Railway ~21 km, Bus Stand ~25 km).
+  - Accommodation categories: *Superior Room Suite* (`600 sq. ft. · 1 King Bed · Max 3 adults · Private Balcony`) and *Presidential Family Suites* (`700 sq. ft. · 2 King Beds · Max 6 adults · Garden View`).
+  - Full Vanya editorial sections in `views/resort.php`: Hero (`Where the Wild Finds Its Luxury.`), Introduction (`An Escape Into the Heart of Jawai`), 8-point Resort Highlights, Accommodation, 4-category Amenities, Leisure Experiences (*Infinity Pool*, *Gaming Zone*, *Kids Play Area*), *Dune & Flame* Dining, Signature Resort Moments (*Folk Music*, *Live Kitchen*, *Candlelight Dinner*, *Pottery*, *Horse Riding*, *Mountain Hi-Tea*), Wildlife & Nature, Location, and Final Booking CTA.
 - Synced fallback defaults in `includes/repositories/ResortRepository.php` and `includes/repositories/SettingsRepository.php`.
 
 ## Brand Redesign & Production Readiness (2026-12-22)
