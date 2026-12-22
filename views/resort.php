@@ -37,12 +37,19 @@ $editorialFeatures = array_values(array_filter($resortGallery ?? [], static func
 }));
 ?>
 <header style="position:relative;max-width:1392px;margin:0 auto;height:620px;border-radius:20px 20px 0 0;overflow:hidden;background:#262522;color:#FFFFFF">
+<?php if ($isKadambagh): ?>
+<video id="kadambagh-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg" aria-label="Wilderness leopard walking — ÉLAN Kadambagh Sariska" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none">
+<source src="assets/video/kadambagh-leopard-hero.mp4" type="video/mp4">
+</video>
+<div style="position:absolute;inset:0;background:rgba(38,37,34,0.48);pointer-events:none"></div>
+<?php else: ?>
 <?php for ($si = 0; $si < 3; $si++):
     $sl = $heroSlides[$si] ?? null;
 ?>
 <div data-slide="<?= $si ?>" data-picture-slot style="position:absolute;inset:0;background:#262522;color:#DFD7CE;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;font-size:13px;opacity:<?= $si === 0 ? '1' : '0' ?>;transition:opacity 1s ease"><?php if ($sl): ?><img src="<?= e($sl['file_path']) ?>" alt="<?= e($sl['alt_text'] ?? $name) ?>" width="<?= (int) ($sl['width'] ?? 1920) ?>" height="<?= (int) ($sl['height'] ?? 1280) ?>" loading="<?= $si === 0 ? 'eager' : 'lazy' ?>"<?= $si === 0 ? ' fetchpriority="high"' : '' ?> decoding="async" style="object-position:center 55%"><?php else: ?>Photo <?= $si + 1 ?> — <?= e($name) ?><?php endif; ?></div>
 <?php endfor; ?>
 <div style="position:absolute;inset:0;background:rgba(38,37,34,0.42);pointer-events:none"></div>
+<?php endif; ?>
 <?php
 $navConfig = [
     'variant' => 'resort',
@@ -54,8 +61,10 @@ $navConfig = [
 ];
 require ELAN_ROOT . '/includes/partials/nav.php';
 ?>
+<?php if (!$isKadambagh): ?>
 <button aria-label="Previous photo" data-act="prev" style="position:absolute;z-index:3;left:24px;top:50%;width:44px;height:44px;border-radius:50%;border:0;background:#641B32;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button aria-label="Next photo" data-act="next" style="position:absolute;z-index:3;right:24px;top:50%;width:44px;height:44px;border-radius:50%;border:0;background:#641B32;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+<?php endif; ?>
 <div style="position:absolute;left:24px;right:24px;top:<?= ($isLuxuria || $isVanya) ? '155px' : '220px' ?>;text-align:center;max-width:820px;margin:0 auto">
 <nav aria-label="Breadcrumb" style="font-size:13px;color:#FAF9F6;margin-bottom:10px"><a href="index.html" style="color:#FAF9F6">Home</a> / <a href="resorts.html" style="color:#FAF9F6">Our resorts</a> / <?= e($name) ?></nav>
 <div style="font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#DFD7CE"><?= e($resort['hero_kicker'] ?? 'your Jawai retreat') ?></div>
@@ -81,7 +90,9 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <button type="button" class="pill" data-open-gallery="<?= e($slug) ?>" style="margin-top:22px;border:1px solid rgba(255,255,255,0.7);color:#FFFFFF;background:rgba(38,37,34,0.40);min-height:40px;font-family:inherit;cursor:pointer">View all photos</button>
 <?php endif; ?>
 </div>
+<?php if (!$isKadambagh): ?>
 <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center"><button aria-label="Show photo 1" data-active="1" data-grp="dots" data-i="0" style="width:28px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:#FFFFFF"></span></button><button aria-label="Show photo 2" data-grp="dots" data-i="1" style="width:28px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.45)"></span></button><button aria-label="Show photo 3" data-grp="dots" data-i="2" style="width:28px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.45)"></span></button></div>
+<?php endif; ?>
 </header>
 
 <!-- TABS -->
@@ -450,5 +461,13 @@ document.querySelectorAll('[data-grp="tabs"][data-scroll-to]').forEach(function 
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
+(function () {
+  var hv = document.getElementById('kadambagh-hero-video');
+  if (!hv) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hv.pause();
+    hv.removeAttribute('autoplay');
+  }
+})();
 </script>
 <?php require ELAN_ROOT . '/includes/partials/scripts.php'; ?>

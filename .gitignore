@@ -26,7 +26,8 @@ ELAN-website-html.zip
 Kadam Bagh*.zip
 Luxuria images/
 vanya images/
-*.mp4
+/*.mp4
+!assets/video/*.mp4
 /dist/
 
 # User uploads (preserve security .htaccess)
