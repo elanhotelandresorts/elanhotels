@@ -1,138 +1,251 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 /**
- * Home Page View (/)
+ * Home Page View (/) — Warm White, Charcoal & Restrained Burgundy Identity
  * Expects: $settings, $baseUrl, $pageMeta, $resorts, $heroSlides, $homeFaqs, $testimonial
  */
-$waNum = $settings['whatsapp_number'] ?? '91XXXXXXXXXX';
-$defaultWaMsg = "Hi ÉLAN team,\n\nI'm looking at a stay with you in Jawai.\nArriving: dates flexible\nWho's coming: 2 adults\n\nCould you share availability, room options and prices?\n\nThanks!";
+$waNum = $settings['whatsapp_number'] ?? '917737759884';
+$defaultWaMsg = "Hi ÉLAN team,\n\nI'm looking at a stay with ÉLAN Hotels & Resorts.\nArriving: dates flexible\nWho's coming: 2 adults\n\nCould you share availability, room options and prices?\n\nThanks!";
 $defaultWaHref = wa_url($waNum, $defaultWaMsg);
 $slideCount = count($heroSlides);
-$firstCap = $heroSlides[0]['caption'] ?? 'The resort at dusk';
+$firstCap = $heroSlides[0]['caption'] ?? 'ÉLAN by DSR Hotels & Group';
+
+// Load CMS-configured Owner's Note (renders publicly ONLY when explicitly published & approved in CMS)
+$ownerPublished = (($settings['owner_note_published'] ?? '0') === '1')
+    && trim((string) ($settings['owner_note_quote'] ?? '')) !== ''
+    && trim((string) ($settings['owner_note_name'] ?? '')) !== '';
+
+// Load Moments at ÉLAN video showcase items (CMS JSON overrides config/moments.php)
+$momentsItems = [];
+if (!empty($settings['moments_videos_json'])) {
+    $decoded = json_decode((string) $settings['moments_videos_json'], true);
+    if (is_array($decoded) && $decoded !== []) {
+        $momentsItems = $decoded;
+    }
+}
+if ($momentsItems === []) {
+    $momentsItems = require ELAN_ROOT . '/config/moments.php';
+}
+
+// Only display guest testimonial if it contains real approved text (no bracketed placeholders)
+$hasRealTestimonial = is_array($testimonial)
+    && trim((string) ($testimonial['quote'] ?? '')) !== ''
+    && !str_contains((string) $testimonial['quote'], '[')
+    && !str_contains((string) ($testimonial['guest_name'] ?? ''), '[');
 
 require ELAN_ROOT . '/includes/partials/head.php';
 ?>
-<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#252124;background:#FFFFFF;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box">
+<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box">
 
 <!-- HERO -->
-<header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1100px;border-radius:18px;overflow:hidden;background:#641B32;color:#FFFFFF">
+<header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1060px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
 <div class="hero-slides" data-hero style="position:absolute;inset:0">
 <?php foreach ($heroSlides as $idx => $s): ?>
 <div class="hero-slide<?= $idx === 0 ? ' on' : '' ?>" data-caption="<?= e($s['caption'] ?? '') ?>"><img width="<?= (int) ($s['width'] ?? 1800) ?>" height="<?= (int) ($s['height'] ?? 1200) ?>" src="<?= e($s['file_path']) ?>" alt="<?= e($s['alt_text'] ?? '') ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"<?= $idx === 0 ? ' fetchpriority="high"' : '' ?> decoding="async"></div>
 <?php endforeach; ?>
 </div>
-<div style="position:absolute;inset:0;background:rgba(66,16,32,0.44);pointer-events:none"></div><div class="hero-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<div style="position:absolute;inset:0;background:rgba(38,37,34,0.42);pointer-events:none"></div><div class="hero-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 <div class="hero-ctrl"><span class="hero-count" aria-live="polite"><b>01</b> / <?= sprintf('%02d', $slideCount) ?> · <span class="hero-cap"><?= e($firstCap) ?></span></span><div class="hero-dots" role="group" aria-label="Background photos"><?php foreach ($heroSlides as $idx => $s): ?><button type="button" class="hero-dot" aria-label="Show photo <?= $idx + 1 ?>: <?= e($s['caption'] ?? '') ?>"<?= $idx === 0 ? ' aria-current="true"' : '' ?>><i></i></button><?php endforeach; ?></div></div>
 <?php
-$navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'WhatsApp us', 'wa_dyn' => true];
+$navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'Enquire Now', 'wa_dyn' => true];
 require ELAN_ROOT . '/includes/partials/nav.php';
 ?>
-<div style="position:absolute;left:56px;bottom:150px;max-width:640px">
-<h1 class="kicker" style="margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:#F3E6EA">Luxury resorts in Jawai, Rajasthan</h1><p class="serif display" style="margin:0;font-size:clamp(48px,6vw,82px);line-height:1;font-weight:500">Stay where the <i>leopards</i> live.</p>
-<p style="margin:18px 0 0;font-size:17px;color:#F6EFF1;max-width:500px">Two resorts among the granite hills of Jawai, where leopards still walk the ridges at dusk. Choose your dates and a member of our team will write back personally.</p>
+<div style="position:absolute;left:56px;bottom:150px;max-width:680px">
+<h1 class="kicker" style="margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;color:#FAF9F6">ÉLAN BY DSR HOTELS &amp; GROUP · RAJASTHAN</h1>
+<p class="serif display" style="margin:0;font-size:clamp(46px,6vw,82px);line-height:1.02;font-weight:500">Stay where the <i>wilderness</i> finds its luxury.</p>
+<p style="margin:18px 0 0;font-size:17px;color:#FAF9F6;max-width:540px">Intimate luxury resorts across Rajasthan's iconic wildlife landscapes — Jawai and Sariska. Choose your destination and connect directly with our hospitality team.</p>
 </div>
-<form aria-label="Plan your stay" style="position:absolute;left:56px;right:56px;bottom:40px;max-width:900px;display:flex;flex-wrap:wrap;align-items:stretch;border-radius:10px;overflow:hidden;background:#FFFFFF;box-shadow:0 8px 30px rgba(0,0,0,0.18)">
-<label class="fld">Where<select name="resort" data-field><option>Either resort</option><?php foreach ($resorts as $r): ?><option><?= e($r['name']) ?></option><?php endforeach; ?></select></label>
-<label class="fld" style="border-left:1px solid #E9E3E5">Arriving<input type="date" name="checkIn" data-field></label>
-<label class="fld" style="border-left:1px solid #E9E3E5">Who's coming<select name="guests" data-field><option>2 adults</option><option>Just me</option><option>Family with kids</option><option>Friends (4+)</option><option>Big group (8+)</option></select></label>
-<a href="<?= e($defaultWaHref) ?>" data-wa-dyn style="flex:0 1 210px;display:flex;align-items:center;justify-content:center;background:#641B32;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;min-height:64px">Ask about dates</a>
+<form aria-label="Plan your stay" style="position:absolute;left:56px;right:56px;bottom:40px;max-width:920px;display:flex;flex-wrap:wrap;align-items:stretch;border-radius:10px;overflow:hidden;background:#FFFFFF;box-shadow:0 12px 34px rgba(24,23,21,0.22)">
+<label class="fld">Where<select name="resort" data-field><option>Any ÉLAN resort</option><?php foreach ($resorts as $r): ?><option><?= e($r['name']) ?></option><?php endforeach; ?></select></label>
+<label class="fld" style="border-left:1px solid #E9E4DC">Arriving<input type="date" name="checkIn" data-field></label>
+<label class="fld" style="border-left:1px solid #E9E4DC">Who's coming<select name="guests" data-field><option>2 adults</option><option>Just me</option><option>Family with kids</option><option>Friends (4+)</option><option>Group (6+)</option></select></label>
+<a href="<?= e($defaultWaHref) ?>" data-wa-dyn style="flex:0 1 210px;display:flex;align-items:center;justify-content:center;background:#641B32;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;min-height:64px">Enquire Now</a>
 </form>
 </header>
-<div class="marquee" aria-hidden="true"><div class="mq-track"><span>Leopard safaris</span><span>✦</span><span>Rabari culture</span><span>✦</span><span>Granite hills</span><span>✦</span><span>Sunsets at Jawai Bandh</span><span>✦</span><span>Breakfast by the pool</span><span>✦</span><span>Four-poster rooms</span><span>✦</span><span>Leopard safaris</span><span>✦</span><span>Rabari culture</span><span>✦</span><span>Granite hills</span><span>✦</span><span>Sunsets at Jawai Bandh</span><span>✦</span><span>Breakfast by the pool</span><span>✦</span><span>Four-poster rooms</span><span>✦</span></div></div>
 
-<!-- NOTE FROM US -->
-<section id="note" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;border-radius:18px;padding:72px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-<div data-picture-slot="" style="flex:1 1 360px;max-width:460px;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#777177;display:flex;align-items:flex-end;padding:16px;font-size:12px;box-sizing:border-box"><img width="1200" height="1800" src="assets/img/rabari-welcome.jpg" alt="A Rabari host in a red turban at the ÉLAN entrance" loading="lazy" decoding="async"></div>
-<div style="flex:1 1 420px;max-width:600px">
-<div style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#777177">A NOTE FROM US</div>
-<p class="serif" style="margin:16px 0 0;font-size:34px;line-height:1.25;color:#641B32">“[Two or three lines in the owner's own words — why you built ÉLAN in Jawai, what you love about the place, and how you look after guests.]”</p>
-<p style="margin:22px 0 0;color:#4A4348">[One more line: something only you would say — a favourite spot, a morning ritual, the people who work with you.]</p>
-<div style="margin-top:26px;font-weight:700">[Owner name]</div>
-<div style="font-size:14px;color:#777177">[Role], ÉLAN by DSR Hotels &amp; Group</div>
-</div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>Leopard safaris</span><span>✦</span><span>Jawai Bandh</span><span>✦</span><span>Granite hills</span><span>✦</span><span>Sariska wilderness</span><span>✦</span><span>Mountain View Dining</span><span>✦</span><span>Dune &amp; Flame</span><span>✦</span><span>Leopard safaris</span><span>✦</span><span>Jawai Bandh</span><span>✦</span><span>Granite hills</span><span>✦</span><span>Sariska wilderness</span><span>✦</span><span>Mountain View Dining</span><span>✦</span><span>Dune &amp; Flame</span><span>✦</span></div></div>
 
-<!-- RESORTS -->
-<section id="stays" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;border-radius:18px;padding:72px 64px;box-sizing:border-box">
+<!-- RESORTS PORTFOLIO (LUXURIA, VANYA, KADAMBAGH) -->
+<section id="stays" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<h2 class="serif" style="margin:0;font-size:50px;line-height:1.05;color:#641B32">Two homes, <i>one wilderness</i></h2>
-<p style="margin:0;max-width:380px;color:#777177;font-size:15px">Not sure which one suits you? Message us your plans and we'll tell you honestly.</p>
+<div>
+<div class="lbl">OUR RESORTS</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:50px;line-height:1.05;color:#262522">Distinctive homes, <i>untamed landscapes</i></h2>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px;margin-top:40px">
+<p style="margin:0;max-width:400px;color:#76716A;font-size:15px">Not sure which property suits your plans? Write to our hospitality desk and we will recommend the right stay.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:40px">
 <?php foreach ($resorts as $idx => $r):
-    $bg = ($idx % 2 === 0) ? '#F2EFEC' : '#EAE4E6';
-    $fg = ($idx % 2 === 0) ? '#641B32' : '#777177';
-    $rWa = wa_url($waNum, "Hi ÉLAN team,\n\nI'm looking at {$r['name']} in Jawai.\n\nCould you share availability, room options and prices?\n\nThanks!");
+    $rPhone = preg_replace('/[^0-9]/', '', (string) ($r['phone'] ?? ''));
+    if (strlen($rPhone) === 10) $rPhone = '91' . $rPhone;
+    $rWaNum = (strlen($rPhone) >= 10) ? $rPhone : $waNum;
+    $rWa = wa_url($rWaNum, "Hi ÉLAN team,\n\nI'm looking at {$r['name']} in {$r['location']}.\n\nCould you share availability, room options and prices?\n\nThanks!");
 ?>
-<article>
-<div data-picture-slot="" style="width:100%;aspect-ratio:3 / 2;border-radius:12px;background:<?= $bg ?>;color:<?= $fg ?>;padding:14px;font-size:12px;box-sizing:border-box"><?php if (!empty($r['cover_image'])): ?><img src="<?= e($r['cover_image']) ?>" alt="<?= e($r['name']) ?> in <?= e($r['location']) ?>" loading="lazy" decoding="async"><?php else: ?><?= e($r['name']) ?> — the view guests see first<?php endif; ?></div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px"><h3 class="serif" style="margin:0;font-size:34px;color:#641B32"><?= e($r['name']) ?></h3><span style="font-size:14px;color:#777177"><?= e($r['location']) ?></span></div>
-<p style="margin:6px 0 0;color:#4A4348"><?= e($r['short_description'] ?? '') ?></p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="pill" href="<?= e($r['slug']) ?>.html" style="background:#641B32;color:#FFFFFF">See the resort</a><a class="pill" href="<?= e($rWa) ?>" style="border:1px solid #E9E3E5;color:#641B32">Ask the price</a></div>
+<article style="display:flex;flex-direction:column;background:#FAF9F6;border:1px solid #E9E4DC;border-radius:14px;overflow:hidden">
+<?php if (!empty($r['cover_image'])): ?>
+<div data-picture-slot style="width:100%;aspect-ratio:3 / 2;background:#F3EFE9"><img src="<?= e($r['cover_image']) ?>" alt="<?= e($r['name']) ?> in <?= e($r['location']) ?>" loading="lazy" decoding="async"></div>
+<?php else: ?>
+<div style="width:100%;aspect-ratio:3 / 2;background:#F3EFE9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#76716A">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#641B32"><?= e($r['location_full'] ?? $r['location']) ?></div>
+<div class="serif" style="font-size:30px;color:#262522;margin-top:6px"><?= e($r['name']) ?></div>
+<div style="font-size:12px;margin-top:6px">Curated photography managed in CMS</div>
+</div>
+<?php endif; ?>
+<div style="padding:22px;flex:1;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 class="serif" style="margin:0;font-size:32px;color:#262522"><?= e($r['name']) ?></h3><span style="font-size:13px;font-weight:600;color:#80664E"><?= e($r['location']) ?></span></div>
+<p style="margin:8px 0 0;color:#4D4A45;font-size:15px;flex:1"><?= e($r['short_description'] ?? '') ?></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="pill" href="<?= e($r['slug']) ?>.html" style="background:#641B32;color:#FFFFFF;min-height:42px">Explore Resort</a><a class="pill" href="<?= e($rWa) ?>" style="border:1px solid #262522;color:#262522;min-height:42px">Enquire</a></div>
+</div>
 </article>
 <?php endforeach; ?>
 </div>
 </section>
 
-<!-- THINGS TO DO -->
-<section id="jawai" style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:18px;padding:72px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:56px">
-<div style="flex:1 1 460px;position:relative;min-height:520px;border-radius:12px;overflow:hidden;background:#421020">
-<div data-picture-slot="" style="position:absolute;inset:0;background:#421020;color:#EAE0E3;padding:14px;font-size:12px"><img width="1200" height="1800" src="assets/img/safari-jeep.jpg" alt="The ÉLAN safari jeep, ready for a drive" loading="eager" fetchpriority="high" decoding="async"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;padding:26px;background:rgba(66,16,32,0.70);pointer-events:none">
-<div class="serif" style="font-size:34px">Leopard safari</div>
-<div style="font-size:15px;color:#F6EFF1">Early morning and late afternoon drives with local guides. [Timings, and whether it's included.]</div>
+<!-- MOMENTS AT ÉLAN — INFINITE 9:16 VERTICAL VIDEO SHOWCASE -->
+<section id="moments" class="moments-sec" style="max-width:1400px;margin:20px auto 0;background:#F3EFE9;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<div>
+<div class="lbl">VISUAL STORIES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:48px;line-height:1.05;color:#262522">Moments at <i>ÉLAN</i></h2>
+<p style="margin:10px 0 0;max-width:540px;color:#4D4A45;font-size:15px">A glimpse into the experiences, destinations and moments that make every ÉLAN stay memorable.</p>
+</div>
+<div class="moments-nav">
+<button type="button" data-moments-prev aria-label="Previous moment"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" data-moments-next aria-label="Next moment"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 </div>
-<div style="flex:1 1 380px">
-<h2 class="serif" style="margin:0;font-size:50px;line-height:1.05">Days shaped by <i>the wild</i></h2>
-<p style="margin:14px 0 0;color:#EAE0E3">Most guests come for the leopards and end up remembering the people. Here's what we can arrange.</p>
-<div style="margin-top:28px;border-top:1px solid rgba(255,255,255,0.18)">
-<a href="experiences.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none"><div data-picture-slot="" style="width:76px;height:76px;flex:none;border-radius:8px;background:#521629;color:#EAE0E3;font-size:10px;padding:6px;box-sizing:border-box">Horse</div><div><div style="font-weight:700">Horse riding</div><div style="font-size:14px;color:#EAE0E3">Slow rides through fields and village tracks</div></div></a>
-<a href="experiences.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none"><div data-picture-slot="" style="width:76px;height:76px;flex:none;border-radius:8px;background:#521629;color:#EAE0E3;font-size:10px;padding:6px;box-sizing:border-box"><img width="1200" height="1800" src="assets/img/rabari-welcome.jpg" alt="A Rabari host in a red turban at the ÉLAN entrance" loading="lazy" decoding="async"></div><div><div style="font-weight:700">Meet the Rabari</div><div style="font-size:14px;color:#EAE0E3">The herding community who've shared these hills with leopards for generations</div></div></a>
-<a href="experiences.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none"><div data-picture-slot="" style="width:76px;height:76px;flex:none;border-radius:8px;background:#521629;color:#EAE0E3;font-size:10px;padding:6px;box-sizing:border-box">Pottery</div><div><div style="font-weight:700">Pottery &amp; local crafts</div><div style="font-size:14px;color:#EAE0E3">Sit at the wheel with a village potter</div></div></a>
-<a href="experiences.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none"><div data-picture-slot="" style="width:76px;height:76px;flex:none;border-radius:8px;background:#521629;color:#EAE0E3;font-size:10px;padding:6px;box-sizing:border-box">Dam</div><div><div style="font-weight:700">Sunset at Jawai Bandh</div><div style="font-size:14px;color:#EAE0E3">Birds on the water in winter, and the light on the hills</div></div></a>
+<div class="moments-viewport" data-moments-viewport aria-label="Moments at ÉLAN video carousel">
+<div class="moments-track" data-moments-track>
+<?php foreach ($momentsItems as $m):
+    $hasVideo = !empty($m['video_url']);
+    $extUrl = trim((string) ($m['external_url'] ?? ''));
+?>
+<article class="moment-card">
+<div class="moment-media">
+<?php if ($hasVideo): ?>
+<video data-src="<?= e((string) $m['video_url']) ?>" poster="<?= e((string) ($m['poster'] ?? '')) ?>" muted loop playsinline preload="none" aria-label="<?= e((string) ($m['title'] ?? 'Moment at ÉLAN')) ?>"></video>
+<div class="moment-controls">
+<button type="button" class="moment-btn" data-moment-play aria-label="Pause video">❚❚</button>
+<button type="button" class="moment-btn" data-moment-mute aria-label="Unmute video">🔇</button>
+</div>
+<?php else: ?>
+<img src="<?= e((string) ($m['poster'] ?? 'assets/img/resorts/luxuria/poolside-breakfast-view.jpg')) ?>" alt="<?= e((string) ($m['caption'] ?? $m['title'] ?? 'Moment at ÉLAN')) ?>" loading="lazy" decoding="async">
+<?php endif; ?>
+<div class="moment-overlay">
+<div class="moment-tag"><?= e((string) ($m['property'] ?? 'ÉLAN Hotels & Resorts')) ?></div>
+<div class="moment-title"><?= e((string) ($m['title'] ?? '')) ?></div>
 </div>
 </div>
-</section>
-
-<!-- GETTING HERE + REVIEWS -->
-<section id="getting-here" style="max-width:1400px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px">
-<div style="background:#FAF9F7;border-radius:18px;padding:48px 56px">
-<h2 class="serif" style="margin:0;font-size:40px;color:#641B32">The road to <i>Jawai</i></h2>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px">
-<div><div style="font-size:13px;font-weight:700;color:#777177">BY AIR</div><div style="margin-top:4px">Udaipur or Jodhpur airport, then [x] hrs by road</div></div>
-<div><div style="font-size:13px;font-weight:700;color:#777177">BY TRAIN</div><div style="margin-top:4px">[Nearest station], [x] min away</div></div>
-<div><div style="font-size:13px;font-weight:700;color:#777177">PICK-UP</div><div style="margin-top:4px">[Do you arrange transfers? Say so here.]</div></div>
-<div><div style="font-size:13px;font-weight:700;color:#777177">BEST TIME</div><div style="margin-top:4px">[Your honest advice on season]</div></div>
+<div class="moment-meta">
+<span><?= e((string) ($m['caption'] ?? '')) ?></span>
+<?php if ($extUrl !== ''): ?><a href="<?= e($extUrl) ?>" target="_blank" rel="noopener noreferrer">Watch ↗</a><?php endif; ?>
 </div>
-</div>
-<div style="background:#F2EFEC;border-radius:18px;padding:48px 56px">
-<h2 class="serif" style="margin:0;font-size:40px;color:#641B32">In our guests&#39; <i>words</i></h2>
-<p class="serif" style="margin:18px 0 0;font-size:26px;line-height:1.3;font-style:italic;color:#641B32">“<?= e($testimonial['quote'] ?? '') ?>”</p>
-<div style="margin-top:12px;font-size:14px;color:#4A4348"><?= e($testimonial['guest_name'] ?? '') ?><?= !empty($testimonial['guest_city']) ? ', ' . e($testimonial['guest_city']) : '' ?> · <?= e($testimonial['source_label'] ?? 'Google review') ?></div>
-<a href="<?= e($settings['google_reviews_url'] ?? '#') ?>" style="display:inline-block;margin-top:18px;font-size:14px;font-weight:700">Read all our reviews on Google</a> · <a href="jawai-travel-guide.html" style="font-size:14px;font-weight:700">Full travel guide</a>
-</div>
-</section>
-
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:56px">
-<div style="flex:1 1 460px;min-width:0">
-<h2 class="serif" style="margin:0;font-size:44px;line-height:1.08;color:#641B32">Luxury stays and leopard safaris in <i>Jawai</i></h2>
-<p style="margin:16px 0 0;color:#4A4348">Jawai is a quiet corner of Rajasthan’s Pali district, between Udaipur and Jodhpur, known for leopards that live among granite hills close to villages and temples. ÉLAN has two resorts here: <a href="elan-luxuria.html">Élan Luxuria</a> near Jawai Bandh and <a href="elan-vanya.html">Élan Vanya</a>.</p>
-<p style="margin:14px 0 0;color:#4A4348">Guests come for the <a href="leopard-safari.html">Jawai leopard safari</a>, the Rabari herding culture and long evenings by the pool. Read our guide to the <a href="best-time-to-visit-jawai.html">best time to visit Jawai</a> or the <a href="jawai-travel-guide.html">Jawai travel guide</a> before you plan.</p>
-<ul style="margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><li><a href="leopard-safari.html" style="display:block;padding:14px 16px;border:1px solid #E9E3E5;border-radius:10px;background:#FFFFFF;text-decoration:none;color:#641B32;font-weight:600">Leopard safari<span style="display:block;font-weight:400;font-size:14px;color:#777177">Dawn and dusk drives</span></a></li><li><a href="places-to-visit-near-jawai.html" style="display:block;padding:14px 16px;border:1px solid #E9E3E5;border-radius:10px;background:#FFFFFF;text-decoration:none;color:#641B32;font-weight:600">Places near Jawai<span style="display:block;font-weight:400;font-size:14px;color:#777177">Ranakpur, Kumbhalgarh and more</span></a></li><li><a href="resorts.html" style="display:block;padding:14px 16px;border:1px solid #E9E3E5;border-radius:10px;background:#FFFFFF;text-decoration:none;color:#641B32;font-weight:600">Our resorts<span style="display:block;font-weight:400;font-size:14px;color:#777177">Compare both stays</span></a></li><li><a href="journal.html" style="display:block;padding:14px 16px;border:1px solid #E9E3E5;border-radius:10px;background:#FFFFFF;text-decoration:none;color:#641B32;font-weight:600">Journal<span style="display:block;font-weight:400;font-size:14px;color:#777177">Guides and stories</span></a></li></ul>
-</div>
-<div style="flex:1 1 420px;min-width:0">
-<h2 class="serif" style="margin:0;font-size:36px;line-height:1.1;color:#641B32">Planning a stay in Jawai</h2>
-<?php foreach ($homeFaqs as $faq): ?>
-<details style="border-bottom:1px solid #E9E3E5;padding:16px 0"><summary style="display:flex;justify-content:space-between;gap:16px"><h3 style="margin:0;font-size:17px;font-weight:600"><?= e($faq['question']) ?></h3><span aria-hidden="true" style="color:#777177">+</span></summary><p style="margin:10px 0 0;color:#4A4348"><?= e($faq['answer']) ?></p></details>
+</article>
 <?php endforeach; ?>
 </div>
 </div>
 </section>
 
-<!-- CTA -->
+<?php if ($ownerPublished): ?>
+<!-- OWNER'S NOTE / FOUNDER'S MESSAGE (CMS-controlled; published only upon management approval) -->
+<section id="note" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+<div data-picture-slot style="flex:1 1 360px;max-width:460px;aspect-ratio:4 / 5;border-radius:12px;background:#F3EFE9"><img src="<?= e((string) ($settings['owner_note_photo'] ?? 'assets/img/rabari-welcome.jpg')) ?>" alt="<?= e((string) ($settings['owner_note_name'] ?? 'Founder, ÉLAN by DSR Hotels & Group')) ?>" loading="lazy" decoding="async"></div>
+<div style="flex:1 1 420px;max-width:620px">
+<div class="lbl"><?= e((string) ($settings['owner_note_eyebrow'] ?? 'A NOTE FROM US')) ?></div>
+<?php if (!empty($settings['owner_note_heading'])): ?><h2 class="serif" style="margin:10px 0 0;font-size:38px;line-height:1.12;color:#262522"><?= e((string) $settings['owner_note_heading']) ?></h2><?php endif; ?>
+<p class="serif" style="margin:18px 0 0;font-size:32px;line-height:1.28;color:#641B32">“<?= e((string) $settings['owner_note_quote']) ?>”</p>
+<?php if (!empty($settings['owner_note_message'])): ?><p style="margin:18px 0 0;color:#4D4A45"><?= e((string) $settings['owner_note_message']) ?></p><?php endif; ?>
+<?php if (!empty($settings['owner_note_supporting'])): ?><p style="margin:12px 0 0;color:#76716A;font-size:15px"><?= e((string) $settings['owner_note_supporting']) ?></p><?php endif; ?>
+<div style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:20px;border-top:1px solid #E9E4DC">
+<div>
+<div style="font-weight:700;color:#262522"><?= e((string) $settings['owner_note_name']) ?></div>
+<div style="font-size:14px;color:#76716A"><?= e((string) ($settings['owner_note_designation'] ?? 'ÉLAN by DSR Hotels & Group')) ?></div>
+</div>
+<img src="assets/elan-logo-navy.png" alt="ÉLAN by DSR Hotels & Group" style="height:34px;width:auto;display:block">
+</div>
+</div>
+</section>
+<?php endif; ?>
+
+<!-- EXPERIENCES IN JAWAI -->
+<section id="jawai" style="max-width:1400px;margin:20px auto 0;background:#262522;color:#FAF9F6;border-radius:18px;padding:72px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 460px;position:relative;min-height:500px;border-radius:12px;overflow:hidden;background:#1C1B19">
+<div data-picture-slot style="position:absolute;inset:0"><img width="1200" height="1800" src="assets/img/safari-jeep.jpg" alt="The ÉLAN safari jeep in Jawai" loading="lazy" decoding="async"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:26px;background:rgba(38,37,34,0.72);pointer-events:none">
+<div class="serif" style="font-size:34px;color:#FFFFFF">Leopard Safari</div>
+<div style="font-size:15px;color:#DFD7CE">Morning and evening wildlife drives across Jawai's granite ridges with experienced local trackers.</div>
+</div>
+</div>
+<div style="flex:1 1 380px">
+<div style="font-size:12px;font-weight:700;letter-spacing:0.16em;color:#DFD7CE">EXPERIENCES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:48px;line-height:1.05;color:#FFFFFF">Days shaped by <i>the wild</i></h2>
+<p style="margin:14px 0 0;color:#DFD7CE">Beyond the stay, discover wildlife trails, cultural encounters and evenings beneath open skies.</p>
+<div style="margin-top:28px;border-top:1px solid rgba(255,255,255,0.16)">
+<a href="leopard-safari.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.16);color:#FFFFFF;text-decoration:none"><div style="flex:1"><div style="font-weight:700">Jawai Leopard Safari</div><div style="font-size:14px;color:#DFD7CE">Explore granite hills and rugged wilderness with local guides</div></div><span>→</span></a>
+<a href="village-culture.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.16);color:#FFFFFF;text-decoration:none"><div style="flex:1"><div style="font-weight:700">Rabari Village &amp; Pottery</div><div style="font-size:14px;color:#DFD7CE">Cultural walks, local craftsmanship and traditional folk evenings</div></div><span>→</span></a>
+<a href="nature-landscapes.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.16);color:#FFFFFF;text-decoration:none"><div style="flex:1"><div style="font-weight:700">Jawai Bandh &amp; Nature Walks</div><div style="font-size:14px;color:#DFD7CE">Riverside wildlife trails, birding and sunrise viewpoints</div></div><span>→</span></a>
+<a href="experiences.html" style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.16);color:#FFFFFF;text-decoration:none"><div style="flex:1"><div style="font-weight:700">Signature Resort Evenings</div><div style="font-size:14px;color:#DFD7CE">Candlelight dinners, mountain hi-tea, folk music and live culinary sessions</div></div><span>→</span></a>
+</div>
+</div>
+</section>
+
+<!-- GETTING TO JAWAI + PLANNING -->
+<section id="getting-here" style="max-width:1400px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px">
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:48px 56px">
+<div class="lbl">GETTING TO JAWAI</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;color:#262522">The road to <i>Jawai</i></h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px;font-size:15px">
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#80664E">BY AIR</div><div style="margin-top:4px;color:#4D4A45">Maharana Pratap Airport, Udaipur (~147–168 km)</div></div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#80664E">BY TRAIN</div><div style="margin-top:4px;color:#4D4A45">Sumerpur Jawai Bandh Railway Station (~17–21 km)</div></div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#80664E">BY ROAD</div><div style="margin-top:4px;color:#4D4A45">Sumerpur Bus Stand (~25 km) · Easy highway access</div></div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#80664E">HOSPITALITY DESK</div><div style="margin-top:4px;color:#4D4A45">24-Hour Concierge · Direct route assistance</div></div>
+</div>
+</div>
+<div style="background:#F3EFE9;border:1px solid #E9E4DC;border-radius:18px;padding:48px 56px">
+<?php if ($hasRealTestimonial): ?>
+<div class="lbl">GUEST IMPRESSIONS</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;color:#262522">In our guests' <i>words</i></h2>
+<p class="serif" style="margin:18px 0 0;font-size:26px;line-height:1.3;font-style:italic;color:#262522">“<?= e((string) $testimonial['quote']) ?>”</p>
+<div style="margin-top:12px;font-size:14px;color:#4D4A45"><?= e((string) $testimonial['guest_name']) ?><?= !empty($testimonial['guest_city']) ? ', ' . e((string) $testimonial['guest_city']) : '' ?> · <?= e((string) ($testimonial['source_label'] ?? 'Verified Guest')) ?></div>
+<?php else: ?>
+<div class="lbl">DSR HOTELS &amp; GROUP</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;color:#262522">Crafted for <i>quiet luxury</i></h2>
+<p style="margin:16px 0 0;color:#4D4A45">ÉLAN brings together intimate stone-and-terracotta architecture, regional Rajasthani dining and curated wilderness experiences across Jawai and Sariska.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+<a href="dsr-group.html" class="pill" style="background:#641B32;color:#FFFFFF;min-height:42px">About DSR Group</a>
+<a href="jawai-travel-guide.html" class="pill" style="border:1px solid #262522;color:#262522;min-height:42px">Jawai Travel Guide</a>
+</div>
+<?php endif; ?>
+</div>
+</section>
+
+<!-- PLANNING & FAQS -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 460px;min-width:0">
+<div class="lbl">EXPLORE RAJASTHAN</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:42px;line-height:1.08;color:#262522">Luxury stays and wilderness escapes in <i>Jawai &amp; Sariska</i></h2>
+<p style="margin:16px 0 0;color:#4D4A45">Discover Jawai's granite leopard hills at <a href="elan-luxuria.html">ÉLAN Luxuria</a> and <a href="elan-vanya.html">ÉLAN Vanya</a>, or explore our third destination, <a href="elan-kadambagh.html">ÉLAN Kadambagh</a> in Sariska.</p>
+<ul style="margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+<li><a href="leopard-safari.html" style="display:block;padding:14px 16px;border:1px solid #E9E4DC;border-radius:10px;background:#FAF9F6;text-decoration:none;color:#262522;font-weight:600">Leopard safari<span style="display:block;font-weight:400;font-size:13px;color:#76716A">Morning and evening drives</span></a></li>
+<li><a href="places-to-visit-near-jawai.html" style="display:block;padding:14px 16px;border:1px solid #E9E4DC;border-radius:10px;background:#FAF9F6;text-decoration:none;color:#262522;font-weight:600">Places near Jawai<span style="display:block;font-weight:400;font-size:13px;color:#76716A">Ranakpur, Kumbhalgarh &amp; more</span></a></li>
+<li><a href="resorts.html" style="display:block;padding:14px 16px;border:1px solid #E9E4DC;border-radius:10px;background:#FAF9F6;text-decoration:none;color:#262522;font-weight:600">Our resorts<span style="display:block;font-weight:400;font-size:13px;color:#76716A">Compare all properties</span></a></li>
+<li><a href="journal.html" style="display:block;padding:14px 16px;border:1px solid #E9E4DC;border-radius:10px;background:#FAF9F6;text-decoration:none;color:#262522;font-weight:600">Journal<span style="display:block;font-weight:400;font-size:13px;color:#76716A">Guides and travel stories</span></a></li>
+</ul>
+</div>
+<div style="flex:1 1 420px;min-width:0">
+<div class="lbl">FREQUENTLY ASKED</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:36px;line-height:1.1;color:#262522">Planning your stay</h2>
+<?php foreach ($homeFaqs as $faq):
+    if (str_contains((string) ($faq['answer'] ?? ''), '[') || str_contains((string) ($faq['question'] ?? ''), '[')) continue;
+?>
+<details style="border-bottom:1px solid #E9E4DC;padding:16px 0"><summary style="display:flex;justify-content:space-between;gap:16px"><h3 style="margin:0;font-size:17px;font-weight:600;color:#262522"><?= e($faq['question']) ?></h3><span aria-hidden="true" style="color:#641B32">+</span></summary><p style="margin:10px 0 0;color:#4D4A45"><?= e($faq['answer']) ?></p></details>
+<?php endforeach; ?>
+</div>
+</div>
+</section>
+
 <?php
 $ctaVariant = 'home';
 $ctaWaHref = $defaultWaHref;

@@ -1,69 +1,120 @@
-<?php
+﻿<?php
 declare(strict_types=1);
-$waNum = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp_number'] ?? '91XXXXXXXXXX')) ?: '91XXXXXXXXXX';
+
+/**
+ * DSR Hotels & Group Corporate Page (dsr-group.html)
+ * Displays verified 3-property portfolio (Luxuria, Vanya, Kadambagh) with zero fabricated stats or placeholders.
+ */
+$waNum = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp_number'] ?? '917737759884')) ?: '917737759884';
+$phoneDisplay = $settings['phone_display'] ?? '+91 77377 59884';
+$emailDisplay = $settings['email_address'] ?? 'contact@dsrgroup.org.in';
+$groupWaHref = wa_url($waNum, "Hello DSR Hotels & Group,\n\nI would like to connect regarding DSR Hotels & Group and the ÉLAN portfolio.\n\nThanks!");
+$groupResorts = ResortRepository::allActive();
+
 require ELAN_ROOT . '/includes/partials/head.php';
 ?>
-<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#252124;background:#FFFFFF;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box;position:relative">
-<header style="position:relative;max-width:1400px;margin:0 auto;height:600px;border-radius:18px;overflow:hidden;background:#641B32;color:#FFFFFF">
-<div data-picture-slot style="position:absolute;inset:0;background:#421020"><img width="1198" height="1800" src="assets/img/cottages-and-pool.jpg" alt="Terracotta cottages beside the pool at an ÉLAN resort" loading="eager" fetchpriority="high" decoding="async"></div>
-<div style="position:absolute;inset:0;background:rgba(66,16,32,0.46);pointer-events:none"></div>
+<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box;position:relative">
+
+<!-- CORPORATE HERO -->
+<header style="position:relative;max-width:1400px;margin:0 auto;height:560px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
+<div data-picture-slot style="position:absolute;inset:0;background:#262522"><img width="1920" height="1280" src="assets/img/resorts/luxuria/hero-exterior-cottages.jpg" alt="ÉLAN hospitality architecture by DSR Hotels & Group" loading="eager" fetchpriority="high" decoding="async"></div>
+<div style="position:absolute;inset:0;background:rgba(38,37,34,0.48);pointer-events:none"></div>
 <?php
-$navConfig = ['variant' => 'inner', 'wa_href' => 'https://wa.me/' . $waNum . '?text=Hi%20%C3%89LAN%20team%2C%0A%0AI\'d%20like%20to%20know%20more%20about%20DSR%20Hotels%20%26%20Group.%0A%0AThanks!'];
+$navConfig = ['variant' => 'inner', 'wa_href' => $groupWaHref];
 require ELAN_ROOT . '/includes/partials/nav.php';
 ?>
-<div style="position:absolute;left:56px;right:56px;bottom:56px;max-width:720px"><div style="font-size:14px;color:#F6EFF1;margin-bottom:14px"><a href="index.html" style="color:#F6EFF1">Home</a> / <a href="about.html" style="color:#F6EFF1">About</a> / DSR Hotels & Group</div>
-<h1 class="serif" style="margin:0;font-size:clamp(44px,5.5vw,76px);line-height:1.02">DSR Hotels & Group: <i>hospitality</i> in Jawai</h1>
-<p style="margin:16px 0 0;font-size:17px;color:#F6EFF1;max-width:560px">The group behind ÉLAN. We build and run resorts in Rajasthan’s leopard country, and look after every guest as our own.</p>
+<div style="position:absolute;left:56px;right:56px;bottom:56px;max-width:760px">
+<div style="font-size:13px;color:#FAF9F6;margin-bottom:12px"><a href="index.html" style="color:#FAF9F6">Home</a> / DSR Hotels &amp; Group</div>
+<h1 class="serif" style="margin:0;font-size:clamp(42px,5.5vw,72px);line-height:1.02">DSR Hotels &amp; <i>Group</i></h1>
+<p style="margin:16px 0 0;font-size:17px;color:#FAF9F6;max-width:620px">Building memorable hospitality experiences through distinctive destinations, thoughtful service and a passion for discovering extraordinary places.</p>
 </div>
 </header>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box;padding:48px 64px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px"><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[Year]</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Founded</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">2</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Resorts in Jawai</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[n]</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Rooms and suites</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[n]</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">People on our team</div></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div style="flex:1 1 360px;max-width:460px"><div data-picture-slot style="width:100%;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Chairman or founder portrait</div></div>
-<div style="flex:1 1 420px;min-width:0"><div class="lbl" style="color:#777177">A MESSAGE FROM OUR CHAIRMAN</div>
-<p class="serif" style="margin:16px 0 0;font-size:32px;line-height:1.28;color:#641B32">“[Two or three lines in the chairman’s own words: why DSR Hotels & Group chose hospitality, why Jawai, and what every guest should feel.]”</p>
-<div style="margin-top:22px;font-weight:700">[Chairman name]</div><div style="font-size:14px;color:#777177">Chairman, DSR Hotels & Group</div>
-<p style="margin:22px 0 0;color:#4A4348;max-width:640px">[Who DSR Hotels & Group is: the businesses it runs, where it is based and how long it has been operating. Two short sentences.]</p>
-</div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<div><div class="lbl" style="color:#777177">OUR HOTELS &amp; RESORTS</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">A small portfolio, <i>looked after closely</i></h2></div>
-<p style="margin:0px 0 0;color:#4A4348;max-width:420px">Each property has its own character. All share the same standard of care and the same direct line to our team on WhatsApp.</p></div>
-<div data-group-portfolio style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px;margin-top:40px">
-<a href="elan-luxuria.html" class="gp-card"><div data-picture-slot style="aspect-ratio:4 / 3;border-radius:12px;background:#F2EFEC"><img width="1800" height="1013" src="assets/img/resort-at-dusk.jpg" alt="Élan Luxuria at dusk" loading="lazy"></div><div class="lbl" style="margin-top:16px;font-size:12px">JAWAI BANDH, RAJASTHAN</div><h3 class="serif" style="margin:6px 0 0;font-size:32px;color:#641B32">Élan Luxuria</h3><span class="gp-more">Visit the resort →</span></a>
-<a href="elan-vanya.html" class="gp-card"><div data-picture-slot style="aspect-ratio:4 / 3;border-radius:12px;background:#EAE4E6"><img width="1198" height="1800" src="assets/img/cottages-and-pool.jpg" alt="Élan Vanya" loading="lazy"></div><div class="lbl" style="margin-top:16px;font-size:12px">JAWAI, RAJASTHAN</div><h3 class="serif" style="margin:6px 0 0;font-size:32px;color:#641B32">Élan Vanya</h3><span class="gp-more">Visit the resort →</span></a>
+
+<!-- ABOUT DSR HOTELS & GROUP -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 340px;max-width:440px">
+<img src="assets/elan-logo-navy.png" alt="ÉLAN by DSR Hotels & Group" style="height:46px;width:auto;display:block;margin-bottom:18px">
+<div class="lbl">ABOUT THE GROUP</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:42px;line-height:1.08;color:#262522">Hospitality shaped by <i>place and care</i></h2>
 </div>
-<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:22px 24px;border:1px dashed #E9E3E5;border-radius:12px"><div class="serif" style="font-size:28px;color:#641B32">Coming soon</div><div style="color:#4A4348">[Next property name and place, or remove this line.]</div></div>
+<div style="flex:1 1 460px;min-width:0;color:#4D4A45">
+<p style="margin:0">DSR Hotels &amp; Group is the hospitality group behind <strong>ÉLAN Hotels &amp; Resorts</strong>. Our focus is on creating intimate, nature-connected resorts in remarkable destinations across Rajasthan — where architecture, warm personal service and authentic local experiences come together.</p>
+<p style="margin:16px 0 0">Every ÉLAN property is designed around its natural surroundings, giving guests a calm sanctuary to unwind while connecting with the landscapes, wildlife and cultural heritage of the region.</p>
+</div>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#EAE0E3">WHAT WE STAND FOR</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#FFFFFF">Four things we <i>never trade</i></h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:40px"><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">01</div><h3 style="margin:8px 0 0;font-size:19px">Care you can feel</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">[One line in your words on how the group looks after guests.]</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">02</div><h3 style="margin:8px 0 0;font-size:19px">Respect for the land</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">[One line on protecting Jawai’s wildlife and landscape.]</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">03</div><h3 style="margin:8px 0 0;font-size:19px">Rooted in the community</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">[One line on hiring and working with local people.]</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">04</div><h3 style="margin:8px 0 0;font-size:19px">Built to last</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">[One line on how you build and maintain your properties.]</p></div></div>
+
+<!-- OUR HOSPITALITY PHILOSOPHY -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#F3EFE9;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div class="lbl">OUR HOSPITALITY PHILOSOPHY</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:44px;line-height:1.08;color:#262522">Four principles behind <i>every stay</i></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:36px">
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><div class="serif" style="font-size:22px;color:#641B32">01</div><h3 style="margin:8px 0 0;font-size:18px;color:#262522">Personal Hospitality</h3><p style="margin:8px 0 0;color:#4D4A45;font-size:15px">Direct, attentive service from first enquiry to departure, shaped around each guest's pace and preferences.</p></div>
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><div class="serif" style="font-size:22px;color:#641B32">02</div><h3 style="margin:8px 0 0;font-size:18px;color:#262522">Respect for Nature</h3><p style="margin:8px 0 0;color:#4D4A45;font-size:15px">Low-density retreats designed to harmonise with granite hills, wilderness reserves and open skies.</p></div>
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><div class="serif" style="font-size:22px;color:#641B32">03</div><h3 style="margin:8px 0 0;font-size:18px;color:#262522">Authentic Local Culture</h3><p style="margin:8px 0 0;color:#4D4A45;font-size:15px">Celebrating Rajasthan's culinary heritage, traditional folk music, craftsmanship and neighbouring communities.</p></div>
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><div class="serif" style="font-size:22px;color:#641B32">04</div><h3 style="margin:8px 0 0;font-size:18px;color:#262522">Enduring Quality</h3><p style="margin:8px 0 0;color:#4D4A45;font-size:15px">Thoughtfully maintained architecture, spacious suites and timeless editorial comfort across every property.</p></div>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">OUR JOURNEY</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">From one idea to <i>two resorts</i></h2><ol class="gp-time" style="list-style:none;margin:40px 0 0;padding:0"><li><div class="gp-year">[Year]</div><div><h3 style="margin:0;font-size:19px">DSR Hotels & Group is founded</h3><p style="margin:6px 0 0;color:#4A4348">[Where and in which business.]</p></div></li><li><div class="gp-year">[Year]</div><div><h3 style="margin:0;font-size:19px">The first land in Jawai</h3><p style="margin:6px 0 0;color:#4A4348">[How the group came to Jawai.]</p></div></li><li><div class="gp-year">[Year]</div><div><h3 style="margin:0;font-size:19px">Élan Luxuria opens</h3><p style="margin:6px 0 0;color:#4A4348">[Rooms at opening, a first-season detail.]</p></div></li><li><div class="gp-year">[Year]</div><div><h3 style="margin:0;font-size:19px">Élan Vanya opens</h3><p style="margin:6px 0 0;color:#4A4348">[What makes it different.]</p></div></li><li><div class="gp-year">Next</div><div><h3 style="margin:0;font-size:19px">What comes next</h3><p style="margin:6px 0 0;color:#4A4348">[Plans you are happy to share.]</p></div></li></ol>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">LEADERSHIP</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">The people <i>behind the group</i></h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:36px"><div><div data-picture-slot style="width:100%;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Portrait</div><div style="margin-top:12px;font-weight:700">[Name]</div><div style="font-size:14px;color:#777177">[Chairman]</div></div><div><div data-picture-slot style="width:100%;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Portrait</div><div style="margin-top:12px;font-weight:700">[Name]</div><div style="font-size:14px;color:#777177">[Managing Director]</div></div><div><div data-picture-slot style="width:100%;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Portrait</div><div style="margin-top:12px;font-weight:700">[Name]</div><div style="font-size:14px;color:#777177">[Director, Hospitality]</div></div><div><div data-picture-slot style="width:100%;aspect-ratio:4 / 5;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Portrait</div><div style="margin-top:12px;font-weight:700">[Name]</div><div style="font-size:14px;color:#777177">[General Manager, Jawai]</div></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
+
+<!-- OUR RESORT PORTFOLIO (ALL 3 PROPERTIES) -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<div><div class="lbl" style="color:#777177">ASSOCIATIONS &amp; PARTNERS</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">In good <i>company</i></h2></div><p style="margin:0px 0 0;color:#4A4348;max-width:420px">Memberships, certifications and partners we work with. Add each logo with a link to the organisation.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:36px"><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div><div data-picture-slot="contain" style="aspect-ratio:3 / 2;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3E5;color:#777177;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:12px;box-sizing:border-box">[Association or partner logo]</div></div><p style="margin:16px 0 0;color:#777177;max-width:640px">Only list memberships and certificates the group actually holds.</p>
+<div><div class="lbl">OUR RESORT PORTFOLIO</div><h2 class="serif" style="margin:10px 0 0;font-size:44px;line-height:1.08;color:#262522">Three distinctive <i>destinations</i></h2></div>
+<p style="margin:0;color:#4D4A45;max-width:420px">Each ÉLAN property carries its own setting and character while sharing the DSR Hotels &amp; Group standard of hospitality.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:36px">
+<?php foreach ($groupResorts as $r): ?>
+<a href="<?= e($r['slug']) ?>.html" class="gp-card" style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<?php if (!empty($r['cover_image'])): ?>
+<div data-picture-slot style="aspect-ratio:4 / 3;background:#F3EFE9"><img src="<?= e($r['cover_image']) ?>" alt="<?= e($r['name']) ?> — <?= e($r['location']) ?>" loading="lazy" decoding="async"></div>
+<?php else: ?>
+<div style="aspect-ratio:4 / 3;background:#F3EFE9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#76716A">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#641B32"><?= e($r['location_full'] ?? $r['location']) ?></div>
+<div class="serif" style="font-size:28px;color:#262522;margin-top:6px"><?= e($r['name']) ?></div>
+<div style="font-size:12px;margin-top:6px">Photography managed in Admin CMS</div>
+</div>
+<?php endif; ?>
+<div style="padding:20px;flex:1;display:flex;flex-direction:column">
+<div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#76716A"><?= e($r['location']) ?>, Rajasthan</div>
+<h3 class="serif" style="margin:6px 0 0;font-size:30px;color:#262522"><?= e($r['name']) ?></h3>
+<p style="margin:8px 0 0;font-size:14px;color:#4D4A45;flex:1"><?= e($r['short_description'] ?? '') ?></p>
+<span class="gp-more">Explore property →</span>
+</div>
+</a>
+<?php endforeach; ?>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#F2EFEC;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div style="flex:1 1 420px;min-width:0"><div class="lbl" style="color:#777177">RESPONSIBLE HOSPITALITY</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">Good for guests, <i>good for Jawai</i></h2>
-<ul style="list-style:none;margin:24px 0 0;padding:0"><li style="padding:14px 0;border-top:1px solid #E9E3E5;color:#4A4348"><b style="color:#252124">Local people</b> — [Share of the team hired from nearby villages.]</li><li style="padding:14px 0;border-top:1px solid #E9E3E5;color:#4A4348"><b style="color:#252124">Wildlife first</b> — [How safaris are run to respect the leopards.]</li><li style="padding:14px 0;border-top:1px solid #E9E3E5;color:#4A4348"><b style="color:#252124">Water &amp; energy</b> — [Steps taken: solar, rainwater, recycling.]</li><li style="padding:14px 0;border-top:1px solid #E9E3E5;color:#4A4348"><b style="color:#252124">Local sourcing</b> — [Food and crafts bought from the area.]</li></ul></div><div style="flex:1 1 360px;max-width:520px"><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Community or landscape photo</div></div></div>
+
+<!-- APPROACH TO GUEST EXPERIENCES & GROWTH VISION -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px">
+<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:48px">
+<div class="lbl">GUEST EXPERIENCES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:38px;line-height:1.1;color:#262522">Curated around <i>each destination</i></h2>
+<p style="margin:14px 0 0;color:#4D4A45">From wildlife safaris and nature walks to regional Rajasthani dining, folk music evenings and quiet poolside mornings, our teams curate experiences that connect guests meaningfully to the place they are visiting.</p>
+<a href="experiences.html" class="pill" style="margin-top:20px;border:1px solid #262522;color:#262522">Explore Experiences</a>
+</div>
+<div style="background:#F3EFE9;border:1px solid #E9E4DC;border-radius:18px;padding:48px">
+<div class="lbl">GROWTH &amp; FUTURE VISION</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:38px;line-height:1.1;color:#262522">Expanding thoughtfully <i>across India</i></h2>
+<p style="margin:14px 0 0;color:#4D4A45">DSR Hotels &amp; Group continues to evaluate distinctive nature and heritage destinations for future ÉLAN properties through selective development, joint ventures and hospitality partnerships.</p>
+<a href="investors.html" class="pill" style="margin-top:20px;background:#641B32;color:#FFFFFF">Investor Relations</a>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">WORK WITH DSR GROUP</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">Partnerships, careers <i>and press</i></h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px"><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:24px"><h3 style="margin:0;font-size:18px">Corporate &amp; group stays</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Offsites, weddings and private events at our resorts.</p><div style="margin-top:14px;font-weight:700;color:#641B32">[events email]</div></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:24px"><h3 style="margin:0;font-size:18px">Partnerships &amp; investors</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">New properties, land and joint ventures.</p><a href="investors.html" style="display:inline-block;margin-top:14px;font-weight:700;color:#641B32">Investor relations →</a></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:24px"><h3 style="margin:0;font-size:18px">Careers</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Join our teams in Jawai and at head office.</p><div style="margin-top:14px;font-weight:700;color:#641B32">[careers email]</div></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:24px"><h3 style="margin:0;font-size:18px">Media</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Press kits, photos and interviews.</p><div style="margin-top:14px;font-weight:700;color:#641B32">[press email]</div></div></div><p style="margin:22px 0 0;color:#777177;max-width:900px">Registered office: [Company legal name], [address]. CIN / GSTIN: [number].</p>
+
+<!-- CORPORATE CONTACT -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:56px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px">
+<div>
+<div class="lbl">CORPORATE OFFICE &amp; ENQUIRIES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:38px;line-height:1.1;color:#262522">Connect with <i>DSR Hotels &amp; Group</i></h2>
+<p style="margin:10px 0 0;color:#4D4A45">Phone: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>"><?= e($phoneDisplay) ?></a> · Email: <a href="mailto:<?= e($emailDisplay) ?>"><?= e($emailDisplay) ?></a></p>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="pill" href="<?= e($groupWaHref) ?>" style="background:#641B32;color:#FFFFFF;min-height:48px;padding:0 26px">WhatsApp Corporate Desk</a>
+<a class="pill" href="contact.html" style="border:1px solid #262522;color:#262522;min-height:48px;padding:0 26px">Contact Page</a>
+</div>
 </section>
-<section style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:18px;padding:56px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px">
-<div><h2 class="serif" style="margin:0;font-size:44px;line-height:1.05">Your Jawai escape <i>begins here</i></h2><p style="margin:10px 0 0;color:#EAE0E3">Write to us on WhatsApp — dates, rooms, safaris, a birthday to remember. Someone from our team replies personally.</p></div>
-<a class="pill" href="https://wa.me/<?= e($waNum) ?>?text=Hi%20%C3%89LAN%20team%2C%0A%0AI'd%20like%20to%20know%20more%20about%20DSR%20Hotels%20%26%20Group.%0A%0AThanks!" style="background:#FFFFFF;color:#641B32;min-height:54px;padding:0 32px;font-size:15px">Chat with us on WhatsApp</a>
-</section>
+
 <?php
 $footerVariant = 'inner';
 require ELAN_ROOT . '/includes/partials/footer.php';

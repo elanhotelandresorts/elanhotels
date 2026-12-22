@@ -26,6 +26,17 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
+## Master Website Expansion — 3-Property Platform, Refined Palette, Video Showcase & Corporate Pages (2026-12-22)
+
+### Completed
+- **Third Property Architecture (ÉLAN Kadambagh — Sariska):** Added `elan-kadambagh` across `ResortRepository.php`, `index.php`, `views/resort.php`, `views/resorts.php`, `views/home.php`, `views/pages/dsr-group.php`, `views/pages/investors.php`, navigation dropdown, footer, and `database/migrations/011_expand_kadambagh_owner_note_and_moments.sql` (strict property isolation; awaiting management photography in `assets/img/resorts/kadambagh/` and CMS approval for unverified details).
+- **Refined Warm-White & Charcoal Luxury Palette:** Replaced excessive Burgundy backgrounds/headings across `assets/site.css`, `assets/mobile.css`, `includes/partials/head.php`, `includes/partials/cta-banner.php`, `includes/partials/footer.php`, and all 25 public views with Warm White (`#FAF9F6`), Pure White (`#FFFFFF`), Charcoal (`#262522`), Stone (`#E9E4DC` / `#F3EFE9`), Earth Brown (`#80664E`), and restrained Burgundy (`#641B32`) strictly for CTAs, active states, and fine editorial accents.
+- **Moments at ÉLAN Video Showcase:** Built infinite 9:16 vertical video carousel (`assets/moments.js`, `config/moments.php`, `views/home.php`, `assets/site.css`) with seamless looping, drag + prev/next controls, hover/interaction pause, `prefers-reduced-motion` support, lazy video loading via `IntersectionObserver`, single-active-audio control, and Admin CMS JSON configuration (`moments_videos_json`).
+- **Owner's Note / Founder's Message CMS:** Built two-column editorial Owner's Note component on `views/home.php` wired to Admin CMS Settings (`admin/controllers/SettingsController.php`, `admin/views/settings/index.php`) — remains unpublished on the live homepage until management approves and enables it.
+- **DSR Hotels & Group + Investor Relations Pages:** Rebuilt `views/pages/dsr-group.php` and `views/pages/investors.php` with zero fabricated financials/placeholders, displaying all 3 properties and adding a CSRF-protected Investor Enquiry form connected to `api/lead.php`.
+- **Global Navigation Redesign & Resort WhatsApp Fix:** Upgraded `includes/partials/nav.php`, `assets/menu.js`, and `assets/premium.js` to the 7-item main navigation (`HOME`, `OUR RESORTS` dropdown, `EXPERIENCES`, `JOURNAL`, `DSR HOTELS & GROUP`, `INVESTOR RELATIONS`, `CONTACT`, `ENQUIRE NOW`), and fixed `assets/site.js` so resort-specific WhatsApp numbers (Luxuria `917737759884` vs Vanya `916377455883`) are preserved.
+- **Dummy Content Cleanup:** Replaced all `91XXXXXXXXXX` fallbacks across public views and removed fabricated placeholder blocks on homepage, contact, resorts, DSR Group, and Investor Relations pages.
+
 ## Curated Resort Photography & Verified ÉLAN Luxuria Content (2026-12-22)
 
 ### Completed

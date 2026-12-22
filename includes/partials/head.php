@@ -52,27 +52,28 @@ $manropeWeights = ($archetype === 'resort') ? '400;500;600' : '400;500;600;700';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@<?= $manropeWeights ?>&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF;color:#252124}
+body{margin:0;background:#FAF9F6;color:#262522}
 a{color:#641B32}a:hover{color:#421020}
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 <?php if ($archetype === 'home'): ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.fld{display:flex;flex-direction:column;gap:2px;flex:1 1 160px;padding:12px 20px;font-size:12px;font-weight:600;color:#777177}
-.fld select,.fld input{background:transparent;border:0;color:#252124;font:inherit;font-size:15px;font-weight:600;min-height:30px;padding:0}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
-@media (max-width:760px){.hide-sm{display:none !important}}
+.fld{display:flex;flex-direction:column;gap:2px;flex:1 1 160px;padding:12px 20px;font-size:12px;font-weight:600;color:#76716A}
+.fld select,.fld input{background:transparent;border:0;color:#262522;font:inherit;font-size:15px;font-weight:600;min-height:30px;padding:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #641B32;outline-offset:2px}
+@media (max-width:1024px){.hide-sm{display:none !important}}
 <?php elseif ($archetype === 'resort'): ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.bk{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#777177}
-.bk input,.bk select{min-height:48px;border:1px solid #E9E3E5;border-radius:8px;background:#FFFFFF;padding:0 12px;font:inherit;font-size:15px;font-weight:500;color:#252124}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
-@media (max-width:760px){.hide-sm{display:none !important}}
+.bk{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A}
+.bk input,.bk select{min-height:48px;border:1px solid #E9E4DC;border-radius:8px;background:#FFFFFF;padding:0 12px;font:inherit;font-size:15px;font-weight:500;color:#262522}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #641B32;outline-offset:2px}
+@media (max-width:1024px){.hide-sm{display:none !important}}
 <?php else: ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.lbl{font-size:13px;font-weight:700;letter-spacing:0.12em;color:#777177}
+.lbl{font-size:12px;font-weight:700;letter-spacing:0.14em;color:#76716A}
 details summary{cursor:pointer;font-weight:600;list-style:none}details summary::-webkit-details-marker{display:none}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
-@media (max-width:760px){.hide-sm{display:none !important}.sec{padding:40px 24px !important}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #641B32;outline-offset:2px}
+@media (max-width:1024px){.hide-sm{display:none !important}}
+@media (max-width:760px){.sec{padding:40px 24px !important}}
 <?php endif; ?>
 h1 i,h2 i{font-style:italic;font-weight:500}h1{letter-spacing:-0.01em}
 @keyframes elanDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -86,4 +87,4 @@ header h1,header p{animation:elanRise 1.1s cubic-bezier(.2,.7,.2,1) both}header 
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/mobile.css">
 </head>
-<body data-page="<?= e($dataPage) ?>">
+<body data-page="<?= e($dataPage) ?>"<?= !empty($pageMeta['wa_num']) ? ' data-wa-num="' . e((string) $pageMeta['wa_num']) . '"' : '' ?>>

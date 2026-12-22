@@ -56,7 +56,9 @@ if (LeadRepository::isIpRateLimited($ip, 25)) {
     exit;
 }
 
-$source = (string) ($input['source'] ?? 'contact_form');
+$rawSource = (string) ($input['source'] ?? 'contact_form');
+$isWebForm = in_array($rawSource, ['contact_form', 'resort_enquiry', 'investor_enquiry'], true);
+$source = ($rawSource === 'investor_enquiry') ? 'contact_form' : $rawSource;
 if (!in_array($source, LeadRepository::SOURCES, true)) {
     $source = 'other';
 }
@@ -67,7 +69,7 @@ $phone = trim((string) ($input['phone'] ?? ''));
 $message = trim((string) ($input['message'] ?? ''));
 
 // For direct web forms, verify public CSRF token + require name + (phone or email)
-if ($source === 'contact_form' || $source === 'resort_enquiry') {
+if ($isWebForm) {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }

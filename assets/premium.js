@@ -17,12 +17,16 @@
   if (nav) {
     bar = document.createElement('div'); bar.id = 'elan-bar';
     var home = nav.querySelector('a').getAttribute('href');
-    var links = [].slice.call(nav.querySelectorAll('.hide-sm a')).map(function (a) {
-      return '<a href="' + a.getAttribute('href') + '">' + a.textContent.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) + '</a>';
-    }).join('');
+    var links =
+      '<a href="resorts.html">Resorts</a>' +
+      '<a href="experiences.html">Experiences</a>' +
+      '<a href="journal.html">Journal</a>' +
+      '<a href="dsr-group.html">DSR Group</a>' +
+      '<a href="investors.html">Investors</a>' +
+      '<a href="contact.html">Contact</a>';
     var wa = nav.querySelector('a.pill');
     bar.innerHTML = '<a class="bar-logo" href="' + home + '" aria-label="ÉLAN home"><img src="assets/elan-logo-navy.png" alt="ÉLAN"></a><nav aria-label="Quick">' + links + '</nav>' +
-      '<a class="bar-wa" href="' + (wa ? wa.getAttribute('href') : '#') + '">WhatsApp us</a><button type="button" class="bar-menu" aria-label="Open menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16M4 16h16"/></svg></button>';
+      '<a class="bar-wa" href="' + (wa ? wa.getAttribute('href') : '#') + '">Enquire Now</a><button type="button" class="bar-menu" aria-label="Open menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16M4 16h16"/></svg></button>';
     document.body.appendChild(bar);
     bar.querySelector('.bar-menu').addEventListener('click', function () {
       var b = active().querySelector('.m-menu-btn'); if (b) b.click();

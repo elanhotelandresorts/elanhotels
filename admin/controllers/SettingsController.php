@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     Auth::requireCsrf();
     try {
         SettingsRepository::saveMany([
-            'whatsapp_number' => preg_replace('/[^0-9]/', '', (string) ($_POST['whatsapp_number'] ?? '')) ?: '91XXXXXXXXXX',
+            'whatsapp_number' => preg_replace('/[^0-9]/', '', (string) ($_POST['whatsapp_number'] ?? '')) ?: '917737759884',
             'whatsapp_hours' => $_POST['whatsapp_hours'] ?? '',
             'phone_display' => $_POST['phone_display'] ?? '',
             'phone_hours' => $_POST['phone_hours'] ?? '',
@@ -17,6 +17,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'google_reviews_url' => $_POST['google_reviews_url'] ?? '#',
             'copyright_year' => $_POST['copyright_year'] ?? date('Y'),
         ], 'contact');
+
+        $momentsRaw = trim((string) ($_POST['moments_videos_json'] ?? ''));
+        if ($momentsRaw !== '') {
+            $decodedMoments = json_decode($momentsRaw, true);
+            if (!is_array($decodedMoments)) {
+                throw new RuntimeException('Moments video JSON is invalid. Please provide a valid JSON array.');
+            }
+        }
+
+        SettingsRepository::saveMany([
+            'owner_note_published' => !empty($_POST['owner_note_published']) ? '1' : '0',
+            'owner_note_eyebrow' => $_POST['owner_note_eyebrow'] ?? 'A NOTE FROM US',
+            'owner_note_heading' => $_POST['owner_note_heading'] ?? 'A Message From the Heart of ÉLAN',
+            'owner_note_quote' => $_POST['owner_note_quote'] ?? '',
+            'owner_note_message' => $_POST['owner_note_message'] ?? '',
+            'owner_note_supporting' => $_POST['owner_note_supporting'] ?? '',
+            'owner_note_name' => $_POST['owner_note_name'] ?? '',
+            'owner_note_designation' => $_POST['owner_note_designation'] ?? '',
+            'owner_note_photo' => $_POST['owner_note_photo'] ?? '',
+            'moments_videos_json' => $momentsRaw,
+        ], 'homepage');
 
         SettingsRepository::saveMany([
             'gtm_id' => $_POST['gtm_id'] ?? '',

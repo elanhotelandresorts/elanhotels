@@ -1,71 +1,161 @@
-<?php
+﻿<?php
 declare(strict_types=1);
-$waNum = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp_number'] ?? '91XXXXXXXXXX')) ?: '91XXXXXXXXXX';
+
+/**
+ * Investor Relations Page (investors.html)
+ * Corporate portfolio & verified investor enquiry channel — zero fabricated financial metrics or projections.
+ */
+$waNum = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp_number'] ?? '917737759884')) ?: '917737759884';
+$phoneDisplay = $settings['phone_display'] ?? '+91 77377 59884';
+$emailDisplay = $settings['email_address'] ?? 'contact@dsrgroup.org.in';
+$invWaHref = wa_url($waNum, "Hello DSR Hotels & Group,\n\nI would like to connect regarding Investor Relations and hospitality partnerships.\n\nThanks!");
+$portfolioResorts = ResortRepository::allActive();
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (empty($_SESSION['public_csrf'])) {
+    $_SESSION['public_csrf'] = bin2hex(random_bytes(32));
+}
+$publicCsrf = (string) $_SESSION['public_csrf'];
+
 require ELAN_ROOT . '/includes/partials/head.php';
 ?>
-<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#252124;background:#FFFFFF;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box;position:relative">
-<header style="position:relative;max-width:1400px;margin:0 auto;height:640px;border-radius:18px;overflow:hidden;background:#641B32;color:#FFFFFF">
-<div data-picture-slot style="position:absolute;inset:0;background:#421020"><img width="1800" height="1013" src="assets/img/resort-at-dusk.jpg" alt="An ÉLAN resort in Jawai at dusk" loading="eager" fetchpriority="high" decoding="async"></div>
-<div style="position:absolute;inset:0;background:rgba(66,16,32,0.46);pointer-events:none"></div>
+<div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box;position:relative">
+
+<!-- INVESTOR RELATIONS HERO -->
+<header style="position:relative;max-width:1400px;margin:0 auto;height:560px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
+<div data-picture-slot style="position:absolute;inset:0;background:#262522"><img width="1920" height="1277" src="assets/img/resorts/vanya/hero-twilight-panorama.jpg" alt="ÉLAN hospitality portfolio by DSR Hotels & Group" loading="eager" fetchpriority="high" decoding="async"></div>
+<div style="position:absolute;inset:0;background:rgba(38,37,34,0.48);pointer-events:none"></div>
 <?php
-$navConfig = ['variant' => 'inner', 'wa_href' => 'https://wa.me/' . $waNum . '?text=Hi%20%C3%89LAN%20team%2C%0A%0AI\'d%20like%20to%20know%20more%20about%20%C3%89LAN%20and%20plan%20a%20stay%20in%20Jawai.%0A%0AThanks!'];
+$navConfig = ['variant' => 'inner', 'wa_href' => $invWaHref];
 require ELAN_ROOT . '/includes/partials/nav.php';
 ?>
-<div style="position:absolute;left:56px;right:56px;bottom:56px;max-width:720px"><div style="font-size:14px;color:#F6EFF1;margin-bottom:14px"><a href="index.html" style="color:#F6EFF1">Home</a> / <a href="dsr-group.html" style="color:#F6EFF1">DSR Hotels & Group</a> / Investors</div>
-<h1 class="serif" style="margin:0;font-size:clamp(44px,5.5vw,76px);line-height:1.02">Invest in <i>Jawai’s</i> next great stays</h1>
-<p style="margin:16px 0 0;font-size:17px;color:#F6EFF1;max-width:560px">DSR Hotels & Group builds and runs boutique resorts in Rajasthan’s leopard country. We are looking for partners to grow the ÉLAN portfolio with us.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px"><a class="pill" href="https://wa.me/<?= e($waNum) ?>?text=Hello%20DSR%20Hotels%20%26%20Group%2C%0A%0AI'm%20interested%20in%20investing%20with%20you.%20Please%20share%20the%20investor%20deck.%0A%0AThanks!" style="background:#FFFFFF;color:#641B32;min-height:52px;padding:0 26px">Request the investor deck</a><a class="pill" href="#inv-contact" data-inv-scroll style="background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.55);min-height:52px;padding:0 26px">Book a site visit</a></div><p style="display:none"></p>
+<div style="position:absolute;left:56px;right:56px;bottom:56px;max-width:760px">
+<div style="font-size:13px;color:#FAF9F6;margin-bottom:12px"><a href="index.html" style="color:#FAF9F6">Home</a> / <a href="dsr-group.html" style="color:#FAF9F6">DSR Hotels &amp; Group</a> / Investor Relations</div>
+<h1 class="serif" style="margin:0;font-size:clamp(42px,5.5vw,72px);line-height:1.02">Investor <i>Relations</i></h1>
+<p style="margin:16px 0 0;font-size:17px;color:#FAF9F6;max-width:620px">Partner with DSR Hotels &amp; Group in building destination-led boutique hospitality under the ÉLAN Hotels &amp; Resorts brand.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+<a class="pill" href="#investor-enquiry" style="background:#641B32;color:#FFFFFF;min-height:48px;padding:0 26px">Submit Investor Enquiry</a>
+<a class="pill" href="dsr-group.html" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);min-height:48px;padding:0 26px">About DSR Hotels &amp; Group</a>
+</div>
 </div>
 </header>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box;padding:48px 64px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px"><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">2</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Operating resorts</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[n]</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Keys in operation</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[x]%</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Average occupancy, FY[ ]</div></div><div style="border-top:2px solid #641B32;padding-top:16px"><div class="serif" style="font-size:52px;line-height:1;color:#641B32">[n]</div><div style="margin-top:8px;font-size:14px;font-weight:600;color:#777177">Guests hosted to date</div></div></div><p style="margin:22px 0 0;font-size:13px;color:#777177">Figures from [audited / management] accounts. Full numbers are shared under NDA.</p>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:56px">
-<div style="flex:1 1 340px;max-width:440px"><div class="lbl" style="color:#777177">WHY JAWAI</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">A destination <i>still being discovered</i></h2>
-<p style="margin:14px 0 0;color:#4A4348;max-width:420px">Jawai is one of Rajasthan’s most talked-about wildlife escapes. We believe the best time to build a lasting brand here is now.</p></div>
-<div style="flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px"><div style="border-top:1px solid #E9E3E5;padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">01</div><h3 style="margin:8px 0 0;font-size:19px">A wildlife story few places can tell</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Leopards living among granite hills, villages and temples draw travellers who come for the experience, not just a room.</p></div><div style="border-top:1px solid #E9E3E5;padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">02</div><h3 style="margin:8px 0 0;font-size:19px">On the Rajasthan circuit</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Jawai sits within driving distance of Udaipur and Jodhpur, so guests can add it to trips they already plan.</p></div><div style="border-top:1px solid #E9E3E5;padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">03</div><h3 style="margin:8px 0 0;font-size:19px">Room to grow</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">[One line, with a source, on how premium room supply in Jawai compares with demand.]</p></div><div style="border-top:1px solid #E9E3E5;padding-top:18px"><div class="serif" style="font-size:20px;color:#7D2945">04</div><h3 style="margin:8px 0 0;font-size:19px">Experience-led pricing</h3><p style="margin:8px 0 0;color:#4A4348;font-size:15px">Safaris, dining and stays sold together let a boutique resort earn more per guest than rooms alone.</p></div></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#EAE0E3">WHY PARTNER WITH US</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#FFFFFF">We build it, run it <i>and fill it</i></h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:40px"><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><h3 style="margin:0;font-size:19px">A proven operator</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">Two resorts running in Jawai today, with our own team on the ground. [Add years operating.]</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><h3 style="margin:0;font-size:19px">Our own brand</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">ÉLAN gives every new property a name guests already search for and trust.</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><h3 style="margin:0;font-size:19px">Direct bookings</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">Website, WhatsApp and social media bring guests straight to us. [Add % of direct bookings.]</p></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><h3 style="margin:0;font-size:19px">Local relationships</h3><p style="margin:8px 0 0;color:#EAE0E3;font-size:15px">Years of working with landowners, villages and safari guides in and around Jawai.</p></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<div><div class="lbl" style="color:#777177">WAYS TO INVEST</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">Four ways to <i>grow with us</i></h2></div><p style="margin:0px 0 0;color:#4A4348;max-width:420px">Each one is shaped around the partner. These are starting points for a conversation, not fixed terms.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:36px"><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:28px;display:flex;flex-direction:column"><h3 class="serif" style="margin:0;font-size:28px;color:#641B32">New resort development</h3><p style="margin:10px 0 0;color:#4A4348;font-size:15px;flex:1">Equity partner in a new ÉLAN property, from land to opening.</p><dl style="margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Size</dt><dd style="margin:0;font-weight:700">[Ticket size]</dd><dt style="color:#777177">Terms</dt><dd style="margin:0;font-weight:700">[Target timeline]</dd></dl></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:28px;display:flex;flex-direction:column"><h3 class="serif" style="margin:0;font-size:28px;color:#641B32">Joint venture on your land</h3><p style="margin:10px 0 0;color:#4A4348;font-size:15px;flex:1">You bring the land, we design, build and run the resort under ÉLAN.</p><dl style="margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Size</dt><dd style="margin:0;font-weight:700">[Land size we look for]</dd><dt style="color:#777177">Terms</dt><dd style="margin:0;font-weight:700">[Revenue / profit share]</dd></dl></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:28px;display:flex;flex-direction:column"><h3 class="serif" style="margin:0;font-size:28px;color:#641B32">Brand &amp; management partnership</h3><p style="margin:10px 0 0;color:#4A4348;font-size:15px;flex:1">For owners of existing hotels who want our brand, marketing and operations.</p><dl style="margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Size</dt><dd style="margin:0;font-weight:700">[Fee structure]</dd><dt style="color:#777177">Terms</dt><dd style="margin:0;font-weight:700">[Minimum keys]</dd></dl></div><div style="background:#FFFFFF;border:1px solid #E9E3E5;border-radius:14px;padding:28px;display:flex;flex-direction:column"><h3 class="serif" style="margin:0;font-size:28px;color:#641B32">Expansion of our resorts</h3><p style="margin:10px 0 0;color:#4A4348;font-size:15px;flex:1">New villas, a spa or more experiences at Élan Luxuria and Élan Vanya.</p><dl style="margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Size</dt><dd style="margin:0;font-weight:700">[Ticket size]</dd><dt style="color:#777177">Terms</dt><dd style="margin:0;font-weight:700">[Timeline]</dd></dl></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#F2EFEC;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
-<div style="flex:1 1 320px;max-width:420px"><div class="lbl" style="color:#777177">PERFORMANCE SNAPSHOT</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">The numbers <i>that matter</i></h2>
-<p style="margin:14px 0 0;color:#4A4348;max-width:400px">A short view of how our resorts perform. The full data pack, with monthly figures and accounts, is shared after an NDA.</p></div>
-<div style="flex:1 1 460px;min-width:0"><table class="inv-kpi" style="width:100%;border-collapse:collapse;font-size:16px"><thead><tr><th style="text-align:left">Metric</th><th>FY[ ]</th><th>FY[ ]</th></tr></thead><tbody><tr><td>Occupancy</td><td>[x]%</td><td>[x]%</td></tr><tr><td>Average daily rate</td><td>₹[ ]</td><td>₹[ ]</td></tr><tr><td>Revenue per available room</td><td>₹[ ]</td><td>₹[ ]</td></tr><tr><td>GOP margin</td><td>[x]%</td><td>[x]%</td></tr><tr><td>Repeat and referred guests</td><td>[x]%</td><td>[x]%</td></tr></tbody></table><p style="margin:14px 0 0;font-size:13px;color:#777177">Source: [audited / management] accounts. Past performance does not guarantee future results.</p></div></div>
-</section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">PIPELINE</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">What we are <i>building next</i></h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px;margin-top:36px">
-<div><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Site photo or render</div><div class="lbl" style="margin-top:16px;font-size:12px">[LOCATION]</div><h3 class="serif" style="margin:6px 0 0;font-size:30px;color:#641B32">[Project name]</h3>
-<dl style="margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Keys</dt><dd style="margin:0">[n]</dd><dt style="color:#777177">Stage</dt><dd style="margin:0">[Land secured / approvals / construction]</dd><dt style="color:#777177">Opening</dt><dd style="margin:0">[Target year]</dd></dl></div>
-<div><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:12px;background:#EAE4E6;color:#641B32;padding:12px;font-size:12px;box-sizing:border-box">Site photo or render</div><div class="lbl" style="margin-top:16px;font-size:12px">[LOCATION]</div><h3 class="serif" style="margin:6px 0 0;font-size:30px;color:#641B32">[Project name]</h3>
-<dl style="margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><dt style="color:#777177">Keys</dt><dd style="margin:0">[n]</dd><dt style="color:#777177">Stage</dt><dd style="margin:0">[Stage]</dd><dt style="color:#777177">Opening</dt><dd style="margin:0">[Target year]</dd></dl></div>
+
+<!-- ABOUT THE GROUP & BUSINESS VISION -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px">
+<div>
+<div class="lbl">ABOUT THE GROUP</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;line-height:1.08;color:#262522">Destination-led <i>boutique hospitality</i></h2>
+<p style="margin:14px 0 0;color:#4D4A45">DSR Hotels &amp; Group develops and operates nature-inspired luxury resorts under the <strong>ÉLAN</strong> brand across emerging leisure and wildlife circuits in Rajasthan.</p>
+</div>
+<div>
+<div class="lbl">BUSINESS VISION</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;line-height:1.08;color:#262522">Selective, sustainable <i>portfolio growth</i></h2>
+<p style="margin:14px 0 0;color:#4D4A45">We focus on high-character destinations where experiential stays, regional dining and direct guest relationships create enduring brand value. Detailed corporate information and project packs are shared directly with qualified partners upon enquiry and NDA.</p>
+</div>
 </div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">HOW IT WORKS</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">From first call <i>to first guest</i></h2><ol class="gp-time" style="list-style:none;margin:40px 0 0;padding:0"><li><div class="gp-year">01</div><div><h3 style="margin:0;font-size:19px">Introduction call</h3><p style="margin:6px 0 0;color:#4A4348">A 30-minute call to understand what you are looking for.</p></div></li><li><div class="gp-year">02</div><div><h3 style="margin:0;font-size:19px">NDA &amp; investor deck</h3><p style="margin:6px 0 0;color:#4A4348">We sign an NDA and share the deck and data pack.</p></div></li><li><div class="gp-year">03</div><div><h3 style="margin:0;font-size:19px">Site visit</h3><p style="margin:6px 0 0;color:#4A4348">Stay with us in Jawai, meet the team and see the land.</p></div></li><li><div class="gp-year">04</div><div><h3 style="margin:0;font-size:19px">Term sheet</h3><p style="margin:6px 0 0;color:#4A4348">We agree the structure, size and timelines in writing.</p></div></li><li><div class="gp-year">05</div><div><h3 style="margin:0;font-size:19px">Close &amp; build</h3><p style="margin:6px 0 0;color:#4A4348">Legal agreements, funds, and work begins. You get regular updates.</p></div></li></ol>
+
+<!-- HOSPITALITY PORTFOLIO -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#F3EFE9;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div class="lbl">HOSPITALITY PORTFOLIO</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:42px;line-height:1.08;color:#262522">Our verified <i>ÉLAN properties</i></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px">
+<?php foreach ($portfolioResorts as $r): ?>
+<a href="<?= e($r['slug']) ?>.html" style="display:block;text-decoration:none;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:14px;padding:24px;color:#262522">
+<div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#641B32"><?= e($r['location']) ?>, Rajasthan</div>
+<h3 class="serif" style="margin:6px 0 0;font-size:28px;color:#262522"><?= e($r['name']) ?></h3>
+<p style="margin:8px 0 0;font-size:14px;color:#4D4A45"><?= e($r['short_description'] ?? '') ?></p>
+<span style="display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#641B32">View property →</span>
+</a>
+<?php endforeach; ?>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">GOVERNANCE</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">Built on <i>clear books</i></h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px"><div style="border-top:2px solid #641B32;padding-top:14px"><div style="font-size:13px;color:#777177;font-weight:600">Legal name</div><div style="margin-top:6px;font-weight:700">[DSR Hotels &amp; Group legal entity]</div></div><div style="border-top:2px solid #641B32;padding-top:14px"><div style="font-size:13px;color:#777177;font-weight:600">CIN / GSTIN</div><div style="margin-top:6px;font-weight:700">[Number]</div></div><div style="border-top:2px solid #641B32;padding-top:14px"><div style="font-size:13px;color:#777177;font-weight:600">Statutory auditor</div><div style="margin-top:6px;font-weight:700">[Firm name]</div></div><div style="border-top:2px solid #641B32;padding-top:14px"><div style="font-size:13px;color:#777177;font-weight:600">Bankers</div><div style="margin-top:6px;font-weight:700">[Bank name]</div></div></div>
+
+<!-- GROWTH OPPORTUNITIES -->
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div class="lbl">GROWTH OPPORTUNITIES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:42px;line-height:1.08;color:#262522">Partnership <i>pathways</i></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px">
+<div style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><h3 class="serif" style="margin:0;font-size:26px;color:#262522">New Resort Development</h3><p style="margin:10px 0 0;font-size:14px;color:#4D4A45">Collaborative development of new ÉLAN properties in high-potential leisure and wilderness destinations.</p></div>
+<div style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><h3 class="serif" style="margin:0;font-size:26px;color:#262522">Landowner Joint Ventures</h3><p style="margin:10px 0 0;font-size:14px;color:#4D4A45">Partnering with owners of scenic land parcels to conceptualize, develop and operate under the ÉLAN brand.</p></div>
+<div style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><h3 class="serif" style="margin:0;font-size:26px;color:#262522">Brand &amp; Management</h3><p style="margin:10px 0 0;font-size:14px;color:#4D4A45">Hospitality management, brand positioning and direct distribution support for boutique resort owners.</p></div>
+<div style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:12px;padding:24px"><h3 class="serif" style="margin:0;font-size:26px;color:#262522">Property Expansion</h3><p style="margin:10px 0 0;font-size:14px;color:#4D4A45">Strategic expansion of suites, wellness and experiential facilities across existing ÉLAN destinations.</p></div>
+</div>
 </section>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div class="lbl" style="color:#777177">INVESTOR FAQS</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#641B32">Questions <i>we hear often</i></h2><div class="inv-faq" style="margin-top:28px;max-width:860px"><details><summary>What is the minimum investment?</summary><p>[Minimum ticket size, or “it depends on the project”.]</p></details><details><summary>What returns can I expect?</summary><p>Returns depend on the project and structure. We share projections and past performance in the data pack after an NDA. We do not promise or guarantee returns.</p></details><details><summary>Who runs the resort after it opens?</summary><p>Our own team runs it under the ÉLAN brand, with regular reports to partners.</p></details><details><summary>Can I visit before deciding?</summary><p>Yes. We encourage every partner to stay with us in Jawai and see the resorts and land first.</p></details><details><summary>Do you work with landowners?</summary><p>Yes. If you own land in or near Jawai, we can talk about a joint venture.</p></details></div>
+
+<!-- CORPORATE INFORMATION & INVESTOR ENQUIRY FORM -->
+<section id="investor-enquiry" class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 320px;max-width:420px">
+<div class="lbl">INVESTOR ENQUIRIES</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:42px;line-height:1.08;color:#262522">Request corporate <i>information</i></h2>
+<p style="margin:14px 0 0;color:#4D4A45">Verified corporate disclosures, project briefs and partnership documentation are shared directly by DSR Hotels &amp; Group management upon enquiry.</p>
+<div style="margin-top:24px;padding:20px;border-radius:12px;background:#FAF9F6;border:1px solid #E9E4DC;font-size:14px;color:#4D4A45">
+<strong style="color:#262522;display:block;margin-bottom:6px">Direct Corporate Desk</strong>
+<div>Phone: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>"><?= e($phoneDisplay) ?></a></div>
+<div style="margin-top:4px">Email: <a href="mailto:<?= e($emailDisplay) ?>"><?= e($emailDisplay) ?></a></div>
+</div>
+<p style="margin:18px 0 0;font-size:12px;color:#76716A">Information on this page is for general corporate communication only and does not constitute an offer or solicitation to buy or sell securities. All partnerships are subject to due diligence, written agreements and applicable law.</p>
+</div>
+<div style="flex:1 1 460px;min-width:0">
+<form id="elan-investor-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<input type="hidden" name="_public_csrf" value="<?= e($publicCsrf) ?>">
+<input type="text" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Full Name *<input type="text" name="guest_name" required style="min-height:46px;border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:0 12px;font:inherit;color:#262522"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Company / Organisation<input type="text" name="company" style="min-height:46px;border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:0 12px;font:inherit;color:#262522"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Email Address *<input type="email" name="email" required style="min-height:46px;border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:0 12px;font:inherit;color:#262522"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Phone Number *<input type="tel" name="phone" required style="min-height:46px;border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:0 12px;font:inherit;color:#262522"></label>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Investor Enquiry Type *
+<select name="enquiry_type" required style="min-height:46px;border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:0 12px;font:inherit;color:#262522">
+<option value="New Resort Development">New Resort Development</option>
+<option value="Landowner Joint Venture">Landowner Joint Venture</option>
+<option value="Brand & Management Partnership">Brand &amp; Management Partnership</option>
+<option value="Corporate Information / General Investor Enquiry">Corporate Information / General Investor Enquiry</option>
+</select>
+</label>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#76716A">Message *<textarea name="raw_message" rows="4" required style="border:1px solid #E9E4DC;border-radius:8px;background:#FAF9F6;padding:12px;font:inherit;color:#262522"></textarea></label>
+<div style="grid-column:1 / -1;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<button type="submit" class="pill" style="background:#641B32;color:#FFFFFF;border:0;min-height:48px;padding:0 28px">Submit Investor Enquiry</button>
+<span id="elan-investor-status" aria-live="polite" style="font-size:14px;color:#641B32;font-weight:600"></span>
+</div>
+</form>
+</div>
+</div>
 </section>
-<section id="inv-contact" class="sec" style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:18px;padding:72px 64px;box-sizing:border-box">
-<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 420px;max-width:620px"><div class="lbl" style="color:#EAE0E3">TALK TO US</div><h2 class="serif" style="margin:12px 0 0;font-size:46px;line-height:1.08;color:#FFFFFF">Let’s build the next <i>ÉLAN</i> together</h2>
-<p style="margin:14px 0 0;color:#EAE0E3">Speak directly with [Name], [Designation]. We reply within [one working day].</p>
-<div style="margin-top:18px;font-weight:700">[investors@your-domain.com]</div></div>
-<div style="display:flex;flex-direction:column;gap:12px;min-width:260px"><a class="pill" href="https://wa.me/<?= e($waNum) ?>?text=Hello%20DSR%20Hotels%20%26%20Group%2C%0A%0AI'm%20interested%20in%20investing%20with%20you.%20Please%20share%20the%20investor%20deck.%0A%0AThanks!" style="background:#FFFFFF;color:#641B32;min-height:54px;padding:0 30px;justify-content:center">Request the investor deck</a>
-<a class="pill" href="dsr-group.html" style="background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.5);min-height:54px;padding:0 30px;justify-content:center">About DSR Hotels &amp; Group</a></div></div>
-<p style="margin:36px 0 0;font-size:12px;color:#9FB3BE;max-width:900px">This page is for information only. It is not an offer or solicitation to buy or sell securities. Any investment is subject to due diligence, signed agreements and applicable law.</p>
-</section>
+<script>
+(function(){
+  var f = document.getElementById('elan-investor-form'), st = document.getElementById('elan-investor-status');
+  if (!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    st.textContent = 'Submitting enquiry...';
+    var fd = new FormData(f);
+    var comp = (fd.get('company') || '').toString().trim();
+    var kind = (fd.get('enquiry_type') || '').toString().trim();
+    var body = (fd.get('raw_message') || '').toString().trim();
+    var fullMsg = '[Investor Relations — ' + kind + ']' + (comp ? '\nCompany: ' + comp : '') + '\n\n' + body;
+    fd.set('message', fullMsg);
+    fd.append('source', 'investor_enquiry');
+    fd.append('page_url', location.pathname);
+    fetch('api/lead.php', { method: 'POST', body: fd })
+      .then(function(r){ return r.json().then(function(d){ return { status: r.status, data: d }; }); })
+      .then(function(res){
+        if (res.status >= 200 && res.status < 300 && res.data && res.data.ok) {
+          st.textContent = res.data.message || 'Thank you. Your investor enquiry has been recorded.';
+          f.reset();
+        } else {
+          st.textContent = (res.data && res.data.error) || 'Could not submit enquiry. Please try again.';
+        }
+      })
+      .catch(function(){
+        st.textContent = 'Unable to reach server right now. Please contact our corporate desk directly.';
+      });
+  });
+})();
+</script>
 
 <?php
 $footerVariant = 'inner';

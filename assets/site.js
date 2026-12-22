@@ -1,10 +1,13 @@
 /* ÉLAN — shared site script */
-/* 1. WhatsApp number (populated from MySQL site_settings via window.ELAN_WHATSAPP). */
-var ELAN_WHATSAPP = window.ELAN_WHATSAPP || '91XXXXXXXXXX';
+/* 1. WhatsApp number (populated from MySQL site_settings via window.ELAN_WHATSAPP; resort-specific numbers preserved). */
+var ELAN_WHATSAPP = (document.body && document.body.getAttribute('data-wa-num')) || window.ELAN_WHATSAPP || '917737759884';
 
 (function () {
-  // Point every WhatsApp link at the number above
-  function fixNumber(a) { a.href = a.href.replace(/wa\.me\/\d+X*|wa\.me\/[^?]*/, 'wa.me/' + ELAN_WHATSAPP); }
+  // Replace only placeholder wa.me links; preserve explicit resort-specific WhatsApp numbers
+  function fixNumber(a) {
+    if (/wa\.me\/\d{10,15}(\?|$)/.test(a.href)) return;
+    a.href = a.href.replace(/wa\.me\/\d+X*|wa\.me\/[^?]*/, 'wa.me/' + ELAN_WHATSAPP);
+  }
   document.querySelectorAll('a[href*="wa.me/"]').forEach(fixNumber);
 
   // Toggle groups: filter chips, tabs, slider dots
@@ -47,7 +50,8 @@ var ELAN_WHATSAPP = window.ELAN_WHATSAPP || '91XXXXXXXXXX';
       '\nGuests: ' + val('guests') + '\nRooms: ' + val('rooms') + '\n\nCould you share availability, room options and prices?\n\nThanks!';
   }
   function update() {
-    var href = 'https://wa.me/' + ELAN_WHATSAPP + '?text=' + encodeURIComponent(message());
+    var activeNum = (document.body && document.body.getAttribute('data-wa-num')) || ELAN_WHATSAPP;
+    var href = 'https://wa.me/' + activeNum + '?text=' + encodeURIComponent(message());
     document.querySelectorAll('[data-wa-dyn]').forEach(function (a) { a.href = href; });
   }
   fields.forEach(function (f) { f.addEventListener('input', update); f.addEventListener('change', update); });

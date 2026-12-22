@@ -65,6 +65,10 @@ final class ResortRepository
             }
         }
 
+        if ($slug === 'elan-kadambagh' || $resortId === 3) {
+            return [];
+        }
+
         if ($slug === 'elan-vanya' || $resortId === 2) {
             return [
                 [
@@ -147,6 +151,9 @@ final class ResortRepository
             }
         }
 
+        if ($slug === 'elan-kadambagh' || $resortId === 3) {
+            return [];
+        }
         if ($slug === 'elan-vanya' || $resortId === 2) {
             return self::fallbackVanyaGallery();
         }
@@ -444,6 +451,35 @@ final class ResortRepository
                 'safari_banner_image' => 'assets/img/resorts/vanya/golden-hour-cottages-hills.jpg',
                 'highlights_json' => '["8 thoughtfully designed units: Superior Room Suite (600 sq. ft.) & Presidential Family Suites (700 sq. ft.)","Infinity swimming pool, dedicated kids play area, indoor gaming zone & Dune & Flame restaurant","Folk Music, Live Kitchen, Candlelight Dinner, Pottery, Horse Riding, Mountain Hi-Tea & Leopard Safari"]',
                 'amenities_json' => '["Television","Air Conditioning","Telephone","Hair Dryer","Mini Fridge","Room Service","24-Hour Concierge","Parking","Infinity Pool","Kids Play Area","Gaming Zone","Wi-Fi","Dune & Flame Dining"]',
+            ],
+            [
+                'id' => 3,
+                'slug' => 'elan-kadambagh',
+                'name' => 'Élan Kadambagh',
+                'hero_kicker' => 'ÉLAN BY DSR GROUP · SARISKA, RAJASTHAN',
+                'location' => 'Sariska',
+                'location_full' => 'Sariska, Rajasthan',
+                'headline' => 'ÉLAN Kadambagh — <i>Sariska</i>',
+                'short_description' => 'Our Sariska destination by DSR Hotels & Group. Verified property details, accommodation categories and curated photography are managed in the CMS.',
+                'overview' => 'ÉLAN Kadambagh is part of the ÉLAN Hotels & Resorts portfolio by DSR Hotels & Group in Sariska, Rajasthan. Verified property overview, suite categories, dining details and Sariska wilderness itineraries are managed in the Admin CMS and will be published upon management approval.',
+                'room_count_label' => 'Managed in CMS',
+                'max_guests_label' => 'On enquiry',
+                'safari_badge_label' => 'Sariska, Rajasthan',
+                'safari_banner_title' => 'Sariska Wilderness',
+                'safari_banner_subtitle' => 'Experiences and itineraries available on enquiry',
+                'address' => 'Sariska, Rajasthan',
+                'pin_code' => '',
+                'directions_summary' => 'Verified address and travel distances for ÉLAN Kadambagh, Sariska are awaiting management approval in the Admin CMS.',
+                'phone' => '+91 77377 59884',
+                'price_range' => '',
+                'rate_label' => 'On request',
+                'google_maps_url' => '',
+                'google_maps_embed' => '',
+                'logo_path' => 'assets/elan-logo-white.png',
+                'cover_image' => '',
+                'safari_banner_image' => '',
+                'highlights_json' => '["Sariska, Rajasthan — Part of the ÉLAN by DSR Hotels & Group portfolio","Verified rooms, amenities and curated photography managed via Admin CMS","Direct enquiry through our hospitality desk"]',
+                'amenities_json' => '[]',
             ],
         ];
     }

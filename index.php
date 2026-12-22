@@ -49,8 +49,9 @@ if ($anyDbPage !== null && !(int) $anyDbPage['is_published'] && $slug !== '404')
 $fallbackSeo = [
     'index' => ['Luxury Resorts in Jawai, Rajasthan | Leopard Safari Stays | ÉLAN', 'Two luxury resorts in the leopard hills of Jawai, Rajasthan. Stay at Élan Luxuria or Élan Vanya, add a leopard safari, and book directly on WhatsApp.', '/', 'assets/img/resort-at-dusk.jpg', 'website', 'Home'],
     'resorts' => ['Our Resorts in Jawai: Élan Luxuria & Élan Vanya | ÉLAN', 'Compare ÉLAN’s two resorts in Jawai, Rajasthan, and choose the stay that suits you. Both can arrange leopard safaris. Ask the price on WhatsApp.', 'resorts.html', 'assets/img/cottages-and-pool.jpg', 'website', 'Organization'],
-    'elan-luxuria' => ['Élan Luxuria, Jawai Bandh | Luxury Resort & Leopard Safari', 'Élan Luxuria is a luxury resort at Jawai Bandh, Rajasthan. See rooms, amenities, dining and leopard safari options, then check dates on WhatsApp.', 'elan-luxuria.html', 'assets/img/resort-at-dusk.jpg', 'website', 'Hotel'],
-    'elan-vanya' => ['Élan Vanya, Jawai | Resort Stay in Rajasthan’s Leopard Hills', 'Élan Vanya is an ÉLAN resort in Jawai, Rajasthan, among the granite leopard hills. See rooms, amenities and safaris, then check dates on WhatsApp.', 'elan-vanya.html', 'assets/img/resort-at-dusk.jpg', 'website', 'Hotel'],
+    'elan-luxuria' => ['Élan Luxuria, Jawai Bandh | Luxury Resort & Leopard Safari', 'Élan Luxuria is a luxury resort at Jawai Bandh, Rajasthan. See rooms, amenities, dining and leopard safari options, then check dates on WhatsApp.', 'elan-luxuria.html', 'assets/img/resorts/luxuria/hero-exterior-cottages.jpg', 'website', 'Hotel'],
+    'elan-vanya' => ['Élan Vanya, Jawai | Resort Stay in Rajasthan’s Leopard Hills', 'Élan Vanya is an ÉLAN resort in Jawai, Rajasthan, among the granite leopard hills. See rooms, amenities, Dune & Flame dining and safaris, then check dates on WhatsApp.', 'elan-vanya.html', 'assets/img/resorts/vanya/hero-twilight-panorama.jpg', 'website', 'Hotel'],
+    'elan-kadambagh' => ['Élan Kadambagh, Sariska | ÉLAN by DSR Hotels & Group', 'Élan Kadambagh in Sariska, Rajasthan, by DSR Hotels & Group. Enquire directly with our hospitality team for stays and experiences.', 'elan-kadambagh.html', 'assets/elan-logo-navy.png', 'website', 'Hotel'],
     'experiences' => ['Things to Do in Jawai | Leopard Safari & Culture | ÉLAN', 'Leopard safaris, wildlife photography, village visits and sunsets at Jawai Bandh. See the experiences ÉLAN can arrange during your stay in Jawai.', 'experiences.html', 'assets/img/safari-jeep.jpg', 'website', 'Organization'],
     'leopard-safari' => ['Jawai Leopard Safari | Timings, Tips & Booking | ÉLAN', 'Plan a leopard safari in Jawai, Rajasthan: what a drive is like, what to bring and how to book it with your ÉLAN stay on WhatsApp.', 'leopard-safari.html', 'assets/img/safari-jeep.jpg', 'website', 'BreadcrumbList'],
     'wildlife-photography' => ['Wildlife & Bird Photography in Jawai | ÉLAN', 'Hyenas, nilgai, crocodiles and winter birds at Jawai Bandh. Plan wildlife and bird photography in Jawai during your ÉLAN stay.', 'wildlife-photography.html', 'assets/img/resort-at-dusk.jpg', 'website', 'BreadcrumbList'],
@@ -156,6 +157,13 @@ if ($resort !== null) {
 
     $pageMeta['archetype'] = 'resort';
     $pageMeta['data_page'] = $resort['name'];
+    $resortPhoneDigits = preg_replace('/[^0-9]/', '', (string) ($resort['phone'] ?? ''));
+    if (strlen($resortPhoneDigits) === 10) {
+        $resortPhoneDigits = '91' . $resortPhoneDigits;
+    }
+    if (strlen($resortPhoneDigits) >= 10) {
+        $pageMeta['wa_num'] = $resortPhoneDigits;
+    }
     $pageMeta['preload_image'] = $resortGallery[0]['file_path'] ?? ($resort['cover_image'] ?? '');
     if (!empty($resort['meta_title'])) {
         $pageMeta['title'] = $resort['meta_title'];
