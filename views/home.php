@@ -38,11 +38,11 @@ require ELAN_ROOT . '/includes/partials/head.php';
 ?>
 <div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box">
 
-<!-- HERO — CINEMATIC LEOPARD BACKGROUND VIDEO -->
+<!-- HERO — CINEMATIC YOUTUBE BACKGROUND VIDEO (https://youtu.be/DpGWqfhAWcQ) -->
 <header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1060px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
-<video id="home-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/resorts/luxuria/hero-exterior-cottages.jpg" aria-label="Wilderness leopard walking — ÉLAN Hotels &amp; Resorts" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12);transform-origin:30% 30%;filter:contrast(1.04) saturate(1.05);pointer-events:none">
-<source src="assets/video/kadambagh-leopard-hero.mp4" type="video/mp4">
-</video>
+<div class="hero-yt-wrap" aria-hidden="true">
+<iframe id="home-hero-yt" src="https://www.youtube-nocookie.com/embed/DpGWqfhAWcQ?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=DpGWqfhAWcQ&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0" title="ÉLAN Hotels &amp; Resorts Hero Video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+</div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,0.16) 0%,rgba(24,23,21,0) 22%,rgba(24,23,21,0) 64%,rgba(24,23,21,0.46) 100%);pointer-events:none"></div>
 <?php
 $navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'Enquire Now', 'wa_dyn' => true];
@@ -297,11 +297,10 @@ require ELAN_ROOT . '/includes/partials/footer.php';
 </div>
 <script>
 (function () {
-  var hv = document.getElementById('home-hero-video');
-  if (!hv) return;
+  var yt = document.getElementById('home-hero-yt');
+  if (!yt) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hv.pause();
-    hv.removeAttribute('autoplay');
+    yt.remove();
   }
 })();
 </script>
