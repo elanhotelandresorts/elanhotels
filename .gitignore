@@ -28,6 +28,7 @@ Luxuria images/
 vanya images/
 /*.mp4
 !assets/video/*.mp4
+Tarunveer image.jpeg
 /dist/
 
 # User uploads (preserve security .htaccess)

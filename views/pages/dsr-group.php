@@ -86,6 +86,39 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 </div>
 </section>
 
+<!-- LEADERSHIP & MANAGEMENT -->
+<section id="leadership" class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div class="lbl">LEADERSHIP &amp; MANAGEMENT</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:44px;line-height:1.08;color:#262522">Guided by <i>vision and stewardship</i></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:36px;align-items:stretch">
+<!-- 1. Founder (Featured with Portrait) -->
+<article style="grid-column:1 / -1;background:#FAF9F6;border:1px solid #E9E4DC;border-radius:16px;padding:36px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:32px">
+<div style="width:156px;height:156px;flex:none;border-radius:50%;overflow:hidden;border:2px solid #E9E4DC;background:#FFFFFF;box-shadow:0 10px 26px rgba(38,37,34,0.08)">
+<img src="assets/img/leadership/tarunveer-singh.jpg" alt="Tarunveer Singh — Founder, DSR Group &amp; Hotels" width="346" height="346" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+</div>
+<div style="flex:1 1 260px;min-width:0">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#641B32">Leadership</div>
+<h3 class="serif" style="margin:6px 0 0;font-size:38px;line-height:1.08;color:#262522">Tarunveer Singh</h3>
+<div style="margin-top:8px;font-size:15px;font-weight:600;color:#4D4A45">Founder – DSR Group &amp; Hotels</div>
+</div>
+</article>
+
+<!-- 2. CEO (Typography Only) -->
+<article style="background:#FAF9F6;border:1px solid #E9E4DC;border-top:2px solid #641B32;border-radius:14px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#76716A">Executive Leadership</div>
+<h3 class="serif" style="margin:8px 0 0;font-size:32px;line-height:1.1;color:#262522">Gaurav Jha</h3>
+<div style="margin-top:8px;font-size:15px;font-weight:600;color:#4D4A45">Chief Executive Officer</div>
+</article>
+
+<!-- 3. Managing Director (Typography Only) -->
+<article style="background:#FAF9F6;border:1px solid #E9E4DC;border-top:2px solid #641B32;border-radius:14px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#76716A">Executive Leadership</div>
+<h3 class="serif" style="margin:8px 0 0;font-size:32px;line-height:1.1;color:#262522">Karanveer Singh</h3>
+<div style="margin-top:8px;font-size:15px;font-weight:600;color:#4D4A45">Managing Director</div>
+</article>
+</div>
+</section>
+
 <!-- APPROACH TO GUEST EXPERIENCES & GROWTH VISION -->
 <section class="sec" style="max-width:1400px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px">
 <div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:48px">
