@@ -35,6 +35,9 @@ if (!preg_match('/^[a-z0-9\-]+$/i', $slug)) {
     $slug = '404';
 }
 $slug = strtolower($slug);
+if ($slug === 'booking-policy') {
+    $slug = 'cancellation-policy';
+}
 
 // Load DB page metadata (including unpublished check so unpublished pages return 404)
 $anyDbPage = PageRepository::findAnyBySlug($slug);

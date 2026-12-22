@@ -123,7 +123,7 @@ try {
         'lead_source_ref' => (string) ($input['lead_source_ref'] ?? ''),
     ]);
 
-    echo json_encode(['ok' => true, 'id' => $leadId, 'message' => 'Thank you. Our team will get back to you shortly.']);
+    echo json_encode(['ok' => true, 'id' => $leadId, 'message' => 'Thank you — your enquiry has been received. Reservations are confirmed only after advance payment and written confirmation from our desk. Standard Check-in: 1:00 PM · Check-out: 11:00 AM.']);
 } catch (Throwable $e) {
     error_log('[ÉLAN api/lead.php] ' . $e->getMessage());
     http_response_code(500);

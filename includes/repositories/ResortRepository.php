@@ -225,6 +225,19 @@ final class ResortRepository
         return is_array($row) ? $row : null;
     }
 
+    public static function whatsappDigits(array $resort, string $fallback = '917737759884'): string
+    {
+        $digits = preg_replace('/[^0-9]/', '', (string) ($resort['phone'] ?? ''));
+        if (strlen($digits) === 10) {
+            return '91' . $digits;
+        }
+        if (strlen($digits) >= 11) {
+            return $digits;
+        }
+        $fb = preg_replace('/[^0-9]/', '', $fallback);
+        return strlen($fb) >= 10 ? $fb : '917737759884';
+    }
+
     public static function save(?int $id, array $data): int
     {
         return (int) Database::transaction(static function (PDO $pdo) use ($id, $data): int {
@@ -246,11 +259,14 @@ final class ResortRepository
                 trim((string) ($data['pin_code'] ?? '')) ?: null,
                 trim((string) ($data['directions_summary'] ?? '')) ?: null,
                 trim((string) ($data['phone'] ?? '')) ?: null,
+                trim((string) ($data['check_in_time'] ?? '1:00 PM')) ?: '1:00 PM',
+                trim((string) ($data['check_out_time'] ?? '11:00 AM')) ?: '11:00 AM',
                 trim((string) ($data['price_range'] ?? '')) ?: null,
                 trim((string) ($data['rate_label'] ?? 'On request')),
                 trim((string) ($data['google_maps_url'] ?? '')) ?: null,
                 trim((string) ($data['google_maps_embed'] ?? '')) ?: null,
                 trim((string) ($data['whatsapp_message'] ?? '')) ?: null,
+                trim((string) ($data['cancellation_policy'] ?? '')) ?: null,
                 trim((string) ($data['meta_title'] ?? '')) ?: null,
                 trim((string) ($data['meta_description'] ?? '')) ?: null,
                 trim((string) ($data['og_image'] ?? '')) ?: null,
@@ -269,8 +285,8 @@ final class ResortRepository
                         `slug`=?, `name`=?, `hero_kicker`=?, `location`=?, `location_full`=?, `headline`=?,
                         `short_description`=?, `overview`=?, `room_count_label`=?, `max_guests_label`=?,
                         `safari_badge_label`=?, `safari_banner_title`=?, `safari_banner_subtitle`=?,
-                        `address`=?, `pin_code`=?, `directions_summary`=?, `phone`=?, `price_range`=?,
-                        `rate_label`=?, `google_maps_url`=?, `google_maps_embed`=?, `whatsapp_message`=?,
+                        `address`=?, `pin_code`=?, `directions_summary`=?, `phone`=?, `check_in_time`=?, `check_out_time`=?, `price_range`=?,
+                        `rate_label`=?, `google_maps_url`=?, `google_maps_embed`=?, `whatsapp_message`=?, `cancellation_policy`=?,
                         `meta_title`=?, `meta_description`=?, `og_image`=?, `logo_path`=?, `cover_image`=?,
                         `highlights_json`=?, `amenities_json`=?, `status`=?, `sort_order`=?
                      WHERE `id` = ?'
@@ -283,11 +299,11 @@ final class ResortRepository
                         `slug`, `name`, `hero_kicker`, `location`, `location_full`, `headline`,
                         `short_description`, `overview`, `room_count_label`, `max_guests_label`,
                         `safari_badge_label`, `safari_banner_title`, `safari_banner_subtitle`,
-                        `address`, `pin_code`, `directions_summary`, `phone`, `price_range`,
-                        `rate_label`, `google_maps_url`, `google_maps_embed`, `whatsapp_message`,
+                        `address`, `pin_code`, `directions_summary`, `phone`, `check_in_time`, `check_out_time`, `price_range`,
+                        `rate_label`, `google_maps_url`, `google_maps_embed`, `whatsapp_message`, `cancellation_policy`,
                         `meta_title`, `meta_description`, `og_image`, `logo_path`, `cover_image`,
                         `highlights_json`, `amenities_json`, `status`, `sort_order`
-                     ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+                     ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
                 );
                 $stmt->execute($params);
                 $resortId = (int) $pdo->lastInsertId();
@@ -413,6 +429,9 @@ final class ResortRepository
                 'pin_code' => '306126',
                 'directions_summary' => 'Mantri Mod, Jawai Bandh, Jivda, Rajasthan 306126 · Maharana Pratap Airport (~168 km) · Sumerpur Jawai Bandh Railway Station (~17 km) · Sumerpur Bus Stand (~25 km)',
                 'phone' => '+91 77377 59884',
+                'check_in_time' => '1:00 PM',
+                'check_out_time' => '11:00 AM',
+                'cancellation_policy' => null,
                 'price_range' => '₹₹₹₹',
                 'rate_label' => 'On request',
                 'google_maps_url' => 'https://maps.google.com/?q=Mantri+Mod+Jawai+Bandh+Jivda+Rajasthan+306126',
@@ -441,7 +460,10 @@ final class ResortRepository
                 'address' => 'Jawai Bandh, Near Pola Hill, Kothar, Sumerpur',
                 'pin_code' => '306126',
                 'directions_summary' => 'Jawai Bandh, Near Pola Hill, Kothar, Sumerpur, Rajasthan 306126 · Maharana Pratap Airport (~147 km) · Sumerpur Jawai Bandh Railway Station (~21 km) · Sumerpur Bus Stand (~25 km)',
-                'phone' => '+91 6377455883',
+                'phone' => '+91 63774 55883',
+                'check_in_time' => '1:00 PM',
+                'check_out_time' => '11:00 AM',
+                'cancellation_policy' => 'Élan Vanya by DSR Group — Official Booking & Cancellation Policy',
                 'price_range' => '₹₹₹₹',
                 'rate_label' => 'On request',
                 'google_maps_url' => 'https://maps.google.com/?q=Jawai+Bandh+Near+Pola+Hill+Kothar+Sumerpur+Rajasthan+306126',
@@ -470,7 +492,10 @@ final class ResortRepository
                 'address' => 'Sariska, Rajasthan',
                 'pin_code' => '',
                 'directions_summary' => 'Verified address and travel distances for ÉLAN Kadambagh, Sariska are awaiting management approval in the Admin CMS.',
-                'phone' => '+91 77377 59884',
+                'phone' => '+91 90018 53884',
+                'check_in_time' => '1:00 PM',
+                'check_out_time' => '11:00 AM',
+                'cancellation_policy' => null,
                 'price_range' => '',
                 'rate_label' => 'On request',
                 'google_maps_url' => '',

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 declare(strict_types=1);
 
 /**
@@ -10,16 +10,20 @@ $name = (string) $resort['name'];
 $isLuxuria = ($slug === 'elan-luxuria');
 $isVanya = ($slug === 'elan-vanya');
 $isKadambagh = ($slug === 'elan-kadambagh');
-$phoneDisplay = $resort['phone'] ?: ($isVanya ? '+91 6377455883' : ($settings['phone_display'] ?? '+91 77377 59884'));
-$waNum = $isVanya ? '916377455883' : ($settings['whatsapp_number'] ?? '917737759884');
+$defaultPhone = $isVanya ? '+91 63774 55883' : ($isKadambagh ? '+91 90018 53884' : '+91 77377 59884');
+$phoneDisplay = !empty($resort['phone']) ? (string) $resort['phone'] : $defaultPhone;
+$waNum = ResortRepository::whatsappDigits($resort, preg_replace('/[^0-9]/', '', $defaultPhone));
+$checkInTime = !empty($resort['check_in_time']) ? (string) $resort['check_in_time'] : '1:00 PM';
+$checkOutTime = !empty($resort['check_out_time']) ? (string) $resort['check_out_time'] : '11:00 AM';
 $waMsg = trim((string) ($resort['whatsapp_message'] ?? ''));
 if ($waMsg === '') {
     $destLabel = $isKadambagh ? 'Sariska' : 'Jawai';
-    $waMsg = "Hi ÉLAN team,\n\nI'm looking at {$name} in {$destLabel}.\n\nCheck-in: [flexible]\nCheck-out: [flexible]\nGuests: 2 adults\nRooms: 1 room\n\nCould you share availability, room options and prices?\n\nThanks!";
+    $waMsg = "Hi {$name} team,\n\nI'm enquiring about a stay at {$name} in {$destLabel}.\n\nCheck-in (1:00 PM): [flexible]\nCheck-out (11:00 AM): [flexible]\nGuests: 2 adults\nRooms: 1 room\n\nCould you share availability, room options and tariff?\n\nThanks!";
 }
 $waHref = wa_url($waNum, $waMsg);
 $amenities = json_decode_array($resort['amenities_json'] ?? null, []);
 $emailDisplay = $isVanya ? 'elanvanya@gmail.com' : ($settings['email_address'] ?? 'contact@dsrgroup.org.in');
+$policyHref = $isVanya ? 'booking-policy.html#elan-vanya-policy' : 'booking-policy.html';
 
 require ELAN_ROOT . '/includes/partials/head.php';
 ?>
@@ -91,10 +95,10 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <main style="flex:999 1 560px;min-width:0">
 <div class="lbl" style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#76716A;margin-bottom:8px">INTRODUCTION</div>
 <h2 id="sec-overview" class="serif" style="margin:0;font-size:44px;line-height:1.1;color:#262522"><?= strip_tags((string) ($resort['headline'] ?? $name), '<i><em>') ?></h2>
-<div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:18px;font-size:15px;color:#641B32">
-<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/></svg><?= e($resort['room_count_label'] ?? '[n] rooms') ?></span>
-<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 8a3 3 0 1 0 0-.1M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-.1M16 15c2.8 0 5 2 5 5"/></svg><?= e($resort['max_guests_label'] ?? 'Up to [n] guests') ?></span>
-<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-9 4 6 3-4 6 7z"/></svg><?= e($resort['safari_badge_label'] ?? 'Leopard safari') ?></span>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:18px;font-size:15px;color:#262522">
+<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#641B32" stroke-width="1.6"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/></svg><?= e($resort['room_count_label'] ?? '') ?></span>
+<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#641B32" stroke-width="1.6"><path d="M9 8a3 3 0 1 0 0-.1M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-.1M16 15c2.8 0 5 2 5 5"/></svg><?= e($resort['max_guests_label'] ?? '') ?></span>
+<span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#641B32" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Check-in <?= e($checkInTime) ?> · Check-out <?= e($checkOutTime) ?></span>
 </div>
 <p style="margin:22px 0 0;color:#4D4A45"><?= e($resort['overview'] ?? '') ?></p>
 
@@ -367,16 +371,32 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <?php endforeach; ?>
 </div>
 
-<?php if ($isLuxuria || $isVanya): ?>
-<div style="margin-top:40px;padding:28px;border-radius:14px;background:#F3EFE9;border:1px solid #E9E4DC;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<!-- GUEST INFORMATION & BOOKING POLICY -->
+<div style="margin-top:44px;padding:26px;border-radius:14px;background:#FFFFFF;border:1px solid #E9E4DC">
+<div class="lbl" style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#76716A">GUEST INFORMATION</div>
+<h3 class="serif" style="margin:6px 0 0;font-size:30px;color:#262522">Check-In, Check-Out &amp; <i>Booking Policy</i></h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px;font-size:14px;color:#4D4A45">
+<div style="padding:14px 16px;border-radius:10px;background:#FAF9F6;border:1px solid #E9E4DC"><strong style="color:#262522;display:block">Check-In / Check-Out</strong>Check-in: <?= e($checkInTime) ?> · Check-out: <?= e($checkOutTime) ?><div style="font-size:12px;color:#76716A;margin-top:4px">Early check-in or late check-out is subject to availability and prior confirmation.</div></div>
+<?php if ($isVanya): ?>
+<div style="padding:14px 16px;border-radius:10px;background:#FAF9F6;border:1px solid #E9E4DC"><strong style="color:#262522;display:block">ÉLAN Vanya Cancellation Terms</strong>15+ days: 100% refundable · 7–14 days: 50% refundable · &lt;7 days: No refund.<div style="margin-top:6px"><a href="<?= e($policyHref) ?>" style="font-weight:700;color:#641B32">Read full Booking Policy →</a></div></div>
+<?php elseif (!empty($resort['cancellation_policy'])): ?>
+<div style="padding:14px 16px;border-radius:10px;background:#FAF9F6;border:1px solid #E9E4DC"><strong style="color:#262522;display:block">Property Cancellation Terms</strong><?= e(mb_substr((string) $resort['cancellation_policy'], 0, 140, 'UTF-8')) ?>...<div style="margin-top:6px"><a href="<?= e($policyHref) ?>" style="font-weight:700;color:#641B32">Read full Booking Policy →</a></div></div>
+<?php else: ?>
+<div style="padding:14px 16px;border-radius:10px;background:#FAF9F6;border:1px solid #E9E4DC"><strong style="color:#262522;display:block">Reservation &amp; Policy</strong>Bookings are confirmed only upon advance payment and written confirmation.<div style="margin-top:6px"><a href="<?= e($policyHref) ?>" style="font-weight:700;color:#641B32">View Booking Policy →</a></div></div>
+<?php endif; ?>
+</div>
+</div>
+
+<?php if ($isLuxuria || $isVanya || $isKadambagh): ?>
+<div style="margin-top:28px;padding:28px;border-radius:14px;background:#F3EFE9;border:1px solid #E9E4DC;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
 <div>
-<div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#641B32"><?= $isVanya ? 'ÉLAN BY DSR GROUP · WHERE THE WILD FINDS ITS LUXURY.' : 'ÉLAN BY DSR GROUP · WILD SERENITY. REFINED LUXURY.' ?></div>
-<div class="serif" style="font-size:32px;color:#262522;margin-top:4px"><?= $isVanya ? 'Make Room for Extraordinary Moments.' : 'Your Jawai Escape Begins Here.' ?></div>
-<div style="font-size:14px;color:#4D4A45;margin-top:6px">Phone: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>"><?= e($phoneDisplay) ?></a> · Email: <a href="mailto:<?= e($emailDisplay) ?>"><?= e($emailDisplay) ?></a></div>
+<div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#641B32"><?= $isVanya ? 'ÉLAN BY DSR GROUP · WHERE THE WILD FINDS ITS LUXURY.' : ($isKadambagh ? 'ÉLAN BY DSR GROUP · SARISKA, RAJASTHAN' : 'ÉLAN BY DSR GROUP · WILD SERENITY. REFINED LUXURY.') ?></div>
+<div class="serif" style="font-size:32px;color:#262522;margin-top:4px"><?= $isVanya ? 'Make Room for Extraordinary Moments.' : ($isKadambagh ? 'Enquire About ÉLAN Kadambagh.' : 'Your Jawai Escape Begins Here.') ?></div>
+<div style="font-size:14px;color:#4D4A45;margin-top:6px">Direct Desk: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>" style="font-weight:700"><?= e($phoneDisplay) ?></a><?php if (!$isKadambagh): ?> · Email: <a href="mailto:<?= e($emailDisplay) ?>"><?= e($emailDisplay) ?></a><?php endif; ?></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <a href="<?= e($waHref) ?>" data-wa-dyn class="pill" style="background:#641B32;color:#FFFFFF"><?= $isVanya ? 'Enquire for Your Stay' : 'Enquire Now' ?></a>
-<a href="contact.html" class="pill" style="border:1px solid #641B32;color:#641B32;background:#FFFFFF"><?= $isVanya ? 'Contact Our Team' : 'Contact Our Hospitality Team' ?></a>
+<a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>" class="pill" style="border:1px solid #262522;color:#262522;background:#FFFFFF">Call <?= e($phoneDisplay) ?></a>
 </div>
 </div>
 <?php endif; ?>
@@ -393,15 +413,24 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <label class="bk">Guests<select name="guests" data-field><option>2 adults</option><option>1 adult</option><option>3 adults</option><option>4 adults</option><option>Family with kids</option><option>Group (6+)</option></select></label>
 <label class="bk">Rooms<select name="rooms" data-field><option>1 room</option><option>2 rooms</option><option>3 rooms</option><option>4+ rooms</option></select></label>
 </form>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:14px 16px;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:8px;font-size:14px"><span>Rates</span><span class="serif" style="font-size:22px;color:#641B32"><?= e($resort['rate_label'] ?? 'On request') ?></span></div>
+<div style="margin-top:14px;padding:12px 14px;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:8px;font-size:13px;color:#4D4A45">
+<div style="display:flex;justify-content:space-between"><span>Check-in</span><strong style="color:#262522"><?= e($checkInTime) ?></strong></div>
+<div style="display:flex;justify-content:space-between;margin-top:4px"><span>Check-out</span><strong style="color:#262522"><?= e($checkOutTime) ?></strong></div>
+<div style="margin-top:6px;font-size:12px;color:#76716A">Early check-in / late check-out subject to availability confirmation.</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:14px 16px;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:8px;font-size:14px"><span>Rates</span><span class="serif" style="font-size:22px;color:#262522"><?= e($resort['rate_label'] ?? 'On request') ?></span></div>
 <a class="pill" href="<?= e($waHref) ?>" data-wa-dyn style="display:flex;margin-top:16px;background:#641B32;color:#FFFFFF;min-height:52px">Enquire on WhatsApp</a>
-<p style="margin:10px 0 0;font-size:13px;color:#76716A;text-align:center">Phone: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>"><?= e($phoneDisplay) ?></a> · <a href="mailto:<?= e($emailDisplay) ?>"><?= e($emailDisplay) ?></a></p>
+<p style="margin:10px 0 0;font-size:13px;color:#4D4A45;text-align:center">Call <?= e($name) ?>: <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phoneDisplay)) ?>" style="font-weight:700"><?= e($phoneDisplay) ?></a></p>
+<p style="margin:6px 0 0;font-size:12px;color:#76716A;text-align:center">Bookings confirmed only upon advance payment · <a href="<?= e($policyHref) ?>">Booking Policy</a></p>
 <div data-resort-brochure="<?= e($slug) ?>" style="margin-top:14px"></div>
 </aside>
 </div>
 
 <?php
 $footerVariant = 'resort';
+$footerResortName = $name;
+$footerPhone = $phoneDisplay;
+$footerAddress = (string) ($resort['location_full'] ?? $resort['location']);
 require ELAN_ROOT . '/includes/partials/footer.php';
 ?>
 </div>

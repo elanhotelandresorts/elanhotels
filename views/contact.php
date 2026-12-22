@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 declare(strict_types=1);
 
 /**
@@ -27,18 +27,39 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <p style="margin:16px 0 0;font-size:17px;color:#DFD7CE;max-width:600px">The quickest way to reach us is WhatsApp. A real person from our team will reply.</p>
 </div>
 </header>
-<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F6;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
-<div style="background:#641B32;color:#FFFFFF;border-radius:14px;padding:32px"><div class="lbl" style="color:#DFD7CE">FASTEST</div><h2 class="serif" style="margin:8px 0 0;font-size:38px;color:#FFFFFF">WhatsApp</h2><p style="margin:8px 0 0;color:#DFD7CE"><?= e($settings['whatsapp_hours'] ?? '+91 77377 59884 · Direct Hospitality Desk') ?></p><a class="pill" href="<?= e($contactWaHref) ?>" style="margin-top:20px;background:#FFFFFF;color:#641B32">Start a chat</a></div>
-<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:14px;padding:32px"><div class="lbl">CALL</div><h2 class="serif" style="margin:8px 0 0;font-size:34px;color:#262522"><?= e($settings['phone_display'] ?? '+91 77377 59884') ?></h2><p style="margin:8px 0 0;color:#4D4A45"><?= e($settings['phone_hours'] ?? '24-Hour Hospitality Desk') ?></p></div>
-<div style="background:#FFFFFF;border:1px solid #E9E4DC;border-radius:14px;padding:32px"><div class="lbl">EMAIL</div><h2 class="serif" style="margin:8px 0 0;font-size:30px;color:#262522"><?= e($settings['email_address'] ?? 'contact@dsrgroup.org.in') ?></h2><p style="margin:8px 0 0;color:#4D4A45">For stays, group bookings, corporate &amp; investor enquiries.</p></div>
+<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
+<div class="lbl">DIRECT PROPERTY DESKS</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:40px;color:#262522">Speak directly with <i>each resort</i></h2>
+<p style="margin:10px 0 0;color:#4D4A45;max-width:660px">Every ÉLAN property has its own dedicated hospitality desk. Standard Check-in: <strong>1:00 PM</strong> · Check-out: <strong>11:00 AM</strong> (early check-in / late check-out subject to availability confirmation).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px">
+<?php foreach ($resorts as $r):
+    $rPhone = (string) ($r['phone'] ?? '+91 77377 59884');
+    $rTel = preg_replace('/[^0-9+]/', '', $rPhone);
+    $rWa = ResortRepository::whatsappDigits($r);
+    $rWaHref = wa_url($rWa, "Hi {$r['name']} team,\n\nI'm enquiring about a stay at {$r['name']}.\n\nThanks!");
+?>
+<div style="background:#FAF9F6;border:1px solid #E9E4DC;border-radius:14px;padding:28px;display:flex;flex-direction:column">
+<div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#641B32;text-transform:uppercase"><?= e($r['location']) ?>, Rajasthan</div>
+<h3 class="serif" style="margin:6px 0 0;font-size:30px;color:#262522"><?= e($r['name']) ?></h3>
+<div style="margin-top:10px;font-size:18px;font-weight:700"><a href="tel:<?= e($rTel) ?>" style="color:#262522;text-decoration:none"><?= e($rPhone) ?></a></div>
+<p style="margin:6px 0 0;font-size:14px;color:#4D4A45;flex:1"><?= e($r['location_full'] ?? $r['location']) ?></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+<a class="pill" href="<?= e($rWaHref) ?>" style="background:#641B32;color:#FFFFFF;min-height:40px;font-size:13px">WhatsApp</a>
+<a class="pill" href="tel:<?= e($rTel) ?>" style="border:1px solid #262522;color:#262522;min-height:40px;font-size:13px">Call Desk</a>
+</div>
+</div>
+<?php endforeach; ?>
+</div>
+<div style="margin-top:22px;padding-top:18px;border-top:1px solid #E9E4DC;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:14px;color:#4D4A45">
+<span>Corporate &amp; Group Email: <a href="mailto:<?= e($settings['email_address'] ?? 'contact@dsrgroup.org.in') ?>" style="font-weight:700"><?= e($settings['email_address'] ?? 'contact@dsrgroup.org.in') ?></a></span>
+<a href="booking-policy.html" style="font-weight:700;color:#641B32">View Official Booking &amp; Cancellation Policy →</a>
 </div>
 </section>
 <section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F6;color:#262522;border-radius:18px;padding:64px;box-sizing:border-box">
 <div style="max-width:760px">
 <div class="lbl">ENQUIRY FORM</div>
 <h2 class="serif" style="margin:10px 0 0;font-size:44px;line-height:1.08;color:#262522">Or leave us <i>a note</i></h2>
-<p style="margin:12px 0 0;color:#4D4A45">Prefer email or a call back? Share your dates and we will reply personally.</p>
+<p style="margin:12px 0 0;color:#4D4A45">Share your dates and preferred property and our team will reply personally. Standard Check-in: 1:00 PM · Check-out: 11:00 AM. Bookings are confirmed only upon advance payment — <a href="booking-policy.html">read our Booking Policy</a>.</p>
 <form id="elan-contact-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px">
 <input type="hidden" name="_public_csrf" value="<?= e($publicCsrf) ?>">
 <input type="text" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">

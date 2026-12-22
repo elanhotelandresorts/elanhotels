@@ -40,7 +40,9 @@ $amenitiesText = implode("\n", json_decode_array($resort['amenities_json'] ?? nu
 <div class="form-grid">
 <div class="field"><label>Street Address</label><input type="text" name="address" value="<?= e($resort['address'] ?? '') ?>"></div>
 <div class="field"><label>PIN Code</label><input type="text" name="pin_code" value="<?= e($resort['pin_code'] ?? '') ?>"></div>
-<div class="field"><label>Phone</label><input type="text" name="phone" value="<?= e($resort['phone'] ?? '') ?>"></div>
+<div class="field"><label>Phone (Property Dedicated)</label><input type="text" name="phone" value="<?= e($resort['phone'] ?? '') ?>"></div>
+<div class="field"><label>Check-in Time</label><input type="text" name="check_in_time" value="<?= e($resort['check_in_time'] ?? '1:00 PM') ?>"></div>
+<div class="field"><label>Check-out Time</label><input type="text" name="check_out_time" value="<?= e($resort['check_out_time'] ?? '11:00 AM') ?>"></div>
 <div class="field"><label>Price Range (Schema)</label><input type="text" name="price_range" value="<?= e($resort['price_range'] ?? '') ?>"></div>
 </div>
 <div class="field"><label>Directions Summary</label><input type="text" name="directions_summary" value="<?= e($resort['directions_summary'] ?? '') ?>"></div>
@@ -58,6 +60,7 @@ $amenitiesText = implode("\n", json_decode_array($resort['amenities_json'] ?? nu
 <div class="field"><label>Upload / Replace PDF Brochure (≤ 10 MB) <?= !empty($brochure['file_path']) ? '— Current: ' . e(basename($brochure['file_path'])) : '' ?></label><input type="file" name="brochure_upload" accept="application/pdf"></div>
 </div>
 <div class="field"><label>Custom WhatsApp Booking Message (optional)</label><textarea name="whatsapp_message"><?= e($resort['whatsapp_message'] ?? '') ?></textarea></div>
+<div class="field"><label>Property-Specific Booking &amp; Cancellation Policy (optional; leave blank if awaiting confirmation)</label><textarea name="cancellation_policy" rows="5"><?= e($resort['cancellation_policy'] ?? '') ?></textarea></div>
 </div>
 
 <div class="card">

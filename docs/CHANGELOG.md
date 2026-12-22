@@ -26,6 +26,14 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
+## Official Property Contacts, Standard Timings & Booking Cancellation Policy (2026-12-22)
+
+### Completed
+- Added additive Migration `012_property_contacts_timings_and_booking_policy.sql` adding `check_in_time`, `check_out_time`, and `cancellation_policy` to `resorts` and storing dedicated property phone numbers (`ÉLAN Luxuria: +91 77377 59884`, `ÉLAN Vanya: +91 63774 55883`, `ÉLAN Kadambagh: +91 90018 53884`), standard timings (`1:00 PM` check-in / `11:00 AM` check-out), and the official ÉLAN Vanya Booking Cancellation Policy (strictly scoped to Vanya; Luxuria & Kadambagh maintain separate CMS policy fields).
+- Extended `ResortRepository.php`, `ResortController.php`, and `admin/views/resorts/form.php` with `whatsappDigits()` and per-resort CMS fields for check-in/check-out and cancellation policy.
+- Rebuilt `views/pages/cancellation-policy.php` (accessible via both `booking-policy.html` and `cancellation-policy.html` via `index.php`) with the Warm White & Charcoal design, visual 3-tier cancellation timeline, and all 8 official ÉLAN Vanya policy clauses.
+- Updated `views/resort.php`, `includes/partials/footer.php`, `views/contact.php`, `views/pages/faqs.php`, and `api/lead.php` so every resort displays only its dedicated phone/WhatsApp number, standard `1:00 PM` / `11:00 AM` timings (without unconditionally promising early/late), Booking Policy links, and accurate non-confirmed enquiry acknowledgements.
+
 ## Master Website Expansion — 3-Property Platform, Refined Palette, Video Showcase & Corporate Pages (2026-12-22)
 
 ### Completed
