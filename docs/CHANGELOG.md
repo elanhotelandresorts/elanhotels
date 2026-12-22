@@ -26,6 +26,16 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
+## Curated Resort Photography & Verified ÉLAN Luxuria Content (2026-12-22)
+
+### Completed
+- Audited 225 ÉLAN Luxuria and 456 ÉLAN Vanya raw photographs, exported 28 EXIF-corrected web-optimized JPEGs (14 per resort under `assets/img/resorts/luxuria/` and `assets/img/resorts/vanya/` with zero cross-resort mixing), added `database/migrations/008_integrate_resort_photography.sql`, and documented the mapping in `docs/resort_image_mapping.md`.
+- Integrated verified production copy and contact details for **ÉLAN Luxuria** and DSR Hotels & Group via `database/migrations/009_update_elan_luxuria_production_content.sql`:
+  - Verified contact settings: Phone/WhatsApp `+91 77377 59884` (`917737759884`), Email `contact@dsrgroup.org.in`, Address `Mantri Mod, Jawai Bandh, Jivda, Rajasthan 306126`.
+  - Accommodation categories: *The Leopard Royale Suite* (`603 sq. ft. · 2 units · 1 King Bed · Max 3 guests · Mountain / Garden View`) and *The Imperial Pool Villa* (`646 sq. ft. · 2 units · 1 King Bed · Max 3 guests · Pool / Nature View`).
+  - Full Luxuria editorial sections in `views/resort.php`: Hero (`Where Wilderness Meets Refined Luxury` + dual CTAs), Introduction (`Discover the Art of Wild Serenity`), Categorized Amenities, *Mountain View Dining* (with hours & highlights), Experiences, Signature Resort Moments (Candlelight Dinner, Folk Music, Seasonal Evening Programmes), Discover Jawai, Location with Airport/Railway/Bus distances, and Final Booking CTA.
+- Synced fallback defaults in `includes/repositories/ResortRepository.php` and `includes/repositories/SettingsRepository.php`.
+
 ## Brand Redesign & Production Readiness (2026-12-22)
 
 ### Completed
