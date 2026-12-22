@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 declare(strict_types=1);
 $waNum = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp_number'] ?? '917737759884')) ?: '917737759884';
 require ELAN_ROOT . '/includes/partials/head.php';
