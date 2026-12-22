@@ -26,6 +26,15 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
+## Instagram Reels Showcase, Kadambagh Photography & Experience Gallery (2026-12-22)
+
+### Completed
+- **Production HTTP 500 Incident Resolved (`1e12318`):** Identified and stripped UTF-8 BOM (`0xEF 0xBB 0xBF`) before `declare(strict_types=1);` from 24 PHP files, restoring all routes on `https://elanhotelresort.com/` to HTTP 200.
+- **Instagram Reels CMS & Homepage Showcase:** Built `ReelRepository.php`, Admin module (`admin/controllers/ReelController.php`, `admin/views/reels/index.php`), and lazy-loaded official Instagram Reel embed carousel (`assets/moments.js`, `views/home.php`) featuring all 10 supplied Reels (5 ÉLAN Vanya, 5 ÉLAN Luxuria) with working "Open on Instagram" fallback links and unlimited CMS scalability.
+- **ÉLAN Kadambagh (Sariska) Photography Audit & Integration:** Visually audited all 68 DSLR photographs from `Kadam Bagh-20261222T104311Z-1-001.zip`, exported 16 web-optimized JPEGs into `assets/img/resorts/kadambagh/` (strict property isolation), integrated them into `ResortRepository.php` and `views/resort.php`, and seeded them into `gallery_images` via Migration `013`.
+- **Homepage & Dedicated Experience Gallery (`/experience-gallery.html`):** Built the **EXPLORE ÉLAN — Experiences Beyond the Stay.** editorial preview on `views/home.php` and the dedicated filterable `/experience-gallery.html` page (`views/experience-gallery.php`) with property + category filters, responsive asymmetric grid, and keyboard-accessible lightbox.
+- **Main Navigation & SEO:** Added **EXPERIENCE GALLERY** to desktop, mobile drawer, and floating bar navigation (`nav.php`, `menu.js`, `premium.js`), updated `index.php` SEO + routing, and created duplicate-safe `database/migrations/013_reels_kadambagh_gallery_and_experience_page.sql`.
+
 ## Official Property Contacts, Standard Timings & Booking Cancellation Policy (2026-12-22)
 
 ### Completed

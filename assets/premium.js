@@ -20,6 +20,7 @@
     var links =
       '<a href="resorts.html">Resorts</a>' +
       '<a href="experiences.html">Experiences</a>' +
+      '<a href="experience-gallery.html">Gallery</a>' +
       '<a href="journal.html">Journal</a>' +
       '<a href="dsr-group.html">DSR Group</a>' +
       '<a href="investors.html">Investors</a>' +

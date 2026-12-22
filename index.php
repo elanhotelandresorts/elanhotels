@@ -14,6 +14,7 @@ require_once __DIR__ . '/includes/repositories/SettingsRepository.php';
 require_once __DIR__ . '/includes/repositories/ResortRepository.php';
 require_once __DIR__ . '/includes/repositories/PageRepository.php';
 require_once __DIR__ . '/includes/repositories/GalleryRepository.php';
+require_once __DIR__ . '/includes/repositories/ReelRepository.php';
 require_once __DIR__ . '/includes/repositories/JournalRepository.php';
 require_once __DIR__ . '/includes/repositories/FaqRepository.php';
 
@@ -54,7 +55,8 @@ $fallbackSeo = [
     'resorts' => ['Our Resorts in Jawai: Élan Luxuria & Élan Vanya | ÉLAN', 'Compare ÉLAN’s two resorts in Jawai, Rajasthan, and choose the stay that suits you. Both can arrange leopard safaris. Ask the price on WhatsApp.', 'resorts.html', 'assets/img/cottages-and-pool.jpg', 'website', 'Organization'],
     'elan-luxuria' => ['Élan Luxuria, Jawai Bandh | Luxury Resort & Leopard Safari', 'Élan Luxuria is a luxury resort at Jawai Bandh, Rajasthan. See rooms, amenities, dining and leopard safari options, then check dates on WhatsApp.', 'elan-luxuria.html', 'assets/img/resorts/luxuria/hero-exterior-cottages.jpg', 'website', 'Hotel'],
     'elan-vanya' => ['Élan Vanya, Jawai | Resort Stay in Rajasthan’s Leopard Hills', 'Élan Vanya is an ÉLAN resort in Jawai, Rajasthan, among the granite leopard hills. See rooms, amenities, Dune & Flame dining and safaris, then check dates on WhatsApp.', 'elan-vanya.html', 'assets/img/resorts/vanya/hero-twilight-panorama.jpg', 'website', 'Hotel'],
-    'elan-kadambagh' => ['Élan Kadambagh, Sariska | ÉLAN by DSR Hotels & Group', 'Élan Kadambagh in Sariska, Rajasthan, by DSR Hotels & Group. Enquire directly with our hospitality team for stays and experiences.', 'elan-kadambagh.html', 'assets/elan-logo-navy.png', 'website', 'Hotel'],
+    'elan-kadambagh' => ['Élan Kadambagh, Sariska | ÉLAN by DSR Hotels & Group', 'Élan Kadambagh in Sariska, Rajasthan, by DSR Hotels & Group. Enquire directly with our hospitality team for stays and experiences.', 'elan-kadambagh.html', 'assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg', 'website', 'Hotel'],
+    'experience-gallery' => ['ÉLAN Experience Gallery | Explore Our Resorts & Experiences', 'Explore the ÉLAN Hotels & Resorts experience gallery featuring Luxuria, Vanya and Kadambagh through authentic resort photography and memorable experiences.', 'experience-gallery.html', 'assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg', 'website', 'Organization'],
     'experiences' => ['Things to Do in Jawai | Leopard Safari & Culture | ÉLAN', 'Leopard safaris, wildlife photography, village visits and sunsets at Jawai Bandh. See the experiences ÉLAN can arrange during your stay in Jawai.', 'experiences.html', 'assets/img/safari-jeep.jpg', 'website', 'Organization'],
     'leopard-safari' => ['Jawai Leopard Safari | Timings, Tips & Booking | ÉLAN', 'Plan a leopard safari in Jawai, Rajasthan: what a drive is like, what to bring and how to book it with your ÉLAN stay on WhatsApp.', 'leopard-safari.html', 'assets/img/safari-jeep.jpg', 'website', 'BreadcrumbList'],
     'wildlife-photography' => ['Wildlife & Bird Photography in Jawai | ÉLAN', 'Hyenas, nilgai, crocodiles and winter birds at Jawai Bandh. Plan wildlife and bird photography in Jawai during your ÉLAN stay.', 'wildlife-photography.html', 'assets/img/resort-at-dusk.jpg', 'website', 'BreadcrumbList'],
@@ -115,6 +117,7 @@ if ($slug === 'index') {
     $heroSlides = GalleryRepository::homeHeroSlides();
     $homeFaqs = FaqRepository::forScope('home');
     $testimonial = FaqRepository::featuredTestimonial();
+    $instagramReels = ReelRepository::allPublished();
 
     $graph = [
         schema_organization($baseUrl, $settings),
@@ -190,7 +193,19 @@ if ($resort !== null) {
     exit;
 }
 
-// 4. GALLERY PAGE
+// 4. GALLERY & EXPERIENCE GALLERY PAGES
+if ($slug === 'experience-gallery') {
+    $pageMeta['json_ld'] = [
+        schema_organization($baseUrl, $settings),
+        schema_breadcrumbs($baseUrl, [
+            ['name' => 'Home', 'path' => '/'],
+            ['name' => 'Experience Gallery', 'path' => 'experience-gallery.html'],
+        ]),
+    ];
+    require ELAN_ROOT . '/views/experience-gallery.php';
+    exit;
+}
+
 if ($slug === 'gallery') {
     $galleryImages = GalleryRepository::globalGallery();
     $pageMeta['json_ld'] = [schema_organization($baseUrl, $settings)];

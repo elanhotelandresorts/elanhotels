@@ -23,8 +23,10 @@ Thumbs.db
 
 # Archives, raw DSLR source folders & staging build outputs
 ELAN-website-html.zip
+Kadam Bagh*.zip
 Luxuria images/
 vanya images/
+*.mp4
 /dist/
 
 # User uploads (preserve security .htaccess)

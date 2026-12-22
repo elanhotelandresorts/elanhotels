@@ -152,7 +152,7 @@ final class ResortRepository
         }
 
         if ($slug === 'elan-kadambagh' || $resortId === 3) {
-            return [];
+            return self::fallbackKadambaghGallery();
         }
         if ($slug === 'elan-vanya' || $resortId === 2) {
             return self::fallbackVanyaGallery();
@@ -501,9 +501,9 @@ final class ResortRepository
                 'google_maps_url' => '',
                 'google_maps_embed' => '',
                 'logo_path' => 'assets/elan-logo-white.png',
-                'cover_image' => '',
-                'safari_banner_image' => '',
-                'highlights_json' => '["Sariska, Rajasthan — Part of the ÉLAN by DSR Hotels & Group portfolio","Verified rooms, amenities and curated photography managed via Admin CMS","Direct enquiry through our hospitality desk"]',
+                'cover_image' => 'assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg',
+                'safari_banner_image' => 'assets/img/resorts/kadambagh/balcony-sariska-hills-view.jpg',
+                'highlights_json' => '["Sariska, Rajasthan — Part of the ÉLAN by DSR Hotels & Group portfolio","Pool courtyard, arched heritage dining hall & private plunge-pool villas","Direct hospitality desk: +91 90018 53884"]',
                 'amenities_json' => '[]',
             ],
         ];
@@ -546,6 +546,28 @@ final class ResortRepository
             ['file_path' => 'assets/img/resorts/vanya/rabari-lantern-walkway.jpg', 'alt_text' => 'Rabari host in crimson turban carrying a glowing lantern along Élan Vanya cottage walkway', 'category' => 'Experiences', 'width' => 998, 'height' => 1500],
             ['file_path' => 'assets/img/resorts/vanya/dusk-lantern-jawai-hills.jpg', 'alt_text' => 'Glowing hurricane lantern on the veranda railing with Jawai granite hills at dusk', 'category' => 'Experiences', 'width' => 844, 'height' => 1500],
             ['file_path' => 'assets/img/resorts/vanya/sunset-courtyard-lounge.jpg', 'alt_text' => 'Guests relaxing in the outdoor courtyard lounge at Élan Vanya at sunset', 'category' => 'Experiences', 'width' => 844, 'height' => 1500],
+        ];
+    }
+
+    private static function fallbackKadambaghGallery(): array
+    {
+        return [
+            ['file_path' => 'assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg', 'alt_text' => 'ÉLAN Kadambagh Sariska central pool courtyard glowing at sunset', 'caption' => 'Sunset reflections across the central pool courtyard', 'category' => 'Architecture', 'width' => 1920, 'height' => 1124],
+            ['file_path' => 'assets/img/resorts/kadambagh/twilight-pavilion-pool-view.jpg', 'alt_text' => 'Pillared veranda looking over the illuminated courtyard pool at ÉLAN Kadambagh', 'caption' => 'Twilight view from the veranda pavilion', 'category' => 'Architecture', 'width' => 1800, 'height' => 1059],
+            ['file_path' => 'assets/img/resorts/kadambagh/private-pool-veranda-villa.jpg', 'alt_text' => 'Private plunge pool and covered veranda overlooking Sariska greenery at ÉLAN Kadambagh', 'caption' => 'Private plunge-pool veranda surrounded by Sariska trees', 'category' => 'Rooms', 'width' => 1800, 'height' => 1200],
+            ['file_path' => 'assets/img/resorts/kadambagh/sunken-courtyard-pool-dusk.jpg', 'alt_text' => 'Sunken yellow-stone seating pit inside the twilight pool courtyard at ÉLAN Kadambagh', 'caption' => 'Sunken courtyard lounge amid the resort pool', 'category' => 'Pool & Dining', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/daylight-resort-pool-deck.jpg', 'alt_text' => 'Daylight swimming pool deck with loungers and palms at ÉLAN Kadambagh Sariska', 'caption' => 'Sunlit pool deck and palm-lined courtyard', 'category' => 'Experiences', 'width' => 1600, 'height' => 973],
+            ['file_path' => 'assets/img/resorts/kadambagh/water-garden-cottages.jpg', 'alt_text' => 'Terracotta-roofed cottages beside ornamental water gardens at ÉLAN Kadambagh', 'caption' => 'Cottages framed by tranquil water gardens', 'category' => 'Architecture', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/illuminated-cottage-porch.jpg', 'alt_text' => 'Warm lantern-lit cottage porch at dusk at ÉLAN Kadambagh', 'caption' => 'Evening glow along the cottage veranda', 'category' => 'Architecture', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/veranda-lounge-pavilion.jpg', 'alt_text' => 'Open-air veranda lounge pavilion with woven lanterns at ÉLAN Kadambagh', 'caption' => 'Open-air lounge pavilion at twilight', 'category' => 'Experiences', 'width' => 1600, 'height' => 1001],
+            ['file_path' => 'assets/img/resorts/kadambagh/arched-reception-lounge.jpg', 'alt_text' => 'Arched sage-green reception hall at ÉLAN Kadambagh Sariska', 'caption' => 'Vaulted reception lounge', 'category' => 'Architecture', 'width' => 1600, 'height' => 886],
+            ['file_path' => 'assets/img/resorts/kadambagh/sage-brick-garden-suite.jpg', 'alt_text' => 'Sage-green brick suite with king bed and sliding balcony doors at ÉLAN Kadambagh', 'caption' => 'Garden-view suite with wildlife artwork', 'category' => 'Rooms', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/arched-pool-suite-interior.jpg', 'alt_text' => 'White-brick arched suite interior with lounge seating and king bed at ÉLAN Kadambagh', 'caption' => 'Arched suite interior with lounge seating', 'category' => 'Rooms', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/private-plunge-pool-cottage.jpg', 'alt_text' => 'Private stone-edged plunge pool outside a cottage at ÉLAN Kadambagh', 'caption' => 'Private plunge-pool cottage exterior', 'category' => 'Rooms', 'width' => 1600, 'height' => 1060],
+            ['file_path' => 'assets/img/resorts/kadambagh/classic-heritage-king-room.jpg', 'alt_text' => 'Symmetrical heritage king bedroom with sage brick wall at ÉLAN Kadambagh', 'caption' => 'Classic king room interior', 'category' => 'Rooms', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/vaulted-dining-hall.jpg', 'alt_text' => 'Vaulted arched dining hall with woven pendant lamps at ÉLAN Kadambagh', 'caption' => 'Vaulted dining hall with woven pendant lanterns', 'category' => 'Dining', 'width' => 1600, 'height' => 969],
+            ['file_path' => 'assets/img/resorts/kadambagh/stone-vanity-bath-suite.jpg', 'alt_text' => 'White-brick and natural stone vanity bathroom at ÉLAN Kadambagh', 'caption' => 'Natural stone and brick suite bathroom', 'category' => 'Bath & Wellness', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/kadambagh/balcony-sariska-hills-view.jpg', 'alt_text' => 'Covered balcony overlooking open Sariska meadows and Aravalli hills at ÉLAN Kadambagh', 'caption' => 'Private balcony looking toward the Sariska hills', 'category' => 'Experiences', 'width' => 1600, 'height' => 1067],
         ];
     }
 }

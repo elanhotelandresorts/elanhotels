@@ -17,6 +17,7 @@ require_once dirname(__DIR__) . '/includes/repositories/SettingsRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/ResortRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/PageRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/GalleryRepository.php';
+require_once dirname(__DIR__) . '/includes/repositories/ReelRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/JournalRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/FaqRepository.php';
 require_once dirname(__DIR__) . '/includes/repositories/LeadRepository.php';
@@ -29,6 +30,7 @@ $routes = [
     'resorts'   => ['perm' => 'resorts.manage', 'controller' => __DIR__ . '/controllers/ResortController.php'],
     'pages'     => ['perm' => 'pages.manage',   'controller' => __DIR__ . '/controllers/PageController.php'],
     'media'     => ['perm' => 'media.manage',   'controller' => __DIR__ . '/controllers/MediaController.php'],
+    'reels'     => ['perm' => 'media.manage',   'controller' => __DIR__ . '/controllers/ReelController.php'],
     'journal'   => ['perm' => 'journal.manage', 'controller' => __DIR__ . '/controllers/JournalController.php'],
     'seo'       => ['perm' => 'seo.manage',     'controller' => __DIR__ . '/controllers/SeoController.php'],
     'leads'     => ['perm' => 'leads.manage',   'controller' => __DIR__ . '/controllers/LeadController.php'],

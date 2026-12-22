@@ -44,6 +44,7 @@ function elanMobileUI(root, waHref) {
       '<a href="elan-vanya.html" style="font-size:22px;padding-left:16px;color:#DFD7CE">ÉLAN Vanya — Jawai</a>' +
       '<a href="elan-kadambagh.html" style="font-size:22px;padding-left:16px;color:#DFD7CE">ÉLAN Kadambagh — Sariska</a>' +
       '<a href="experiences.html">Experiences</a>' +
+      '<a href="experience-gallery.html">Experience Gallery</a>' +
       '<a href="journal.html">Journal</a>' +
       '<a href="dsr-group.html">DSR Hotels &amp; Group</a>' +
       '<a href="investors.html">Investor Relations</a>' +

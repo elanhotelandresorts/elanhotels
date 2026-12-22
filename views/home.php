@@ -102,48 +102,86 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 </div>
 </section>
 
-<!-- MOMENTS AT ÉLAN — INFINITE 9:16 VERTICAL VIDEO SHOWCASE -->
+<!-- EXPERIENCE ÉLAN — OFFICIAL INSTAGRAM REELS CAROUSEL -->
 <section id="moments" class="moments-sec" style="max-width:1400px;margin:20px auto 0;background:#F3EFE9;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
 <div>
-<div class="lbl">VISUAL STORIES</div>
-<h2 class="serif" style="margin:10px 0 0;font-size:48px;line-height:1.05;color:#262522">Moments at <i>ÉLAN</i></h2>
-<p style="margin:10px 0 0;max-width:540px;color:#4D4A45;font-size:15px">A glimpse into the experiences, destinations and moments that make every ÉLAN stay memorable.</p>
+<div class="lbl">EXPERIENCE ÉLAN</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:48px;line-height:1.05;color:#262522">Moments That <i>Stay With You.</i></h2>
+<p style="margin:10px 0 0;max-width:560px;color:#4D4A45;font-size:15px">Discover the destinations, experiences and unforgettable moments that make every ÉLAN stay special.</p>
 </div>
 <div class="moments-nav">
-<button type="button" data-moments-prev aria-label="Previous moment"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button type="button" data-moments-next aria-label="Next moment"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" data-moments-prev aria-label="Previous reel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" data-moments-next aria-label="Next reel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 </div>
-<div class="moments-viewport" data-moments-viewport aria-label="Moments at ÉLAN video carousel">
+<div class="moments-viewport" data-moments-viewport tabindex="0" aria-label="ÉLAN Instagram Reels carousel">
 <div class="moments-track" data-moments-track>
-<?php foreach ($momentsItems as $m):
-    $hasVideo = !empty($m['video_url']);
-    $extUrl = trim((string) ($m['external_url'] ?? ''));
+<?php
+$reelList = $instagramReels ?? ReelRepository::allPublished();
+foreach ($reelList as $rl):
+    $code = (string) ($rl['shortcode'] ?? ReelRepository::extractShortcode((string) ($rl['reel_url'] ?? '')));
+    $reelUrl = (string) ($rl['reel_url'] ?? '');
+    $propLabel = (string) ($rl['property_label'] ?? 'ÉLAN Hotels & Resorts');
+    $cap = (string) ($rl['caption'] ?? '');
 ?>
-<article class="moment-card">
-<div class="moment-media">
-<?php if ($hasVideo): ?>
-<video data-src="<?= e((string) $m['video_url']) ?>" poster="<?= e((string) ($m['poster'] ?? '')) ?>" muted loop playsinline preload="none" aria-label="<?= e((string) ($m['title'] ?? 'Moment at ÉLAN')) ?>"></video>
-<div class="moment-controls">
-<button type="button" class="moment-btn" data-moment-play aria-label="Pause video">❚❚</button>
-<button type="button" class="moment-btn" data-moment-mute aria-label="Unmute video">🔇</button>
-</div>
-<?php else: ?>
-<img src="<?= e((string) ($m['poster'] ?? 'assets/img/resorts/luxuria/poolside-breakfast-view.jpg')) ?>" alt="<?= e((string) ($m['caption'] ?? $m['title'] ?? 'Moment at ÉLAN')) ?>" loading="lazy" decoding="async">
-<?php endif; ?>
-<div class="moment-overlay">
-<div class="moment-tag"><?= e((string) ($m['property'] ?? 'ÉLAN Hotels & Resorts')) ?></div>
-<div class="moment-title"><?= e((string) ($m['title'] ?? '')) ?></div>
+<article class="moment-card" data-reel-code="<?= e($code) ?>" data-reel-title="<?= e($propLabel . ($cap !== '' ? ' — ' . $cap : '')) ?>">
+<div class="moment-media" data-reel-slot>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#262522;color:#FAF9F6">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#DFD7CE"><?= e($propLabel) ?></div>
+<div class="serif" style="font-size:24px;line-height:1.2;margin-top:8px"><?= e($cap !== '' ? $cap : 'Watch on Instagram') ?></div>
+<button type="button" data-load-reel class="pill" style="margin-top:18px;background:#641B32;color:#FFFFFF;border:0;min-height:40px;font-size:13px">Load Instagram Reel</button>
+<a href="<?= e($reelUrl) ?>" target="_blank" rel="noopener noreferrer" style="margin-top:10px;font-size:12px;color:#DFD7CE">Open on Instagram ↗</a>
 </div>
 </div>
 <div class="moment-meta">
-<span><?= e((string) ($m['caption'] ?? '')) ?></span>
-<?php if ($extUrl !== ''): ?><a href="<?= e($extUrl) ?>" target="_blank" rel="noopener noreferrer">Watch ↗</a><?php endif; ?>
+<div>
+<div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#641B32"><?= e($propLabel) ?></div>
+<?php if ($cap !== ''): ?><div style="font-size:13px;color:#4D4A45;margin-top:2px"><?= e($cap) ?></div><?php endif; ?>
+</div>
+<a href="<?= e($reelUrl) ?>" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Open ↗</a>
 </div>
 </article>
 <?php endforeach; ?>
 </div>
+</div>
+</section>
+
+<!-- EXPLORE ÉLAN — EDITORIAL EXPERIENCE GALLERY PREVIEW (ALL 3 PROPERTIES) -->
+<section id="explore-gallery" style="max-width:1400px;margin:20px auto 0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:18px;padding:72px 64px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<div>
+<div class="lbl">EXPLORE ÉLAN</div>
+<h2 class="serif" style="margin:10px 0 0;font-size:48px;line-height:1.05;color:#262522">Experiences <i>Beyond the Stay.</i></h2>
+<p style="margin:10px 0 0;max-width:580px;color:#4D4A45;font-size:15px">From the beauty of Jawai to the landscapes of Sariska, explore the places, moments and experiences that make every ÉLAN destination memorable.</p>
+</div>
+<a href="experience-gallery.html" class="pill" style="background:#641B32;color:#FFFFFF;min-height:46px;padding:0 26px">EXPLORE ALL EXPERIENCES</a>
+</div>
+<div class="exp-preview-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:34px">
+<a href="experience-gallery.html" style="grid-column:span 2;grid-row:span 2;position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/kadambagh/hero-sunset-pool-courtyard.jpg" alt="Sunset pool courtyard at ÉLAN Kadambagh, Sariska" width="1920" height="1124" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Kadambagh · Sariska</span>
+</a>
+<a href="experience-gallery.html" style="grid-row:span 2;position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/luxuria/poolside-breakfast-view.jpg" alt="Poolside breakfast at ÉLAN Luxuria, Jawai" width="1000" height="1500" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Luxuria · Jawai</span>
+</a>
+<a href="experience-gallery.html" style="position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/vanya/golden-hour-cottages-hills.jpg" alt="Golden hour across terracotta cottages at ÉLAN Vanya, Jawai" width="1800" height="1198" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Vanya · Jawai</span>
+</a>
+<a href="experience-gallery.html" style="position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/kadambagh/private-pool-veranda-villa.jpg" alt="Private plunge-pool veranda at ÉLAN Kadambagh, Sariska" width="1800" height="1200" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Kadambagh · Sariska</span>
+</a>
+<a href="experience-gallery.html" style="grid-column:span 2;position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/luxuria/four-poster-stone-suite.jpg" alt="Stone suite interior at ÉLAN Luxuria, Jawai" width="1800" height="1198" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Luxuria · Jawai</span>
+</a>
+<a href="experience-gallery.html" style="grid-column:span 2;position:relative;border-radius:12px;overflow:hidden;background:#F3EFE9;display:block">
+<img src="assets/img/resorts/vanya/heritage-dining-hall.jpg" alt="Dune &amp; Flame dining hall at ÉLAN Vanya, Jawai" width="1600" height="1065" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease">
+<span style="position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(38,37,34,0.74);color:#FAF9F6;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ÉLAN Vanya · Jawai</span>
+</a>
 </div>
 </section>
 

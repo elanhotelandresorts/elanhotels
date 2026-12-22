@@ -155,10 +155,19 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <?php endif; ?>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px">
 <?php if ($rooms === []): ?>
+<?php if ($isKadambagh): ?>
+<div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<figure style="margin:0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;overflow:hidden"><div data-picture-slot style="aspect-ratio:4 / 3;background:#F3EFE9"><img src="assets/img/resorts/kadambagh/arched-pool-suite-interior.jpg" alt="Arched suite interior at ÉLAN Kadambagh Sariska" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption style="padding:14px 16px;font-size:14px;color:#4D4A45"><strong style="color:#262522;display:block">Arched Suite Interiors</strong>White-brick vaulted architecture with lounge seating.</figcaption></figure>
+<figure style="margin:0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;overflow:hidden"><div data-picture-slot style="aspect-ratio:4 / 3;background:#F3EFE9"><img src="assets/img/resorts/kadambagh/private-plunge-pool-cottage.jpg" alt="Private plunge-pool cottage at ÉLAN Kadambagh Sariska" width="1600" height="1060" loading="lazy" decoding="async"></div><figcaption style="padding:14px 16px;font-size:14px;color:#4D4A45"><strong style="color:#262522;display:block">Private Plunge-Pool Cottages</strong>Outdoor veranda seating opening onto a private pool.</figcaption></figure>
+<figure style="margin:0;background:#FFFFFF;border:1px solid #E9E4DC;border-radius:12px;overflow:hidden"><div data-picture-slot style="aspect-ratio:4 / 3;background:#F3EFE9"><img src="assets/img/resorts/kadambagh/sage-brick-garden-suite.jpg" alt="Garden-view suite at ÉLAN Kadambagh Sariska" width="1600" height="1067" loading="lazy" decoding="async"></div><figcaption style="padding:14px 16px;font-size:14px;color:#4D4A45"><strong style="color:#262522;display:block">Garden-View Suites</strong>Spacious bedrooms opening onto Sariska hill views.</figcaption></figure>
+</div>
+<div style="grid-column:1 / -1;padding:18px 22px;border:1px dashed #E9E4DC;border-radius:12px;background:#FFFFFF;color:#4D4A45;font-size:14px">Official room category names, dimensions and occupancy details for ÉLAN Kadambagh are managed in the Admin CMS. Call <a href="tel:+919001853884" style="font-weight:700">+91 90018 53884</a> or <a href="<?= e($waHref) ?>" style="font-weight:700">enquire on WhatsApp</a> for current suite availability.</div>
+<?php else: ?>
 <div style="grid-column:1 / -1;padding:28px;border:1px dashed #E9E4DC;border-radius:14px;background:#FFFFFF;color:#4D4A45">
 <strong style="color:#262522">Accommodation categories for <?= e($name) ?> are managed in the Admin CMS.</strong>
 <p style="margin:8px 0 0;font-size:14px">Verified suite categories, room dimensions, occupancy and curated photography will appear here once published by management. In the meantime, enquire directly with our hospitality desk for current availability.</p>
 </div>
+<?php endif; ?>
 <?php endif; ?>
 <?php foreach ($rooms as $idx => $room):
     $rBg = ($idx % 2 === 0) ? '#F3EFE9' : '#E9E4DC';

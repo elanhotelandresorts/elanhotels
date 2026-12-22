@@ -37,6 +37,7 @@ $isResortActive = in_array($curSlug, ['resorts', 'elan-luxuria', 'elan-vanya', '
 </div>
 </div>
 <a class="nav-top-link<?= in_array($curSlug, ['experiences', 'leopard-safari', 'wildlife-photography', 'nature-landscapes', 'village-culture'], true) ? ' nav-active' : '' ?>" href="experiences.html" style="color:#FFFFFF;text-decoration:none">EXPERIENCES</a>
+<a class="nav-top-link<?= in_array($curSlug, ['experience-gallery', 'gallery'], true) ? ' nav-active' : '' ?>" href="experience-gallery.html" style="color:#FFFFFF;text-decoration:none">EXPERIENCE GALLERY</a>
 <a class="nav-top-link<?= $curSlug === 'journal' ? ' nav-active' : '' ?>" href="journal.html" style="color:#FFFFFF;text-decoration:none">JOURNAL</a>
 <a class="nav-top-link<?= $curSlug === 'dsr-group' ? ' nav-active' : '' ?>" href="dsr-group.html" style="color:#FFFFFF;text-decoration:none">DSR HOTELS &amp; GROUP</a>
 <a class="nav-top-link<?= $curSlug === 'investors' ? ' nav-active' : '' ?>" href="investors.html" style="color:#FFFFFF;text-decoration:none">INVESTOR RELATIONS</a>

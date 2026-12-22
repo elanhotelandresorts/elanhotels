@@ -12,6 +12,7 @@ $navItems = [
     ['mod' => 'resorts', 'label' => 'Resorts & Rooms', 'perm' => 'resorts.manage'],
     ['mod' => 'pages', 'label' => 'Website Pages', 'perm' => 'pages.manage'],
     ['mod' => 'media', 'label' => 'Media & Gallery', 'perm' => 'media.manage'],
+    ['mod' => 'reels', 'label' => 'Instagram Reels', 'perm' => 'media.manage'],
     ['mod' => 'journal', 'label' => 'Journal / Blog', 'perm' => 'journal.manage'],
     ['mod' => 'seo', 'label' => 'SEO Manager', 'perm' => 'seo.manage'],
     ['mod' => 'leads', 'label' => 'Leads CRM', 'perm' => 'leads.manage'],
