@@ -38,12 +38,12 @@ require ELAN_ROOT . '/includes/partials/head.php';
 ?>
 <div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#262522;background:#FAF9F6;font-size:16px;line-height:1.65;padding:20px;box-sizing:border-box">
 
-<!-- HERO — CINEMATIC YOUTUBE BACKGROUND VIDEO (https://youtu.be/DpGWqfhAWcQ) -->
+<!-- HERO — FULL-SCREEN CINEMATIC YOUTUBE BACKGROUND VIDEO (https://youtu.be/DpGWqfhAWcQ) -->
 <header class="hero-big" style="position:relative;margin:0 auto;height:calc(100vh - 40px);min-height:640px;max-height:1060px;border-radius:18px;overflow:hidden;background:#262522;color:#FFFFFF">
-<div class="hero-yt-wrap" aria-hidden="true">
-<iframe id="home-hero-yt" src="https://www.youtube-nocookie.com/embed/DpGWqfhAWcQ?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=DpGWqfhAWcQ&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0" title="ÉLAN Hotels &amp; Resorts Hero Video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+<div class="hero-yt-wrap" data-picture-slot aria-hidden="true" style="position:absolute;inset:0;z-index:0;overflow:hidden;animation:none;background:#262522 url('assets/img/resorts/luxuria/hero-exterior-cottages.jpg') center/cover no-repeat;pointer-events:none">
+<iframe id="home-hero-yt" src="https://www.youtube-nocookie.com/embed/DpGWqfhAWcQ?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=DpGWqfhAWcQ&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0" title="ÉLAN Hotels &amp; Resorts Hero Video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" style="position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.78vh;border:0;transform:translate(-50%,-50%) scale(1.12);pointer-events:none"></iframe>
 </div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,23,21,0.16) 0%,rgba(24,23,21,0) 22%,rgba(24,23,21,0) 64%,rgba(24,23,21,0.46) 100%);pointer-events:none"></div>
+<div style="position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(24,23,21,0.16) 0%,rgba(24,23,21,0) 22%,rgba(24,23,21,0) 64%,rgba(24,23,21,0.46) 100%);pointer-events:none"></div>
 <?php
 $navConfig = ['variant' => 'home', 'wa_href' => $defaultWaHref, 'wa_label' => 'Enquire Now', 'wa_dyn' => true];
 require ELAN_ROOT . '/includes/partials/nav.php';

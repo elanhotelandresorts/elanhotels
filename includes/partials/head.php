@@ -84,7 +84,7 @@ header h1,header p{animation:elanRise 1.1s cubic-bezier(.2,.7,.2,1) both}header 
 .pill{transition:transform .35s ease,box-shadow .35s ease}.pill:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(66,16,32,.16)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/mobile.css">
+<link rel="stylesheet" href="assets/site.css?v=20261222">
+<link rel="stylesheet" href="assets/mobile.css?v=20261222">
 </head>
 <body data-page="<?= e($dataPage) ?>"<?= !empty($pageMeta['wa_num']) ? ' data-wa-num="' . e((string) $pageMeta['wa_num']) . '"' : '' ?>>
