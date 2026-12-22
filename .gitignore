@@ -21,8 +21,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Archives & staging build outputs
+# Archives, raw DSLR source folders & staging build outputs
 ELAN-website-html.zip
+Luxuria images/
+vanya images/
 /dist/
 
 # User uploads (preserve security .htaccess)

@@ -19,11 +19,19 @@ require ELAN_ROOT . '/includes/partials/head.php';
 ?>
 <div class="page" style="font-family:Manrope,system-ui,sans-serif;color:#252124;background:#FFFFFF;font-size:16px;line-height:1.65;padding:24px;box-sizing:border-box">
 
-<!-- HERO SLIDER -->
+<!-- HERO SLIDER (Server-side pre-rendered for instant LCP & zero CLS) -->
+<?php
+$heroSlides = array_slice($resortGallery ?? [], 0, 3);
+$editorialFeatures = array_values(array_filter($resortGallery ?? [], static function (array $img): bool {
+    return in_array($img['category'] ?? '', ['Architecture', 'Bath & Wellness', 'Pool & Dining', 'Dining', 'Experiences'], true);
+}));
+?>
 <header style="position:relative;max-width:1392px;margin:0 auto;height:600px;border-radius:20px 20px 0 0;overflow:hidden;background:#641B32;color:#FFFFFF">
-<div data-slide="0" data-picture-slot style="position:absolute;inset:0;background:#421020;color:#EAE0E3;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;font-size:13px;opacity:1;transition:opacity 1s ease">Photo 1 — <?= e($name) ?> exterior</div>
-<div data-slide="1" data-picture-slot style="position:absolute;inset:0;background:#521629;color:#EAE0E3;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;font-size:13px;opacity:0;transition:opacity 1s ease">Photo 2 — terrace &amp; pergola</div>
-<div data-slide="2" data-picture-slot style="position:absolute;inset:0;background:#421020;color:#EAE0E3;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;font-size:13px;opacity:0;transition:opacity 1s ease">Photo 3 — room interior</div>
+<?php for ($si = 0; $si < 3; $si++):
+    $sl = $heroSlides[$si] ?? null;
+?>
+<div data-slide="<?= $si ?>" data-picture-slot style="position:absolute;inset:0;background:#421020;color:#EAE0E3;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;font-size:13px;opacity:<?= $si === 0 ? '1' : '0' ?>;transition:opacity 1s ease"><?php if ($sl): ?><img src="<?= e($sl['file_path']) ?>" alt="<?= e($sl['alt_text'] ?? $name) ?>" width="<?= (int) ($sl['width'] ?? 1920) ?>" height="<?= (int) ($sl['height'] ?? 1280) ?>" loading="<?= $si === 0 ? 'eager' : 'lazy' ?>"<?= $si === 0 ? ' fetchpriority="high"' : '' ?> decoding="async" style="object-position:center 55%"><?php else: ?>Photo <?= $si + 1 ?> — <?= e($name) ?><?php endif; ?></div>
+<?php endfor; ?>
 <div style="position:absolute;inset:0;background:rgba(66,16,32,0.42);pointer-events:none"></div>
 <?php
 $navConfig = [
@@ -63,6 +71,30 @@ require ELAN_ROOT . '/includes/partials/nav.php';
 <span style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-9 4 6 3-4 6 7z"/></svg><?= e($resort['safari_badge_label'] ?? 'Leopard safari') ?></span>
 </div>
 <p style="margin:22px 0 0;color:#4A4348"><?= e($resort['overview'] ?? '') ?></p>
+
+<?php if (count($editorialFeatures) >= 3):
+    // Pick 3 distinct categories (Architecture, Bath/Dining, Hospitality/Experience) skipping hero slide 0
+    $picks = [];
+    $seenCats = [];
+    foreach ($editorialFeatures as $ef) {
+        if ($ef['file_path'] === ($heroSlides[0]['file_path'] ?? '')) continue;
+        $catKey = (string) ($ef['category'] ?? '');
+        if (isset($seenCats[$catKey])) continue;
+        $seenCats[$catKey] = true;
+        $picks[] = $ef;
+        if (count($picks) === 3) break;
+    }
+    if ($picks !== []):
+?>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px">
+<?php foreach ($picks as $pk): ?>
+<figure style="margin:0">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:10px;background:#F2EFEC"><img src="<?= e($pk['file_path']) ?>" alt="<?= e($pk['alt_text'] ?? '') ?>" width="<?= (int) ($pk['width'] ?? 1600) ?>" height="<?= (int) ($pk['height'] ?? 1065) ?>" loading="lazy" decoding="async"></div>
+<figcaption style="margin-top:8px;font-size:13px;color:#777177"><strong style="color:#641B32"><?= e($pk['category'] ?? '') ?></strong> · <?= e($pk['caption'] ?? '') ?></figcaption>
+</figure>
+<?php endforeach; ?>
+</div>
+<?php endif; endif; ?>
 
 <h3 id="sec-gallery" class="serif" style="margin:48px 0 0;font-size:32px"><?= e($name) ?> photo gallery</h3>
 <p style="margin:8px 0 0;color:#4A4348">Rooms, pools, food and the landscape around <?= e($name) ?>. Tap any photo to see it full screen.</p>

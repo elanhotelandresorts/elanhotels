@@ -148,14 +148,15 @@ if ($slug === 'resorts') {
 $resort = ResortRepository::findBySlug($slug);
 if ($resort !== null) {
     $resortId = (int) ($resort['id'] ?? 0);
-    $rooms = ResortRepository::roomsForResort($resortId);
+    $rooms = ResortRepository::roomsForResort($resortId, $slug);
     $resortFaqs = FaqRepository::forScope('resort', $resortId);
-    $resortGallery = ResortRepository::galleryForResort($resortId);
+    $resortGallery = ResortRepository::galleryForResort($resortId, $slug);
     $allResorts = ResortRepository::allActive();
     $siblingResorts = array_values(array_filter($allResorts, static fn(array $r): bool => $r['slug'] !== $slug));
 
     $pageMeta['archetype'] = 'resort';
     $pageMeta['data_page'] = $resort['name'];
+    $pageMeta['preload_image'] = $resortGallery[0]['file_path'] ?? ($resort['cover_image'] ?? '');
     if (!empty($resort['meta_title'])) {
         $pageMeta['title'] = $resort['meta_title'];
     }

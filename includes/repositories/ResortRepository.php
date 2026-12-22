@@ -49,7 +49,7 @@ final class ResortRepository
         return null;
     }
 
-    public static function roomsForResort(int $resortId): array
+    public static function roomsForResort(int $resortId, string $slug = ''): array
     {
         $pdo = Database::connect();
         if ($pdo instanceof PDO && $resortId > 0) {
@@ -65,9 +65,16 @@ final class ResortRepository
             }
         }
 
+        if ($slug === 'elan-vanya' || $resortId === 2) {
+            return [
+                ['name' => 'Four-Poster Canopy Suite', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/resorts/vanya/four-poster-suite-wide.jpg', 'image_alt' => 'White-draped four-poster luxury suite at Élan Vanya opening onto private veranda'],
+                ['name' => 'Pergola Balcony Suite', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/resorts/vanya/suite-private-pergola-balcony.jpg', 'image_alt' => 'Private timber-pergola balcony suite at Élan Vanya overlooking Jawai plains'],
+            ];
+        }
+
         return [
-            ['name' => '[Room category 1]', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/four-poster-room.jpg', 'image_alt' => 'Four-poster bed with a leopard-print throw'],
-            ['name' => '[Room category 2]', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/room-balcony-view.jpg', 'image_alt' => 'A room opening onto a shaded balcony'],
+            ['name' => 'Luxury Balcony Suite', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/resorts/luxuria/suite-balcony-wide.jpg', 'image_alt' => 'Spacious luxury suite at Élan Luxuria with wide sliding glass balcony doors'],
+            ['name' => 'Four-Poster Stone Suite', 'size_label' => '[Size]', 'occupancy_label' => 'Sleeps [n]', 'image_path' => 'assets/img/resorts/luxuria/four-poster-stone-suite.jpg', 'image_alt' => 'Signature four-poster stone-wall suite at Élan Luxuria with cushioned window bay'],
         ];
     }
 
@@ -96,21 +103,13 @@ final class ResortRepository
         return null;
     }
 
-    public static function galleryForResort(int $resortId): array
+    public static function galleryForResort(int $resortId, string $slug = ''): array
     {
         $pdo = Database::connect();
-        if ($pdo instanceof PDO) {
+        if ($pdo instanceof PDO && $resortId > 0) {
             try {
-                if ($resortId > 0) {
-                    $stmt = $pdo->prepare('SELECT * FROM `gallery_images` WHERE `resort_id` = ? AND `is_active` = 1 ORDER BY `sort_order` ASC, `id` ASC');
-                    $stmt->execute([$resortId]);
-                    $rows = $stmt->fetchAll();
-                    if ($rows !== []) {
-                        return $rows;
-                    }
-                }
-                // Fallback to shared active gallery photos if resort has no dedicated photos yet (e.g. Élan Vanya)
-                $stmt = $pdo->query('SELECT * FROM `gallery_images` WHERE `is_active` = 1 ORDER BY `sort_order` ASC, `id` ASC LIMIT 16');
+                $stmt = $pdo->prepare('SELECT * FROM `gallery_images` WHERE `resort_id` = ? AND `is_active` = 1 ORDER BY `sort_order` ASC, `id` ASC');
+                $stmt->execute([$resortId]);
                 $rows = $stmt->fetchAll();
                 if ($rows !== []) {
                     return $rows;
@@ -120,7 +119,10 @@ final class ResortRepository
             }
         }
 
-        return self::fallbackGallery();
+        if ($slug === 'elan-vanya' || $resortId === 2) {
+            return self::fallbackVanyaGallery();
+        }
+        return self::fallbackLuxuriaGallery();
     }
 
     /**
@@ -134,7 +136,7 @@ final class ResortRepository
             $id = (int) ($r['id'] ?? 0);
             $slug = (string) $r['slug'];
             $brochure = self::brochureForResort($id, $slug);
-            $images = self::galleryForResort($id);
+            $images = self::galleryForResort($id, $slug);
 
             $gallery = [];
             foreach ($images as $im) {
@@ -381,7 +383,8 @@ final class ResortRepository
                 'google_maps_url' => '#',
                 'google_maps_embed' => '',
                 'logo_path' => 'assets/elan-luxuria-logo-white.png',
-                'cover_image' => 'assets/img/resort-at-dusk.jpg',
+                'cover_image' => 'assets/img/resorts/luxuria/hero-exterior-cottages.jpg',
+                'safari_banner_image' => 'assets/img/resorts/luxuria/garden-walkway-hills.jpg',
                 'highlights_json' => '["[Rooms: number and types]","[What makes it different]","[Safari: from the resort / nearby]"]',
                 'amenities_json' => '["[Amenity]","[Amenity]","[Amenity]","[Amenity]","[Amenity]","[Amenity]"]',
             ],
@@ -409,32 +412,51 @@ final class ResortRepository
                 'google_maps_url' => '#',
                 'google_maps_embed' => '',
                 'logo_path' => 'assets/elan-logo-white.png',
-                'cover_image' => 'assets/img/cottages-and-pool.jpg',
+                'cover_image' => 'assets/img/resorts/vanya/hero-twilight-panorama.jpg',
+                'safari_banner_image' => 'assets/img/resorts/vanya/golden-hour-cottages-hills.jpg',
                 'highlights_json' => '["[Rooms: number and types]","[What makes it different]","[Safari: from the resort / nearby]"]',
                 'amenities_json' => '["[Amenity]","[Amenity]","[Amenity]","[Amenity]","[Amenity]","[Amenity]"]',
             ],
         ];
     }
 
-    private static function fallbackGallery(): array
+    private static function fallbackLuxuriaGallery(): array
     {
         return [
-            ['file_path' => 'assets/img/resort-at-dusk.jpg', 'alt_text' => 'The resort at dusk, cottages and pool below the hills', 'category' => 'Resort'],
-            ['file_path' => 'assets/img/four-poster-room.jpg', 'alt_text' => 'Four-poster bed with a leopard-print throw', 'category' => 'Rooms'],
-            ['file_path' => 'assets/img/cottages-and-pool.jpg', 'alt_text' => 'Terracotta cottages beside the pool', 'category' => 'Resort'],
-            ['file_path' => 'assets/img/room-balcony-view.jpg', 'alt_text' => 'A room opening onto a shaded balcony', 'category' => 'Rooms'],
-            ['file_path' => 'assets/img/private-pool.jpg', 'alt_text' => 'A private pool between stone walls', 'category' => 'Resort'],
-            ['file_path' => 'assets/img/room-green-headboard.jpg', 'alt_text' => 'A bed with leopard-print cushions', 'category' => 'Rooms'],
-            ['file_path' => 'assets/img/room-curtains.jpg', 'alt_text' => 'A room with a green sofa and tall curtains', 'category' => 'Rooms'],
-            ['file_path' => 'assets/img/candlelit-bath.jpg', 'alt_text' => 'A candlelit bath with rose petals', 'category' => 'Rooms'],
-            ['file_path' => 'assets/img/poolside-breakfast.jpg', 'alt_text' => 'Breakfast by the pool', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/balcony-breakfast.jpg', 'alt_text' => 'Breakfast on a private balcony', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/in-room-breakfast.jpg', 'alt_text' => 'Breakfast in bed on an ÉLAN tray', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/chef-paneer-tikka.jpg', 'alt_text' => 'The chef preparing paneer tikka', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/grilled-paneer.jpg', 'alt_text' => 'Grilled paneer served in a bamboo steamer', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/evening-drink.jpg', 'alt_text' => 'An evening drink at the table', 'category' => 'Dining'],
-            ['file_path' => 'assets/img/safari-jeep.jpg', 'alt_text' => 'The ÉLAN safari jeep, ready for a drive', 'category' => 'Experiences'],
-            ['file_path' => 'assets/img/rabari-welcome.jpg', 'alt_text' => 'A Rabari host in a red turban at the entrance', 'category' => 'Experiences'],
+            ['file_path' => 'assets/img/resorts/luxuria/hero-exterior-cottages.jpg', 'alt_text' => 'Élan Luxuria twin stone-and-glass luxury cottages set beside manicured lawns', 'category' => 'Architecture', 'width' => 1920, 'height' => 1280],
+            ['file_path' => 'assets/img/resorts/luxuria/suite-balcony-wide.jpg', 'alt_text' => 'Spacious luxury suite at Élan Luxuria with wide sliding glass balcony doors', 'category' => 'Rooms', 'width' => 1800, 'height' => 1198],
+            ['file_path' => 'assets/img/resorts/luxuria/four-poster-stone-suite.jpg', 'alt_text' => 'Signature four-poster bed against natural stone walls with window seat at Élan Luxuria', 'category' => 'Rooms', 'width' => 1800, 'height' => 1198],
+            ['file_path' => 'assets/img/resorts/luxuria/architecture-veranda-villas.jpg', 'alt_text' => 'Contemporary stone-clad villas with raised private verandas at Élan Luxuria', 'category' => 'Architecture', 'width' => 1600, 'height' => 1067],
+            ['file_path' => 'assets/img/resorts/luxuria/garden-walkway-hills.jpg', 'alt_text' => 'Palm-lined stone garden pathway leading toward the hills of Jawai at Élan Luxuria', 'category' => 'Architecture', 'width' => 1000, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/stone-villa-lawn-seating.jpg', 'alt_text' => 'Stone luxury villa with private outdoor lawn seating at Élan Luxuria', 'category' => 'Architecture', 'width' => 998, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/balcony-suite-hill-view.jpg', 'alt_text' => 'Suite interior opening onto a private hill-view balcony at Élan Luxuria', 'category' => 'Rooms', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/luxuria/suite-lounge-interior.jpg', 'alt_text' => 'Emerald lounge seating and framed leopard art inside an Élan Luxuria suite', 'category' => 'Rooms', 'width' => 1000, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/candlelit-stone-bath.jpg', 'alt_text' => 'Candlelit soaking tub strewn with rose petals against rustic stone walls at Élan Luxuria', 'category' => 'Bath & Wellness', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/luxuria/rose-petal-bath-detail.jpg', 'alt_text' => 'Warm candlelight and rose petals prepared for an evening bath at Élan Luxuria', 'category' => 'Bath & Wellness', 'width' => 998, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/poolside-breakfast-view.jpg', 'alt_text' => 'Morning breakfast with fresh juices beside the turquoise swimming pool at Élan Luxuria', 'category' => 'Pool & Dining', 'width' => 1000, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/poolside-breakfast-spread.jpg', 'alt_text' => 'Curated morning breakfast spread overlooking the stone-walled pool at Élan Luxuria', 'category' => 'Pool & Dining', 'width' => 1000, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/chef-live-fire-grill.jpg', 'alt_text' => 'Élan Luxuria chef grilling over glowing open flames under the night sky', 'category' => 'Dining', 'width' => 1000, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/luxuria/traditional-thali-service.jpg', 'alt_text' => 'Smiling Élan Luxuria host presenting a traditional Rajasthani thali', 'category' => 'Hospitality', 'width' => 1000, 'height' => 1500],
+        ];
+    }
+
+    private static function fallbackVanyaGallery(): array
+    {
+        return [
+            ['file_path' => 'assets/img/resorts/vanya/hero-twilight-panorama.jpg', 'alt_text' => 'Élan Vanya illuminated terracotta cottages at blue-hour twilight beneath Jawai granite hills', 'category' => 'Architecture', 'width' => 1920, 'height' => 1277],
+            ['file_path' => 'assets/img/resorts/vanya/golden-hour-cottages-hills.jpg', 'alt_text' => 'Golden-hour sunlight across Élan Vanya terracotta cottages, lawns and Jawai hills', 'category' => 'Architecture', 'width' => 1800, 'height' => 1198],
+            ['file_path' => 'assets/img/resorts/vanya/four-poster-suite-wide.jpg', 'alt_text' => 'Bright white-draped four-poster luxury suite opening onto a private balcony at Élan Vanya', 'category' => 'Rooms', 'width' => 1800, 'height' => 1198],
+            ['file_path' => 'assets/img/resorts/vanya/terracotta-villas-daylight.jpg', 'alt_text' => 'Daylight architectural view of Élan Vanya terracotta villas and landscaped pathways', 'category' => 'Architecture', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/twilight-veranda-deck.jpg', 'alt_text' => 'Illuminated timber-pergola veranda deck looking over evening lawns at Élan Vanya', 'category' => 'Architecture', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/cottages-granite-hills-dusk.jpg', 'alt_text' => 'Glowing Élan Vanya cottages nestled directly below Jawai granite ridge at dusk', 'category' => 'Architecture', 'width' => 998, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/vanya/four-poster-bed-detail.jpg', 'alt_text' => 'Canopy four-poster bed with leopard-print throw and warm bedside sconces at Élan Vanya', 'category' => 'Rooms', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/suite-private-pergola-balcony.jpg', 'alt_text' => 'Private pergola-shaded terrace balcony opening from a suite at Élan Vanya', 'category' => 'Rooms', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/suite-sitting-lounge.jpg', 'alt_text' => 'Sunlit suite sitting area overlooking the shaded balcony at Élan Vanya', 'category' => 'Rooms', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/modern-stone-bathroom.jpg', 'alt_text' => 'Warm stone luxury bathroom with vessel basin and frosted-glass shower at Élan Vanya', 'category' => 'Bath & Wellness', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/heritage-dining-hall.jpg', 'alt_text' => 'Warm timber-furnished dining hall with heritage patterned tile floor at Élan Vanya', 'category' => 'Dining', 'width' => 1600, 'height' => 1065],
+            ['file_path' => 'assets/img/resorts/vanya/rabari-lantern-walkway.jpg', 'alt_text' => 'Rabari host in crimson turban carrying a glowing lantern along Élan Vanya cottage walkway', 'category' => 'Experiences', 'width' => 998, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/vanya/dusk-lantern-jawai-hills.jpg', 'alt_text' => 'Glowing hurricane lantern on the veranda railing with Jawai granite hills at dusk', 'category' => 'Experiences', 'width' => 844, 'height' => 1500],
+            ['file_path' => 'assets/img/resorts/vanya/sunset-courtyard-lounge.jpg', 'alt_text' => 'Guests relaxing in the outdoor courtyard lounge at Élan Vanya at sunset', 'category' => 'Experiences', 'width' => 844, 'height' => 1500],
         ];
     }
 }
