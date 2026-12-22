@@ -21,7 +21,7 @@ if ($navVariant === 'resort') {
     $logoHeight = '48px';
     $linksStyle = 'display:flex;gap:32px;font-size:13px;font-weight:600;letter-spacing:0.1em';
 } else {
-    $navStyle = 'position:absolute;top:18px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 18px;border-radius:12px;background:rgba(14,42,61,0.55);border:1px solid rgba(255,255,255,0.14)' . ($navVariant === 'inner' ? ';z-index:2' : '');
+    $navStyle = 'position:absolute;top:18px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 18px;border-radius:12px;background:rgba(66,16,32,0.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16)' . ($navVariant === 'inner' ? ';z-index:2' : '');
     $logoHeight = '44px';
     $linksStyle = $navVariant === 'home'
         ? 'display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:0.08em'
@@ -37,5 +37,5 @@ if ($navVariant === 'resort') {
 <a href="journal.html" style="color:#FFFFFF;text-decoration:none">JOURNAL</a>
 <a href="about.html" style="color:#FFFFFF;text-decoration:none">ABOUT</a>
 </div>
-<a class="pill" href="<?= e($navWaHref) ?>"<?= $navWaDyn ? ' data-wa-dyn' : '' ?> style="background:#FFFFFF;color:#0E2A3D;min-height:40px"><?= e($navWaLabel) ?></a>
+<a class="pill" href="<?= e($navWaHref) ?>"<?= $navWaDyn ? ' data-wa-dyn' : '' ?> style="background:#FFFFFF;color:#641B32;min-height:40px"><?= e($navWaLabel) ?></a>
 </nav>

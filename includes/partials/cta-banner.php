@@ -14,8 +14,8 @@ $ctaHref = $ctaWaHref ?? wa_url(
 );
 $ctaDyn = !empty($ctaWaDyn);
 ?>
-<section style="max-width:1400px;margin:20px auto 0;background:#0E2A3D;color:#FFFFFF;border-radius:18px;<?= $ctaPadding ?>;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px">
+<section style="max-width:1400px;margin:20px auto 0;background:#641B32;color:#FFFFFF;border-radius:14px;<?= $ctaPadding ?>;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px">
 <div><h2 class="serif" style="margin:0;font-size:<?= $ctaH2Size ?>;line-height:1.05">Your Jawai escape <i>begins here</i></h2>
-<p style="margin:10px 0 0;color:#C9D6DC">Write to us on WhatsApp — dates, rooms, safaris, a birthday to remember. Someone from our team replies personally.</p></div>
-<a class="pill" href="<?= e($ctaHref) ?>"<?= $ctaDyn ? ' data-wa-dyn' : '' ?> style="background:#FFFFFF;color:#0E2A3D;min-height:54px;padding:0 32px;font-size:15px">Chat with us on WhatsApp</a>
+<p style="margin:10px 0 0;color:#F6EFF1">Write to us on WhatsApp — dates, rooms, safaris, a birthday to remember. Someone from our team replies personally.</p></div>
+<a class="pill" href="<?= e($ctaHref) ?>"<?= $ctaDyn ? ' data-wa-dyn' : '' ?> style="background:#FFFFFF;color:#641B32;min-height:54px;padding:0 32px;font-size:15px">Chat with us on WhatsApp</a>
 </section>

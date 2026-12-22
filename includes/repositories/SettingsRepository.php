@@ -13,7 +13,7 @@ final class SettingsRepository
             'site_name' => 'ÉLAN Jawai',
             'organization_name' => 'ÉLAN by DSR Hotels & Group',
             'site_url' => env_val('APP_URL', 'https://www.YOUR-DOMAIN.com'),
-            'theme_color' => '#0E2A3D',
+            'theme_color' => '#641B32',
             'copyright_year' => '2026',
             'whatsapp_number' => '91XXXXXXXXXX',
             'phone_display' => '[Phone]',

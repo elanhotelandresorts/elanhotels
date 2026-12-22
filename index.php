@@ -322,7 +322,7 @@ if ($slug !== '404' && is_file($innerView)) {
             $rendered = (string) preg_replace('/(<\/h1>\s*<p\b[^>]*>).*?(<\/p>)/is', '$1' . $safeSub . '$2', $rendered, 1);
         }
         if (!empty($dbPage['body_html'])) {
-            $cmsBlock = '<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FCFAF6;color:#13222E;border-radius:18px;padding:64px;box-sizing:border-box">' . HtmlSanitizer::clean((string) $dbPage['body_html']) . '</section>';
+            $cmsBlock = '<section class="sec" style="max-width:1400px;margin:20px auto 0;background:#FAF9F7;color:#252124;border:1px solid #E9E3E5;border-radius:14px;padding:64px;box-sizing:border-box">' . HtmlSanitizer::clean((string) $dbPage['body_html']) . '</section>';
             $rendered = (string) preg_replace('/(<footer\b)/i', $cmsBlock . "\n$1", $rendered, 1);
         }
     }

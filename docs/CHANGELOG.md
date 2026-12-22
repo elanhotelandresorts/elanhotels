@@ -26,6 +26,16 @@
 - Added `uploads/.htaccess` script-execution hardening and loop-safe HTTPS + canonical 301 redirects in `.htaccess`.
 - Cleared default `MIGRATE_TOKEN` in `.env.example` and published `docs/phase1_remediation_report.md`.
 
+## Brand Redesign & Production Readiness (2026-12-22)
+
+### Completed
+- Executed complete Burgundy & White luxury brand redesign (`#641B32`, `#421020`, `#7D2945`, `#FFFFFF`, `#FAF9F7`, `#F2EFEC`, `#252124`, `#777177`, `#E9E3E5`) across `assets/site.css`, `assets/mobile.css`, `assets/gallery.js`, `admin/assets/admin.css`, all 4 layout partials, `index.php`, and all 25 public PHP views (0 leftover navy/cream colors).
+- Added additive migration `007_burgundy_theme_color.sql` updating `site_settings.theme_color` and `journal_posts.body_html`.
+- Completed Room Management CRUD (`rate_label` pricing, `is_active` availability toggle, inline edit) in `ResortRepository.php`, `ResortController.php`, `admin/views/resorts/form.php`, and `views/resort.php`.
+- Added session-bound `_public_csrf` protection to `views/contact.php` and `api/lead.php`.
+- Added `mod_expires` static asset caching rules to `.htaccess`.
+- Created `docs/master_execution_report.md`.
+
 ## Phase 2 — Functional Admin Panel, CMS & Leads CRM (2026-12-17)
 
 ### Completed

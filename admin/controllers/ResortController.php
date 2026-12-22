@@ -94,10 +94,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'name' => $_POST['name'] ?? '',
                 'size_label' => $_POST['size_label'] ?? '',
                 'occupancy_label' => $_POST['occupancy_label'] ?? '',
+                'rate_label' => $_POST['rate_label'] ?? '',
                 'description' => $_POST['description'] ?? '',
                 'image_path' => $imgPath,
                 'image_alt' => $_POST['image_alt'] ?? '',
                 'sort_order' => (int) ($_POST['sort_order'] ?? 1),
+                'is_active' => !empty($_POST['is_active']) ? 1 : 0,
             ]);
             ActivityLogRepository::log((int) $currentUser['id'], (string) $currentUser['name'], 'room_save', 'resort', (string) $resortId, 'Saved room category: ' . trim((string) ($_POST['name'] ?? '')));
             Auth::flash('ok', 'Room saved.');
@@ -125,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if ($action === 'form') {
     $id = (int) ($_GET['id'] ?? 0);
     $resort = $id > 0 ? ResortRepository::findById($id) : null;
-    $rooms = $resort ? ResortRepository::roomsForResort((int) $resort['id']) : [];
+    $rooms = $resort ? ResortRepository::roomsForResortAdmin((int) $resort['id']) : [];
     $brochure = $resort ? ResortRepository::brochureForResort((int) $resort['id'], (string) $resort['slug']) : null;
     $pageTitle = $resort ? ('Edit Resort: ' . $resort['name']) : 'Add New Resort';
     $viewFile = dirname(__DIR__) . '/views/resorts/form.php';

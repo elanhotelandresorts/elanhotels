@@ -73,17 +73,37 @@ $amenitiesText = implode("\n", json_decode_array($resort['amenities_json'] ?? nu
 
 <?php if ($resort): ?>
 <div class="card" id="rooms">
-<h2 class="serif">Rooms at <?= e($resort['name']) ?></h2>
+<h2 class="serif">Rooms &amp; Accommodation at <?= e($resort['name']) ?></h2>
 <div class="tbl-wrap" style="margin-bottom:20px">
 <table class="tbl">
-<thead><tr><th>Room Name</th><th>Size &amp; Occupancy</th><th>Image</th><th></th></tr></thead>
+<thead><tr><th>Room Name &amp; Description</th><th>Size / Occupancy / Pricing</th><th>Availability</th><th>Image</th><th></th></tr></thead>
 <tbody>
 <?php foreach ($rooms as $rm): ?>
 <tr>
-<td><strong><?= e($rm['name']) ?></strong></td>
-<td><?= e(($rm['size_label'] ?? '') . ' · ' . ($rm['occupancy_label'] ?? '')) ?></td>
-<td><?= !empty($rm['image_path']) ? '<img src="../' . e($rm['image_path']) . '" style="height:44px;border-radius:6px">' : '—' ?></td>
+<form method="post" action="index.php?m=resorts" enctype="multipart/form-data">
+<?= Auth::csrfField() ?>
+<input type="hidden" name="op" value="save_room">
+<input type="hidden" name="resort_id" value="<?= (int) $resort['id'] ?>">
+<input type="hidden" name="room_id" value="<?= (int) ($rm['id'] ?? 0) ?>">
+<input type="hidden" name="image_path" value="<?= e($rm['image_path'] ?? '') ?>">
+<input type="hidden" name="sort_order" value="<?= (int) ($rm['sort_order'] ?? 1) ?>">
+<td style="min-width:200px">
+<input type="text" name="name" value="<?= e($rm['name']) ?>" required style="width:100%;padding:6px 8px;border:1px solid #E9E3E5;border-radius:6px;margin-bottom:4px;font-weight:600">
+<input type="text" name="description" value="<?= e($rm['description'] ?? '') ?>" placeholder="Short description" style="width:100%;padding:5px 8px;border:1px solid #E9E3E5;border-radius:6px;font-size:12px">
+</td>
+<td style="min-width:200px">
+<input type="text" name="size_label" value="<?= e($rm['size_label'] ?? '') ?>" placeholder="Size (e.g. 520 sq ft)" style="width:100%;padding:5px 8px;border:1px solid #E9E3E5;border-radius:6px;margin-bottom:4px;font-size:12px">
+<input type="text" name="occupancy_label" value="<?= e($rm['occupancy_label'] ?? '') ?>" placeholder="Occupancy (e.g. Sleeps 2)" style="width:100%;padding:5px 8px;border:1px solid #E9E3E5;border-radius:6px;margin-bottom:4px;font-size:12px">
+<input type="text" name="rate_label" value="<?= e($rm['rate_label'] ?? '') ?>" placeholder="Pricing (e.g. From ₹18,000/night)" style="width:100%;padding:5px 8px;border:1px solid #E9E3E5;border-radius:6px;font-size:12px">
+</td>
+<td><label style="font-size:12px"><input type="checkbox" name="is_active" value="1"<?= (int) ($rm['is_active'] ?? 1) ? ' checked' : '' ?>> Available</label></td>
 <td>
+<?= !empty($rm['image_path']) ? '<img src="../' . e($rm['image_path']) . '" style="height:44px;border-radius:6px;display:block;margin-bottom:4px">' : '' ?>
+<input type="file" name="room_image" accept="image/jpeg,image/png,image/webp" style="font-size:11px;width:130px">
+</td>
+<td style="white-space:nowrap">
+<button type="submit" class="btn sm">Save</button>
+</form>
 <form method="post" action="index.php?m=resorts" style="display:inline">
 <?= Auth::csrfField() ?>
 <input type="hidden" name="op" value="delete_room">
@@ -102,10 +122,13 @@ $amenitiesText = implode("\n", json_decode_array($resort['amenities_json'] ?? nu
 <?= Auth::csrfField() ?>
 <input type="hidden" name="op" value="save_room">
 <input type="hidden" name="resort_id" value="<?= (int) $resort['id'] ?>">
+<input type="hidden" name="is_active" value="1">
 <div class="form-grid">
 <div class="field"><label>Room Category Name *</label><input type="text" name="name" required></div>
 <div class="field"><label>Size Label (e.g. 520 sq ft)</label><input type="text" name="size_label"></div>
 <div class="field"><label>Occupancy (e.g. Sleeps 2–3)</label><input type="text" name="occupancy_label"></div>
+<div class="field"><label>Pricing Label (e.g. From ₹18,000 / night)</label><input type="text" name="rate_label"></div>
+<div class="field"><label>Short Description</label><input type="text" name="description"></div>
 <div class="field"><label>Room Photo (JPG/PNG/WEBP)</label><input type="file" name="room_image" accept="image/jpeg,image/png,image/webp"></div>
 </div>
 <button type="submit" class="btn sm">+ Add Room</button>

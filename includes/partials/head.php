@@ -16,7 +16,7 @@ $preloadImage = $pageMeta['preload_image'] ?? '';
 $dataPage = $pageMeta['data_page'] ?? '';
 $jsonLdGraph = $pageMeta['json_ld'] ?? [];
 $siteName = $settings['site_name'] ?? 'ÉLAN Jawai';
-$themeColor = $settings['theme_color'] ?? '#0E2A3D';
+$themeColor = '#641B32';
 $gscVerify = trim((string) ($settings['google_site_verification'] ?? ''));
 $manropeWeights = ($archetype === 'resort') ? '400;500;600' : '400;500;600;700';
 ?>
@@ -52,26 +52,26 @@ $manropeWeights = ($archetype === 'resort') ? '400;500;600' : '400;500;600;700';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@<?= $manropeWeights ?>&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F1EA}
-a{color:#0E2A3D}a:hover{color:#081A27}
+body{margin:0;background:#FFFFFF;color:#252124}
+a{color:#641B32}a:hover{color:#421020}
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 <?php if ($archetype === 'home'): ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.fld{display:flex;flex-direction:column;gap:2px;flex:1 1 160px;padding:12px 20px;font-size:12px;font-weight:600;color:#5B6670}
-.fld select,.fld input{background:transparent;border:0;color:#13222E;font:inherit;font-size:15px;font-weight:600;min-height:30px;padding:0}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8CC9D6;outline-offset:2px}
+.fld{display:flex;flex-direction:column;gap:2px;flex:1 1 160px;padding:12px 20px;font-size:12px;font-weight:600;color:#777177}
+.fld select,.fld input{background:transparent;border:0;color:#252124;font:inherit;font-size:15px;font-weight:600;min-height:30px;padding:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
 @media (max-width:760px){.hide-sm{display:none !important}}
 <?php elseif ($archetype === 'resort'): ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.bk{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B6670}
-.bk input,.bk select{min-height:48px;border:1px solid #E2DCD0;border-radius:8px;background:#FFFFFF;padding:0 12px;font:inherit;font-size:15px;font-weight:500;color:#13222E}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8CC9D6;outline-offset:2px}
+.bk{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#777177}
+.bk input,.bk select{min-height:48px;border:1px solid #E9E3E5;border-radius:8px;background:#FFFFFF;padding:0 12px;font:inherit;font-size:15px;font-weight:500;color:#252124}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
 @media (max-width:760px){.hide-sm{display:none !important}}
 <?php else: ?>
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.lbl{font-size:13px;font-weight:700;letter-spacing:0.12em;color:#5B6670}
+.lbl{font-size:13px;font-weight:700;letter-spacing:0.12em;color:#777177}
 details summary{cursor:pointer;font-weight:600;list-style:none}details summary::-webkit-details-marker{display:none}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8CC9D6;outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7D2945;outline-offset:2px}
 @media (max-width:760px){.hide-sm{display:none !important}.sec{padding:40px 24px !important}}
 <?php endif; ?>
 h1 i,h2 i{font-style:italic;font-weight:500}h1{letter-spacing:-0.01em}
@@ -79,8 +79,8 @@ h1 i,h2 i{font-style:italic;font-weight:500}h1{letter-spacing:-0.01em}
 header [data-picture-slot]{animation:elanDrift 26s ease-in-out infinite alternate;transform-origin:60% 40%}
 @keyframes elanRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 header h1,header p{animation:elanRise 1.1s cubic-bezier(.2,.7,.2,1) both}header p{animation-delay:.15s}
-.lbl::before{content:"";display:inline-block;width:28px;height:1px;background:#B08D57;vertical-align:middle;margin-right:12px}
-.pill{transition:transform .35s ease,box-shadow .35s ease}.pill:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(8,22,33,.14)}
+.lbl::before{content:"";display:inline-block;width:28px;height:1px;background:#641B32;vertical-align:middle;margin-right:12px}
+.pill{transition:transform .35s ease,box-shadow .35s ease}.pill:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(66,16,32,.16)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="assets/site.css">

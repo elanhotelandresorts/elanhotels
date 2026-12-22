@@ -292,18 +292,21 @@ final class ResortRepository
     public static function saveRoom(int $resortId, ?int $roomId, array $data): void
     {
         $pdo = Database::requireConnection();
+        $isActive = array_key_exists('is_active', $data) ? ((int) !empty($data['is_active'])) : 1;
         if ($roomId !== null && $roomId > 0) {
             $stmt = $pdo->prepare(
-                'UPDATE `rooms` SET `name` = ?, `size_label` = ?, `occupancy_label` = ?, `description` = ?, `image_path` = ?, `image_alt` = ?, `sort_order` = ? WHERE `id` = ? AND `resort_id` = ?'
+                'UPDATE `rooms` SET `name` = ?, `size_label` = ?, `occupancy_label` = ?, `rate_label` = ?, `description` = ?, `image_path` = ?, `image_alt` = ?, `sort_order` = ?, `is_active` = ? WHERE `id` = ? AND `resort_id` = ?'
             );
             $stmt->execute([
                 trim((string) $data['name']),
                 trim((string) ($data['size_label'] ?? '')),
                 trim((string) ($data['occupancy_label'] ?? '')),
+                trim((string) ($data['rate_label'] ?? '')) ?: null,
                 trim((string) ($data['description'] ?? '')) ?: null,
                 trim((string) ($data['image_path'] ?? '')) ?: null,
                 trim((string) ($data['image_alt'] ?? '')) ?: null,
                 (int) ($data['sort_order'] ?? 1),
+                $isActive,
                 $roomId,
                 $resortId,
             ]);
@@ -311,8 +314,8 @@ final class ResortRepository
         }
         $slug = HtmlSanitizer::slugify((string) $data['name']) ?: ('room-' . time());
         $stmt = $pdo->prepare(
-            'INSERT INTO `rooms` (`resort_id`, `name`, `slug`, `size_label`, `occupancy_label`, `description`, `image_path`, `image_alt`, `sort_order`, `is_active`)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+            'INSERT INTO `rooms` (`resort_id`, `name`, `slug`, `size_label`, `occupancy_label`, `rate_label`, `description`, `image_path`, `image_alt`, `sort_order`, `is_active`)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $resortId,
@@ -320,11 +323,21 @@ final class ResortRepository
             $slug . '-' . substr(bin2hex(random_bytes(2)), 0, 4),
             trim((string) ($data['size_label'] ?? '')),
             trim((string) ($data['occupancy_label'] ?? '')),
+            trim((string) ($data['rate_label'] ?? '')) ?: null,
             trim((string) ($data['description'] ?? '')) ?: null,
             trim((string) ($data['image_path'] ?? '')) ?: null,
             trim((string) ($data['image_alt'] ?? '')) ?: null,
             (int) ($data['sort_order'] ?? 1),
+            $isActive,
         ]);
+    }
+
+    public static function roomsForResortAdmin(int $resortId): array
+    {
+        $pdo = Database::requireConnection();
+        $stmt = $pdo->prepare('SELECT * FROM `rooms` WHERE `resort_id` = ? ORDER BY `sort_order` ASC, `id` ASC');
+        $stmt->execute([$resortId]);
+        return $stmt->fetchAll();
     }
 
     public static function deleteRoom(int $resortId, int $roomId): void

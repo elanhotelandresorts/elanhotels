@@ -66,8 +66,18 @@ $email = trim((string) ($input['email'] ?? ''));
 $phone = trim((string) ($input['phone'] ?? ''));
 $message = trim((string) ($input['message'] ?? ''));
 
-// For direct web forms, require name + (phone or email)
+// For direct web forms, verify public CSRF token + require name + (phone or email)
 if ($source === 'contact_form' || $source === 'resort_enquiry') {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $expectedCsrf = (string) ($_SESSION['public_csrf'] ?? '');
+    $providedCsrf = (string) ($input['_public_csrf'] ?? '');
+    if ($expectedCsrf === '' || $providedCsrf === '' || !hash_equals($expectedCsrf, $providedCsrf)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'Session expired. Please refresh the page and try again.']);
+        exit;
+    }
     if ($guestName === '' || ($email === '' && $phone === '')) {
         http_response_code(422);
         echo json_encode(['ok' => false, 'error' => 'Please enter your name and either a phone number or email address.']);

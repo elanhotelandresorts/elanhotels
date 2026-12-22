@@ -221,11 +221,11 @@
       var r = NS[k], cover = r.cover || (r.gallery && r.gallery[0] && r.gallery[0].src);
       var href = safeUrl(r.url || (k + '.html')); if (spa) href = '#' + href.replace(/\.html$/, '');
       var a = el('a', { 'class': 'gp-card', href: href });
-      var box = el('div', { 'data-picture-slot': '', style: 'aspect-ratio:4 / 3;border-radius:12px;background:#D8D2C4' });
+      var box = el('div', { 'data-picture-slot': '', style: 'aspect-ratio:4 / 3;border-radius:12px;background:#EAE4E6' });
       if (cover && safeUrl(cover)) box.appendChild(el('img', { src: safeUrl(cover), alt: r.name || '', loading: 'lazy' }));
       a.appendChild(box);
       a.appendChild(el('div', { 'class': 'lbl', style: 'margin-top:16px;font-size:12px' }, (r.location || '').toUpperCase()));
-      a.appendChild(el('h3', { 'class': 'serif', style: 'margin:6px 0 0;font-size:32px;color:#0E2A3D' }, r.name || k));
+      a.appendChild(el('h3', { 'class': 'serif', style: 'margin:6px 0 0;font-size:32px;color:#641B32' }, r.name || k));
       a.appendChild(el('span', { 'class': 'gp-more' }, 'Visit the resort →'));
       host.appendChild(a);
     });
